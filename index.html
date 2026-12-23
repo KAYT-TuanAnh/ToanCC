@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán Cao Cấp — Tự học &amp; Sổ tay công thức</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/">Toán Cao Cấp</a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#/" class="nav-link" data-nav="home">Trang chủ</a>
+        <a href="#/so-tay" class="nav-link" data-nav="handbook">Sổ tay công thức</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="app-main" aria-live="polite">
+    <div class="loading-state">Đang tải dữ liệu...</div>
+  </main>
+
+  <div id="drawer-edge-zone" class="drawer-edge-zone" aria-hidden="true"></div>
+
+  <button
+    type="button"
+    id="drawer-tab"
+    class="drawer-tab"
+    aria-controls="formula-drawer"
+    aria-expanded="false"
+    aria-label="Mở ngăn kéo công thức"
+  >
+    <span>Công thức</span>
+  </button>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <aside
+    id="formula-drawer"
+    class="formula-drawer"
+    aria-label="Ngăn kéo công thức"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <div class="drawer-header">
+      <div class="drawer-header-text">
+        <h2 class="drawer-title">Công thức</h2>
+        <span id="drawer-subtitle" class="drawer-subtitle">Kéo sang phải hoặc bấm × để đóng</span>
+      </div>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Đóng ngăn kéo công thức">&times;</button>
+    </div>
+    <div id="drawer-body" class="drawer-body">
+      <p class="drawer-empty">Chọn một bài học, bài tập hoặc nhóm kiến thức nền để xem công thức liên quan.</p>
+    </div>
+  </aside>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

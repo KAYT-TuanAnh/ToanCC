@@ -1,0 +1,3144 @@
+{
+  "so": 5,
+  "ma": "C5",
+  "ten": "Chương V. Phương trình vi phân",
+  "moTaNen": "Đạo hàm, nguyên hàm và tích phân bất định, phương trình bậc hai (giải phương trình đặc trưng), số phức căn bản và biến đổi logarit.",
+  "nen": [
+    "N-DS",
+    "N-ML",
+    "N-LG",
+    "N-DH",
+    "N-NH"
+  ],
+  "tongKet": [
+    "Phương trình vi phân cấp 1: tách biến, thuần nhất (đẳng cấp, đặt $y = ux$), tuyến tính (biến thiên hằng số) và Bernoulli (đặt $z = y^{1-\\alpha}$).",
+    "Phương trình vi phân cấp 2 khuyết ($y$, $x$, hoặc cả $y$ và $y'$): phương pháp hạ cấp.",
+    "Phương trình vi phân tuyến tính cấp 2 hệ số hằng: phương trình đặc trưng, biến thiên hằng số và phương pháp hệ số bất định theo dạng vế phải."
+  ],
+  "baiHoc": [
+    {
+      "ma": "5.1",
+      "ten": "Khái niệm chung & Điều kiện tồn tại nghiệm",
+      "nen": [
+        "N-DH",
+        "N-NH"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục §1.I.1",
+          "tieuDe": "Phương trình vi phân cấp 1",
+          "noiDung": "<p><strong>Phương trình vi phân cấp 1</strong> là phương trình có dạng</p>$$F(x, y, y') = 0, \\qquad (1)$$<p>trong đó $F$ là một hàm của ba biến độc lập.</p><p>Nếu từ $(1)$ ta giải ra được đối với $y'$ thì phương trình vi phân cấp 1 có dạng</p>$$y' = f(x, y) \\quad \\text{hay} \\quad \\frac{\\mathrm{d}y}{\\mathrm{d}x} = f(x, y), \\qquad (2)$$<p>trong đó $f$ là hàm của hai biến độc lập.</p>"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 5.1",
+          "tieuDe": "Nghiệm (nghiệm riêng) và đường cong tích phân",
+          "noiDung": "<p>Ta gọi một <strong>nghiệm</strong> hay một <strong>nghiệm riêng</strong> của phương trình vi phân trên khoảng $(a, b)$ là một hàm $y = y(x)$ xác định và khả vi trên khoảng $(a, b)$ thỏa mãn phương trình $F(x, y(x), y'(x)) = 0$ với mọi $x \\in (a, b)$.</p><p>Khi đó, đồ thị của hàm số $y = y(x)$ gọi là một <strong>đường cong tích phân</strong> của phương trình $(1)$.</p>"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 5.2",
+          "tieuDe": "Nghiệm tổng quát và nghiệm kỳ dị",
+          "noiDung": "<p><strong>Nghiệm tổng quát</strong> của phương trình vi phân cấp 1 là hàm $y = y(x, C)$ thỏa mãn phương trình ấy với mọi $C$.</p><p>Nói chung một nghiệm riêng suy được từ nghiệm tổng quát với một giá trị $C$ cụ thể. Nghiệm riêng không suy được từ nghiệm tổng quát gọi là <strong>nghiệm kỳ dị</strong>.</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục §1.I.4",
+          "tieuDe": "Nghiệm dưới dạng ẩn",
+          "noiDung": "<p>Trong trường hợp khi giải phương trình $(1)$ hoặc $(2)$ ta không thu được nghiệm tổng quát dạng tường minh $y = f(x, C)$ mà được một hệ thức có dạng $\\Phi(x, y, C) = 0$. Khi đó nghiệm tổng quát được xác định dưới dạng ẩn.</p><p>Phương trình $\\Phi(x, y, C) = 0$ cho ta mối liên hệ giữa biến độc lập và nghiệm tổng quát của phương trình vi phân được gọi là <strong>tích phân tổng quát</strong> của nó. Cho $C = C_0$ ta được phương trình $\\Phi(x, y, C_0) = 0$ và ta gọi là <strong>tích phân riêng</strong> của phương trình vi phân nói trên.</p>"
+        },
+        {
+          "loai": "dinhLy",
+          "soHieu": "Định lý 5.1",
+          "tieuDe": "Điều kiện tồn tại và duy nhất nghiệm của phương trình vi phân cấp 1",
+          "noiDung": "<p>Cho phương trình vi phân cấp 1: $y' = f(x, y)$. Nếu hàm $f$ liên tục trong một miền nào đó của $\\mathbb{R}^2$ chứa điểm $(x_0, y_0)$ thì tồn tại nghiệm $y = y(x)$ của phương trình thỏa mãn điều kiện đầu $\\left.y\\right|_{x=x_0} = y_0$. Hơn nữa, nếu $\\frac{\\partial f}{\\partial y}$ cũng liên tục thì nghiệm nói trên là duy nhất.</p>"
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Hướng giải phương trình vi phân cấp 1",
+          "noiDung": "<p>Để giải phương trình vi phân cấp 1, ta thường đưa về dạng $f(x)\\,\\mathrm{d}x = g(y)\\,\\mathrm{d}y$ với $f(x)$ là hàm chỉ phụ thuộc biến độc lập $x$ và $g(y)$ là hàm chỉ phụ thuộc biến $y$, rồi tích phân hai vế để thu được tích phân tổng quát cần tìm.</p>"
+        }
+      ],
+      "congThuc": [],
+      "viDu": [],
+      "baiTap": []
+    },
+    {
+      "ma": "5.2",
+      "ten": "Phương trình vi phân cấp 1",
+      "nen": [
+        "N-DH",
+        "N-NH",
+        "N-ML",
+        "N-LG"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục §1.III.1",
+          "tieuDe": "Phương trình tách biến (biến số phân ly)",
+          "noiDung": "<p><strong>Dạng:</strong> $$f(x)\\,\\mathrm{d}x + g(y)\\,\\mathrm{d}y = 0, \\qquad (1)$$ trong đó $f(x)$ là hàm của biến độc lập $x$ và $g(y)$ là hàm của biến $y$.</p><p><strong>Cách giải:</strong> Từ $f(x)\\,\\mathrm{d}x = -g(y)\\,\\mathrm{d}y$ ta lấy tích phân hai vế:</p>$$\\int f(x)\\,\\mathrm{d}x + \\int g(y)\\,\\mathrm{d}y = C,$$<p>hay $\\phi(x) + \\psi(y) = C$, trong đó $\\phi(x)$ là một nguyên hàm của $f(x)$ và $\\psi(y)$ là một nguyên hàm của $g(y)$. Hệ thức này là tích phân tổng quát của $(1)$.</p>"
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Phương trình đưa về tách biến và nghiệm kỳ dị khi chia",
+          "noiDung": "<p>Xét phương trình $M_1(x)N_1(y)\\,\\mathrm{d}x + M_2(x)N_2(y)\\,\\mathrm{d}y = 0$, trong đó $M_1, M_2$ chỉ phụ thuộc $x$ và $N_1, N_2$ chỉ phụ thuộc $y$:</p><ul><li>Nếu $M_2(x) \\ne 0$ và $N_1(y) \\ne 0$, chia hai vế cho $M_2(x)N_1(y)$ ta được phương trình tách biến $\\frac{M_1(x)}{M_2(x)}\\,\\mathrm{d}x + \\frac{N_2(y)}{N_1(y)}\\,\\mathrm{d}y = 0$ với tích phân tổng quát $\\int \\frac{M_1(x)}{M_2(x)}\\,\\mathrm{d}x + \\int \\frac{N_2(y)}{N_1(y)}\\,\\mathrm{d}y = C$.</li><li>Bắt buộc kiểm tra riêng các giá trị làm $M_2(x) = 0$ tại $x = a$ và $N_1(y) = 0$ tại $y = b$, vì $x = a$ và $y = b$ cũng có thể là các nghiệm (nghiệm riêng hoặc nghiệm kỳ dị) của phương trình.</li></ul>"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 5.3",
+          "tieuDe": "Hàm thuần nhất cấp m",
+          "noiDung": "<p>Hàm $M(x, y)$ gọi là <strong>thuần nhất cấp $m$</strong> nếu với mọi $x, y$ và $t > 0$ đều có:</p>$$M(tx, ty) = t^m M(x, y).$$"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 5.4",
+          "tieuDe": "Phương trình vi phân thuần nhất (đẳng cấp)",
+          "noiDung": "<p>Phương trình vi phân $$M(x, y)\\,\\mathrm{d}x + N(x, y)\\,\\mathrm{d}y = 0, \\qquad (2)$$ trong đó $M(x, y)$ và $N(x, y)$ đều là các hàm thuần nhất cùng cấp $m$, gọi là <strong>phương trình vi phân thuần nhất</strong> (hay phương trình đẳng cấp).</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Cách giải (2)",
+          "tieuDe": "Cách giải phương trình thuần nhất cấp 1",
+          "noiDung": "<p>Với $x \\ne 0$, đưa phương trình về dạng:</p>$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{M(x, y)}{N(x, y)} = f\\!\\left(\\frac{y}{x}\\right).$$<ul><li>Đặt $y = ux$ (với $u$ là hàm của $x$), khi đó $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = u + x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = f(u) \\iff x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = f(u) - u$.</li><li>Nếu $f(u) - u \\ne 0$: tách biến $\\frac{\\mathrm{d}x}{x} = \\frac{\\mathrm{d}u}{f(u) - u} \\implies \\ln|x| = \\int \\frac{\\mathrm{d}u}{f(u) - u} + \\ln|C| = \\varphi(u) + \\ln|C|$, do đó $x = C e^{\\varphi(y/x)}$.</li><li>Nếu $f(u) = u$ với mọi $u$: phương trình có dạng $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y}{x}$, nghiệm tổng quát là $y = Cx$.</li><li>Nếu $f(u) - u = 0$ tại $u = u_0$: thử trực tiếp ta kiểm tra nghiệm riêng $y = u_0 x$.</li></ul>"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 5.5",
+          "tieuDe": "Phương trình vi phân tuyến tính cấp 1",
+          "noiDung": "<p>Phương trình vi phân $$y' + p(x)y = q(x), \\qquad (3)$$ trong đó $p(x)$ và $q(x)$ là các hàm liên tục của $x$, gọi là <strong>phương trình vi phân tuyến tính cấp 1</strong>.</p><ul><li>Nếu $q(x) \\equiv 0$: gọi là phương trình tuyến tính <em>thuần nhất</em>.</li><li>Nếu $q(x) \\not\\equiv 0$: gọi là phương trình tuyến tính <em>không thuần nhất</em>.</li></ul>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Cách giải (3)",
+          "tieuDe": "Phương pháp biến thiên hằng số giải phương trình tuyến tính cấp 1",
+          "noiDung": "<p><strong>Bước 1 — Giải phương trình thuần nhất $y' + p(x)y = 0$:</strong></p><ul><li>Với $y \\ne 0$: $\\frac{\\mathrm{d}y}{y} = -p(x)\\,\\mathrm{d}x \\implies y = Ce^{-\\int p(x)\\,\\mathrm{d}x}$ ($C \\ne 0$).</li><li>Với $y = 0$: thử trực tiếp thấy $y = 0$ là nghiệm ứng với $C = 0$.</li></ul><p><strong>Bước 2 — Giải phương trình không thuần nhất $y' + p(x)y = q(x)$:</strong></p><p>Xem $C$ là một hàm $C(x)$ và tìm nghiệm dạng $y = C(x)e^{-\\int p(x)\\,\\mathrm{d}x}$. Khi đó:</p>$$y' = C'(x)e^{-\\int p(x)\\,\\mathrm{d}x} - C(x)p(x)e^{-\\int p(x)\\,\\mathrm{d}x}.$$<p>Thay vào $(3)$ được $C'(x)e^{-\\int p(x)\\,\\mathrm{d}x} = q(x) \\implies C(x) = \\int q(x)e^{\\int p(x)\\,\\mathrm{d}x}\\,\\mathrm{d}x + D$. Vậy nghiệm tổng quát của $(3)$ là:</p>$$y = \\left[\\int q(x)e^{\\int p(x)\\,\\mathrm{d}x}\\,\\mathrm{d}x + D\\right]e^{-\\int p(x)\\,\\mathrm{d}x}.$$<p><em>Nhận xét:</em> Nghiệm tổng quát của $(3)$ bằng tổng nghiệm tổng quát của phương trình thuần nhất tương ứng và một nghiệm riêng của $(3)$.</p>"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 5.6",
+          "tieuDe": "Phương trình Bernoulli",
+          "noiDung": "<p>Phương trình vi phân dạng $$y' + p(x)y = q(x)y^\\alpha, \\qquad (4)$$ trong đó $p(x)$, $q(x)$ là các hàm liên tục và $\\alpha$ là hằng số thực, gọi là <strong>phương trình Bernoulli</strong>.</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Cách giải (4)",
+          "tieuDe": "Cách giải phương trình Bernoulli",
+          "noiDung": "<ul><li><strong>Nếu $\\alpha = 0$ hoặc $\\alpha = 1$:</strong> $(4)$ trở thành phương trình tuyến tính cấp 1, giải bằng phương pháp biến thiên hằng số.</li><li><strong>Nếu $\\alpha \\ne 0$ và $\\alpha \\ne 1$:</strong><br/>1) Khi $\\alpha > 0$, kiểm tra riêng $y = 0$ (là nghiệm riêng/kỳ dị của $(4)$).<br/>2) Với $y \\ne 0$, chia hai vế cho $y^\\alpha$: $y^{-\\alpha}y' + p(x)y^{1-\\alpha} = q(x)$.<br/>3) Đặt $z = y^{1-\\alpha}$ thì $z' = (1 - \\alpha)y^{-\\alpha}y'$, đưa về phương trình tuyến tính cấp 1 theo $z$: $$z' + (1 - \\alpha)p(x)z = (1 - \\alpha)q(x). \\qquad (4.1)$$ Giải $(4.1)$ tìm $z$, rồi suy ra $y$.</li></ul>"
+        }
+      ],
+      "congThuc": [
+        "C5-1",
+        "C5-2",
+        "C5-3",
+        "C5-4"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 5.1",
+          "de": "Giải phương trình $x\\,\\mathrm{d}x - y^2\\,\\mathrm{d}y = 0$.",
+          "loiGiai": [
+            {
+              "buoc": "Chuyển vế đưa về dạng tách biến: $x\\,\\mathrm{d}x = y^2\\,\\mathrm{d}y$.",
+              "lyDo": "Biến $x$ và biến $y$ đã nằm ở hai vế tách biệt.",
+              "dung": [
+                "C5-1"
+              ]
+            },
+            {
+              "buoc": "Lấy tích phân hai vế: $$\\int x\\,\\mathrm{d}x = \\int y^2\\,\\mathrm{d}y + C \\implies \\frac{x^2}{2} = \\frac{y^3}{3} + C \\iff \\frac{x^2}{2} - \\frac{y^3}{3} = C.$$",
+              "lyDo": "Áp dụng nguyên hàm hàm lũy thừa $\\int t^\\alpha\\,\\mathrm{d}t = \\frac{t^{\\alpha+1}}{\\alpha+1}$.",
+              "dung": [
+                "N-NH-1",
+                "C5-1"
+              ]
+            },
+            {
+              "buoc": "Kết luận: tích phân tổng quát của phương trình là $\\dfrac{x^2}{2} - \\dfrac{y^3}{3} = C$ ($C \\in \\mathbb{R}$).",
+              "lyDo": "Viết nghiệm tổng quát dưới dạng ẩn.",
+              "dung": [
+                "C5-1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.2",
+          "de": "Giải phương trình $x^2(y + 1)\\,\\mathrm{d}x + (x^3 - 1)(y - 1)\\,\\mathrm{d}y = 0$.",
+          "loiGiai": [
+            {
+              "buoc": "Xét riêng các giá trị làm triệt tiêu $x^3 - 1$ và $y + 1$: khi $x^3 - 1 = 0 \\iff x = 1$ (đường đứng $\\mathrm{d}x = 0$) và khi $y + 1 = 0 \\iff y = -1$ ($\\mathrm{d}y = 0$), phương trình đều thỏa mãn. Vậy $x = 1$ và $y = -1$ là các nghiệm kỳ dị.",
+              "lyDo": "Phải kiểm tra nghiệm kỳ dị trước khi chia hai vế cho $(x^3 - 1)(y + 1)$.",
+              "dung": [
+                "C5-1"
+              ]
+            },
+            {
+              "buoc": "Với $x^3 - 1 \\ne 0$ và $y + 1 \\ne 0$, chia hai vế cho $(x^3 - 1)(y + 1)$: $$\\frac{x^2}{x^3 - 1}\\,\\mathrm{d}x + \\frac{y - 1}{y + 1}\\,\\mathrm{d}y = 0.$$",
+              "lyDo": "Đưa về phương trình tách biến.",
+              "dung": [
+                "C5-1"
+              ]
+            },
+            {
+              "buoc": "Tính tích phân thứ nhất bằng cách đặt $t = x^3 - 1$ ($\\mathrm{d}t = 3x^2\\,\\mathrm{d}x$): $$\\int \\frac{x^2}{x^3 - 1}\\,\\mathrm{d}x = \\frac{1}{3}\\int \\frac{\\mathrm{d}t}{t} = \\frac{1}{3}\\ln|x^3 - 1| + C_1.$$",
+              "lyDo": "Áp dụng đổi biến số và nguyên hàm $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$.",
+              "dung": [
+                "N-NH-1",
+                "C4-3"
+              ]
+            },
+            {
+              "buoc": "Tính tích phân thứ hai bằng cách viết $\\frac{y - 1}{y + 1} = 1 - \\frac{2}{y + 1}$: $$\\int \\frac{y - 1}{y + 1}\\,\\mathrm{d}y = \\int \\left(1 - \\frac{2}{y + 1}\\right)\\mathrm{d}y = y - 2\\ln|y + 1| + C_2.$$",
+              "lyDo": "Áp dụng nguyên hàm cơ bản và hàm hợp tuyến tính.",
+              "dung": [
+                "N-NH-1",
+                "N-NH-5"
+              ]
+            },
+            {
+              "buoc": "Cộng hai vế và gộp hằng số $C$, ta được tích phân tổng quát: $$\\frac{1}{3}\\ln|x^3 - 1| + y - 2\\ln|y + 1| = C,$$ cùng hai nghiệm kỳ dị $x = 1$ và $y = -1$.",
+              "lyDo": "Kết hợp kết quả tách biến và các nghiệm kỳ dị đã xét.",
+              "dung": [
+                "C5-1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.3",
+          "de": "Giải phương trình $(x + y)\\,\\mathrm{d}x = (x - y)\\,\\mathrm{d}y$.",
+          "loiGiai": [
+            {
+              "buoc": "Nhận thấy $M(x,y) = x + y$ và $N(x,y) = x - y$ đều là hàm thuần nhất cấp $1$. Kiểm tra trực tiếp $y = x$ được $2x\\,\\mathrm{d}x = 0$ (sai), và $y = -x$ được $0 = -2x\\,\\mathrm{d}x$ (sai). Do đó $y = \\pm x$ không là nghiệm của phương trình.",
+              "lyDo": "Xác định phương trình đẳng cấp theo Định nghĩa 5.4 và loại trường hợp $x = y$.",
+              "dung": [
+                "C5-2"
+              ]
+            },
+            {
+              "buoc": "Với $x \\ne 0$ và $y \\ne x$, chia hai vế cho $x(x - y)\\,\\mathrm{d}x$: $$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{x + y}{x - y} = \\frac{1 + \\frac{y}{x}}{1 - \\frac{y}{x}}.$$ Đặt $y = ux$ ($u \\ne 1$), ta có $u + x\\dfrac{\\mathrm{d}u}{\\mathrm{d}x} = \\dfrac{1 + u}{1 - u}$.",
+              "lyDo": "Áp dụng phép thế đẳng cấp $y = ux$.",
+              "dung": [
+                "C5-2"
+              ]
+            },
+            {
+              "buoc": "Thu gọn và tách biến: $$x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1 + u}{1 - u} - u = \\frac{1 + u^2}{1 - u} \\iff \\frac{\\mathrm{d}x}{x} = \\frac{1 - u}{1 + u^2}\\,\\mathrm{d}u.$$",
+              "lyDo": "Quy đồng mẫu số và tách hai biến $u$, $x$ (do $1 + u^2 > 0$).",
+              "dung": [
+                "N-DS-1",
+                "C5-1"
+              ]
+            },
+            {
+              "buoc": "Tích phân hai vế (đặt hằng số là $\\ln|C|$ với $C \\ne 0$): $$\\ln|x| = \\int \\frac{\\mathrm{d}u}{1 + u^2} - \\int \\frac{u\\,\\mathrm{d}u}{1 + u^2} = \\arctan u - \\frac{1}{2}\\ln(1 + u^2) + \\ln|C|.$$",
+              "lyDo": "Dùng các nguyên hàm $\\int \\frac{\\mathrm{d}u}{1+u^2} = \\arctan u$ và $\\int \\frac{u\\,\\mathrm{d}u}{1+u^2} = \\frac{1}{2}\\ln(1+u^2)$.",
+              "dung": [
+                "N-NH-1",
+                "N-NH-6",
+                "C4-3"
+              ]
+            },
+            {
+              "buoc": "Chuyển $-\\frac{1}{2}\\ln(1+u^2) = -\\ln\\sqrt{1+u^2}$ sang vế trái rồi mũ hóa: $$\\ln\\left|x\\sqrt{1 + u^2}\\right| = \\arctan u + \\ln|C| \\implies x\\sqrt{1 + u^2} = C_1 e^{\\arctan u} \\quad (C_1 = \\pm C \\ne 0).$$ Thay $u = \\frac{y}{x}$, thu được tích phân tổng quát: $$x\\sqrt{1 + \\left(\\frac{y}{x}\\right)^2} = C_1 e^{\\arctan\\frac{y}{x}}.$$",
+              "lyDo": "Áp dụng quy tắc logarit và trả về biến ban đầu $x, y$.",
+              "dung": [
+                "N-ML-2",
+                "N-ML-3"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.4",
+          "de": "Giải phương trình vi phân $y' + \\dfrac{1}{x}y = 3x$ thỏa điều kiện đầu $y(1) = 1$.",
+          "loiGiai": [
+            {
+              "buoc": "Điều kiện xác định: $x \\ne 0$. Đây là phương trình tuyến tính cấp 1 với $p(x) = \\frac{1}{x}$, $q(x) = 3x$. Giải phương trình thuần nhất $y' + \\frac{1}{x}y = 0$: với $y = 0$ thỏa; với $y \\ne 0$, tách biến $\\frac{\\mathrm{d}y}{y} = -\\frac{\\mathrm{d}x}{x}$.",
+              "lyDo": "Áp dụng Bước 1 của phương pháp tuyến tính cấp 1.",
+              "dung": [
+                "C5-3",
+                "C5-1"
+              ]
+            },
+            {
+              "buoc": "Tích phân hai vế: $$\\ln|y| = -\\ln|x| + \\ln|C| = \\ln\\left|\\frac{C}{x}\\right| \\implies y = \\frac{C}{x} \\quad (C \\in \\mathbb{R}).$$",
+              "lyDo": "Áp dụng $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$ và khử logarit.",
+              "dung": [
+                "N-NH-1",
+                "N-ML-2",
+                "N-ML-3"
+              ]
+            },
+            {
+              "buoc": "Biến thiên hằng số: đặt $y = \\dfrac{C(x)}{x}$. Tính đạo hàm: $y' = \\dfrac{C'(x)}{x} - \\dfrac{C(x)}{x^2}$. Thay vào phương trình gốc: $$\\frac{C'(x)}{x} - \\frac{C(x)}{x^2} + \\frac{C(x)}{x^2} = 3x \\iff C'(x) = 3x^2.$$",
+              "lyDo": "Áp dụng quy tắc đạo hàm thương và triệt tiêu các hạng tử chứa $C(x)$.",
+              "dung": [
+                "C5-3",
+                "N-DH-1"
+              ]
+            },
+            {
+              "buoc": "Tích phân tìm $C(x) = \\int 3x^2\\,\\mathrm{d}x = x^3 + D$ ($D \\in \\mathbb{R}$), suy ra nghiệm tổng quát: $$y = \\frac{x^3 + D}{x}.$$",
+              "lyDo": "Áp dụng nguyên hàm hàm lũy thừa và thay $C(x)$ vào nghiệm thuần nhất.",
+              "dung": [
+                "N-NH-1",
+                "C5-3"
+              ]
+            },
+            {
+              "buoc": "Thay điều kiện đầu $x = 1$, $y = 1$: $$1 = \\frac{1^3 + D}{1} \\implies D = 0.$$ Vậy nghiệm riêng thỏa điều kiện đầu là $y = x^2$ (với $x \\ne 0$).",
+              "lyDo": "Xác định hằng số tích phân $D$ từ điều kiện ban đầu.",
+              "dung": [
+                "N-DS-1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.5",
+          "de": "Giải phương trình vi phân $y' - 2xy = 2x^3 y^2$.",
+          "loiGiai": [
+            {
+              "buoc": "Nhận dạng phương trình Bernoulli với $p(x) = -2x$, $q(x) = 2x^3$, $\\alpha = 2$. Vì $\\alpha = 2 > 0$, xét $y \\equiv 0$: thay vào phương trình được $0 - 0 = 0$ (đúng). Vậy $y = 0$ là một nghiệm kỳ dị.",
+              "lyDo": "Kiểm tra nghiệm $y = 0$ trước khi chia hai vế cho $y^2$.",
+              "dung": [
+                "C5-4"
+              ]
+            },
+            {
+              "buoc": "Với $y \\ne 0$, chia hai vế cho $y^2$ được $y^{-2}y' - 2xy^{-1} = 2x^3$. Đặt $z = y^{-1}$, suy ra $z' = -y^{-2}y'$. Thay vào phương trình: $$-z' - 2xz = 2x^3 \\iff z' + 2xz = -2x^3.$$",
+              "lyDo": "Áp dụng phép thế Bernoulli $z = y^{1-\\alpha}$ với $\\alpha = 2$ để đưa về phương trình tuyến tính cấp 1.",
+              "dung": [
+                "C5-4",
+                "N-DH-2"
+              ]
+            },
+            {
+              "buoc": "Áp dụng công thức nghiệm phương trình tuyến tính cấp 1 với $\\int 2x\\,\\mathrm{d}x = x^2$: $$z = e^{-x^2}\\left(\\int -2x^3 e^{x^2}\\,\\mathrm{d}x + D\\right).$$",
+              "lyDo": "Áp dụng công thức nghiệm tổng quát tuyến tính cấp 1 (C5-3).",
+              "dung": [
+                "C5-3",
+                "N-NH-1"
+              ]
+            },
+            {
+              "buoc": "Tính tích phân bằng cách đặt $t = x^2$ ($\\mathrm{d}t = 2x\\,\\mathrm{d}x$) rồi tích phân từng phần với $u = -t$, $\\mathrm{d}v = e^t\\,\\mathrm{d}t$ ($\\mathrm{d}u = -\\mathrm{d}t$, $v = e^t$): $$\\int -2x^3 e^{x^2}\\,\\mathrm{d}x = \\int -t e^t\\,\\mathrm{d}t = -t e^t + \\int e^t\\,\\mathrm{d}t = (1 - t)e^t = (1 - x^2)e^{x^2}.$$",
+              "lyDo": "Kết hợp đổi biến số và công thức tích phân từng phần.",
+              "dung": [
+                "C4-3",
+                "C4-1",
+                "N-NH-2"
+              ]
+            },
+            {
+              "buoc": "Suy ra $z = e^{-x^2}\\big[(1 - x^2)e^{x^2} + D\\big] = \\dfrac{(1 - x^2)e^{x^2} + D}{e^{x^2}}$. Thay ngược $y = \\dfrac{1}{z}$, ta được nghiệm tổng quát: $$y = \\frac{e^{x^2}}{(1 - x^2)e^{x^2} + D} \\quad (D \\in \\mathbb{R}),$$ và nghiệm kỳ dị là $y = 0$.",
+              "lyDo": "Trả về biến ban đầu $y = z^{-1}$ và kết luận đầy đủ kèm nghiệm kỳ dị.",
+              "dung": [
+                "C5-4"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "V-1.a",
+        "V-1.b",
+        "V-1.c",
+        "V-1.d",
+        "V-1.e",
+        "V-1.f",
+        "V-1.g",
+        "V-1.h",
+        "V-2.a",
+        "V-2.b",
+        "V-2.c",
+        "V-2.d",
+        "V-2.e",
+        "V-2.f",
+        "V-2.g",
+        "V-3.a",
+        "V-3.b",
+        "V-3.c",
+        "V-3.d",
+        "V-4.a",
+        "V-4.b",
+        "V-4.c",
+        "V-4.d",
+        "V-BS.1",
+        "V-BS.2"
+      ]
+    },
+    {
+      "ma": "5.3",
+      "ten": "Phương trình vi phân cấp 2 — Khái niệm & Phương trình khuyết",
+      "nen": [
+        "N-DH",
+        "N-NH",
+        "N-ML"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 5.7",
+          "tieuDe": "Phương trình vi phân cấp 2",
+          "noiDung": "<strong>Phương trình vi phân cấp 2</strong> là phương trình vi phân có dạng: $$F(x, y, y', y'') = 0.$$ Nếu giải được đối với $y''$ thì phương trình vi phân cấp 2 có dạng: $$y'' = f(x, y, y'). \\tag{*}$$"
+        },
+        {
+          "loai": "dinhLy",
+          "soHieu": "Định lý 5.2",
+          "tieuDe": "Tồn tại và duy nhất nghiệm (bài toán Cauchy)",
+          "noiDung": "Cho phương trình $y'' = f(x, y, y')$ $(*)$. Nếu $f(x, y, y')$, $\\frac{\\partial f}{\\partial y}$, $\\frac{\\partial f}{\\partial y'}$ liên tục trong một miền $D$ của $\\mathbb{R}^3$ và nếu $(x_0, y_0, y'_0)$ là một điểm thuộc $D$ thì trong một lân cận nào đó của điểm $x = x_0$ tồn tại một nghiệm duy nhất $y = y(x)$ của phương trình $(*)$ thỏa mãn các điều kiện $$y(x_0) = y_0; \\qquad y'(x_0) = y'_0.$$<br>Bài toán tìm nghiệm của phương trình $(*)$ thỏa mãn các điều kiện $y\\big|_{x=x_0} = y_0$; $y'\\big|_{x=x_0} = y'_0$ gọi là <strong>bài toán Cauchy</strong> của phương trình $(*)$."
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Lưu ý hiệu đính ký hiệu so với giáo trình",
+          "noiDung": "Trong bản in giáo trình (tr. 78), hai đạo hàm riêng ở Định lý 5.2 bị in trùng là $\\frac{\\partial f}{\\partial y'}, \\frac{\\partial f}{\\partial y'}$. Phát biểu đúng theo định lý tồn tại và duy nhất nghiệm Picard–Lindelöf cho phương trình cấp 2 là các đạo hàm riêng $\\frac{\\partial f}{\\partial y}$ và $\\frac{\\partial f}{\\partial y'}$."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục I.3–I.4",
+          "tieuDe": "Nghiệm tổng quát và nghiệm riêng",
+          "noiDung": "• <strong>Nghiệm tổng quát</strong> của phương trình $(*)$ là hàm số $y = \\varphi(x, C_1, C_2)$, trong đó $C_1, C_2$ là những hằng số tùy ý, thỏa mãn hai điều kiện:<br>1. $y = \\varphi(x, C_1, C_2)$ thỏa mãn phương trình $(*)$ với mọi $C_1, C_2$.<br>2. Với mọi $(x_0, y_0, y'_0)$ thỏa mãn các điều kiện của Định lý 5.2 thì tìm được các giá trị xác định $C_1 = C_1^0$, $C_2 = C_2^0$ sao cho hàm số $y = \\varphi(x, C_1^0, C_2^0)$ thỏa mãn $y\\big|_{x=x_0} = y_0$ và $y'\\big|_{x=x_0} = y'_0$.<br>Hệ thức $\\phi(x, y, C_1, C_2) = 0$ xác định nghiệm tổng quát dưới dạng ẩn gọi là <strong>tích phân tổng quát</strong>.<br>• <strong>Nghiệm riêng</strong> của phương trình $(*)$ là hàm số $y = \\varphi(x, C_1^0, C_2^0)$ nhận được khi cho $C_1, C_2$ các giá trị xác định $C_1^0, C_2^0$. Hệ thức $\\phi(x, y, C_1^0, C_2^0) = 0$ gọi là <strong>tích phân riêng</strong>."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.1.1",
+          "tieuDe": "Phương trình khuyết $x$",
+          "noiDung": "Dạng: $F(y, y', y'') = 0$.<br><strong>Cách giải:</strong> Đặt $u = y'$ (có thể ký hiệu là $p = y'$), xem $u$ là hàm của $y$. Theo quy tắc đạo hàm hàm hợp: $$y'' = \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{\\mathrm{d}u}{\\mathrm{d}y}\\cdot\\frac{\\mathrm{d}y}{\\mathrm{d}x} = u\\frac{\\mathrm{d}u}{\\mathrm{d}y}.$$ Thay vào phương trình ban đầu ta thu được $F\\!\\left(y, u, u\\frac{\\mathrm{d}u}{\\mathrm{d}y}\\right) = 0$, là phương trình vi phân cấp 1 đối với hàm ẩn $u(y)$. Khi chia hai vế cho $u$, bắt buộc xét riêng trường hợp $u = 0$ (tức $y = C$, có thể cho nghiệm hằng hoặc nghiệm kỳ dị)."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.1.2",
+          "tieuDe": "Phương trình khuyết $y$",
+          "noiDung": "Dạng: $F(x, y', y'') = 0$.<br><strong>Cách giải:</strong> Đặt $u = y'(x)$, suy ra $y'' = u'(x)$. Thay vào phương trình ban đầu ta thu được $F(x, u, u') = 0$, là phương trình vi phân cấp 1 đối với hàm $u$ theo biến độc lập $x$. Giải tìm $u = u(x, C_1)$, sau đó lấy nguyên hàm $y = \\int u(x, C_1)\\,\\mathrm{d}x$ để thu được nghiệm tổng quát chứa hai hằng số $C_1, C_2$."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.1.3",
+          "tieuDe": "Phương trình khuyết $y$ và $y'$",
+          "noiDung": "Dạng: $F(x, y'') = 0$ (thường viết dạng $y'' = g(x)$).<br><strong>Cách giải:</strong> Đặt $u = y'(x)$, ta được $F(x, u') = 0$, tức $u' = g(x)$. Lấy nguyên hàm lần thứ nhất theo $x$ được $y' = u(x) = \\int g(x)\\,\\mathrm{d}x + C_1$, sau đó lấy nguyên hàm lần thứ hai theo $x$ được $y = \\int u(x)\\,\\mathrm{d}x + C_2$. Nếu có điều kiện đầu Cauchy $y(x_0) = y_0$ và $y'(x_0) = y'_0$ thì thay vào để xác định $C_1, C_2$."
+        }
+      ],
+      "congThuc": [],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 5.6",
+          "de": "Giải phương trình vi phân: $$yy'' = (y')^2. \\tag{*}$$",
+          "loiGiai": [
+            {
+              "buoc": "Nhận xét phương trình khuyết biến độc lập $x$. Đặt $u = y'(x)$, xem $u$ là hàm theo $y$. Khi đó: $$y'' = \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{\\mathrm{d}u}{\\mathrm{d}y}\\cdot\\frac{\\mathrm{d}y}{\\mathrm{d}x} = u\\frac{\\mathrm{d}u}{\\mathrm{d}y}.$$ Thay vào $(*)$ ta được: $$y u \\frac{\\mathrm{d}u}{\\mathrm{d}y} = u^2. \\tag{**}$$",
+              "lyDo": "Áp dụng phương pháp hạ cấp cho phương trình vi phân cấp 2 khuyết $x$ bằng quy tắc đạo hàm hàm hợp.",
+              "dung": [
+                "N-DH-1"
+              ]
+            },
+            {
+              "buoc": "Xét trường hợp $u = 0$: khi đó $y' = 0 \\implies y = C$ (với $C \\in \\mathbb{R}$ là hằng số tùy ý). Thử trực tiếp vào $(*)$: $y'' = 0$ và $y' = 0$ nên $C \\cdot 0 = 0^2$, thỏa mãn phương trình. Vậy $y = C$ là họ nghiệm của $(*)$.",
+              "lyDo": "Phải xét riêng $u = 0$ trước khi chia hai vế phương trình $(**)$ cho $u$ để tránh bỏ sót nghiệm.",
+              "dung": [
+                "C5-1",
+                "N-DH-2"
+              ]
+            },
+            {
+              "buoc": "Xét trường hợp $u \\ne 0$: chia hai vế $(**)$ cho $u$ ta được $y\\frac{\\mathrm{d}u}{\\mathrm{d}y} = u$. Nếu $y = 0$ thì đã nằm trong họ nghiệm $y = C$ (ứng với $C = 0$). Với $y \\ne 0$, tách biến: $$\\frac{\\mathrm{d}u}{u} = \\frac{\\mathrm{d}y}{y}.$$ Lấy nguyên hàm hai vế: $$\\ln|u| = \\ln|y| + \\ln|C_1| \\implies u = C_1 y \\quad (C_1 \\ne 0).$$",
+              "lyDo": "Đây là phương trình tách biến cấp 1 theo hai biến $u$ và $y$; gộp dấu tuyệt đối bằng hằng số thực khác $0$ là $C_1$.",
+              "dung": [
+                "C5-1",
+                "N-NH-1",
+                "N-ML-2"
+              ]
+            },
+            {
+              "buoc": "Thay $u = y' = \\frac{\\mathrm{d}y}{\\mathrm{d}x}$ vào $u = C_1 y$ và tách biến theo $x, y$ (với $y \\ne 0$): $$\\frac{\\mathrm{d}y}{y} = C_1\\,\\mathrm{d}x \\implies \\ln|y| = C_1 x + \\ln|C_2| \\implies y = C_2 e^{C_1 x} \\quad (C_2 \\ne 0).$$ Lưu ý rằng khi cho $C_1 = 0$ thì $y = C_2$ (bao hàm luôn họ nghiệm hằng $y = C$ với $C \\ne 0$), và khi cho $C_2 = 0$ thì $y = 0$. Vậy tích phân tổng quát của phương trình $(*)$ là: $$y - C_2 e^{C_1 x} = 0 \\quad (C_1, C_2 \\in \\mathbb{R}).$$",
+              "lyDo": "Tích phân phương trình tách biến theo $x, y$ và hợp nhất đầy đủ các trường hợp riêng ($u = 0$ và $y = 0$) vào cùng công thức tổng quát với $C_1, C_2 \\in \\mathbb{R}$.",
+              "dung": [
+                "C5-1",
+                "N-NH-1",
+                "N-ML-3"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.7",
+          "de": "Tìm nghiệm của phương trình $y'' = \\sin x$ thỏa mãn điều kiện đầu: $$y(0) = 0; \\qquad y'(0) = 1.$$",
+          "loiGiai": [
+            {
+              "buoc": "Phương trình khuyết $y$ và $y'$ (cũng là trường hợp đặc biệt của phương trình khuyết $y$). Đặt $u = y'(x)$, phương trình trở thành: $$u' = \\sin x.$$ Lấy nguyên hàm hai vế theo $x$: $$y' = u = \\int \\sin x\\,\\mathrm{d}x = -\\cos x + C_1.$$",
+              "lyDo": "Hạ cấp từ phương trình cấp 2 về cấp 1 theo $u = y'$ và áp dụng công thức nguyên hàm $\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$.",
+              "dung": [
+                "N-NH-3"
+              ]
+            },
+            {
+              "buoc": "Lấy nguyên hàm hai vế của $y' = -\\cos x + C_1$ theo $x$: $$y = \\int (-\\cos x + C_1)\\,\\mathrm{d}x = -\\sin x + C_1 x + C_2.$$",
+              "lyDo": "Áp dụng nguyên hàm của hàm lượng giác $\\int \\cos x\\,\\mathrm{d}x = \\sin x + C$ và nguyên hàm hằng số $\\int C_1\\,\\mathrm{d}x = C_1 x + C_2$.",
+              "dung": [
+                "N-NH-3",
+                "N-NH-1"
+              ]
+            },
+            {
+              "buoc": "Thay điều kiện đầu Cauchy vào biểu thức $y'$ và $y$:<br>• Từ $y'(0) = 1$: $-\\cos 0 + C_1 = 1 \\iff -1 + C_1 = 1 \\iff C_1 = 2$.<br>• Từ $y(0) = 0$: $-\\sin 0 + 2 \\cdot 0 + C_2 = 0 \\iff C_2 = 0$.<br>Vậy nghiệm riêng thỏa mãn điều kiện đầu là: $$y = -\\sin x + 2x.$$",
+              "lyDo": "Dùng giá trị lượng giác $\\cos 0 = 1$, $\\sin 0 = 0$ để xác định duy nhất cặp hằng số $(C_1, C_2)$ theo Định lý 5.2.",
+              "dung": [
+                "N-LG-9"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.8",
+          "de": "Giải phương trình vi phân: $$x = y'' + \\sin x. \\tag{*}$$",
+          "loiGiai": [
+            {
+              "buoc": "Chuyển vế giải ra $y''$: $y'' = x - \\sin x$. Đặt $u = y'(x)$, phương trình trở thành phương trình khuyết $y, y'$ đã hạ cấp: $$\\frac{\\mathrm{d}u}{\\mathrm{d}x} = x - \\sin x.$$ Lấy nguyên hàm hai vế theo $x$: $$u = \\int (x - \\sin x)\\,\\mathrm{d}x = \\frac{x^2}{2} + \\cos x + C_1.$$",
+              "lyDo": "Áp dụng nguyên hàm hàm lũy thừa $\\int x\\,\\mathrm{d}x = \\frac{x^2}{2}$ và hàm lượng giác $\\int (-\\sin x)\\,\\mathrm{d}x = \\cos x$.",
+              "dung": [
+                "N-NH-1",
+                "N-NH-3"
+              ]
+            },
+            {
+              "buoc": "Vì $y' = u = \\frac{x^2}{2} + \\cos x + C_1$, lấy nguyên hàm hai vế theo $x$ một lần nữa: $$y = \\int \\left(\\frac{x^2}{2} + \\cos x + C_1\\right)\\mathrm{d}x = \\frac{x^3}{6} + \\sin x + C_1 x + C_2.$$",
+              "lyDo": "Áp dụng nguyên hàm $\\int \\frac{x^2}{2}\\,\\mathrm{d}x = \\frac{x^3}{6}$, $\\int \\cos x\\,\\mathrm{d}x = \\sin x$ và $\\int C_1\\,\\mathrm{d}x = C_1 x + C_2$.",
+              "dung": [
+                "N-NH-1",
+                "N-NH-3"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "V-BS.3",
+        "V-BS.4",
+        "V-BS.5"
+      ]
+    },
+    {
+      "ma": "5.4",
+      "ten": "Phương trình vi phân tuyến tính cấp 2 hệ số hằng",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-LG",
+        "N-DH",
+        "N-NH"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.2",
+          "tieuDe": "Dạng tổng quát và phân loại",
+          "noiDung": "Phương trình vi phân tuyến tính cấp 2 với hệ số không đổi (hệ số hằng) có dạng: $$y'' + py' + qy = f(x), \\tag{2}$$ trong đó $p, q \\in \\mathbb{R}$ là các hằng số, $f(x)$ là hàm liên tục.<br>• Nếu $f(x) \\equiv 0$ thì $(2)$ gọi là phương trình vi phân <strong>thuần nhất</strong>: $y'' + py' + qy = 0$ $(2.1)$.<br>• Nếu $f(x) \\not\\equiv 0$ thì $(2)$ gọi là phương trình vi phân <strong>không thuần nhất</strong>.<br>Phương trình $(2.1)$ gọi là <strong>phương trình thuần nhất liên kết</strong> của phương trình $(2)$."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.2.1",
+          "tieuDe": "Giải phương trình thuần nhất $y'' + py' + qy = 0$",
+          "noiDung": "Lập <strong>phương trình đặc trưng</strong>: $$k^2 + pk + q = 0.$$ Giải phương trình bậc hai được hai nghiệm $k_1, k_2$. Nghiệm tổng quát của $(2.1)$ gồm ba trường hợp:<br>• <strong>Trường hợp $k_1 \\ne k_2$ ($k_1, k_2 \\in \\mathbb{R}$):</strong> $y = C_1 e^{k_1 x} + C_2 e^{k_2 x}$.<br>• <strong>Trường hợp $k_1 = k_2 = k \\in \\mathbb{R}$ (nghiệm kép):</strong> $y = e^{kx}(C_1 + C_2 x)$.<br>• <strong>Trường hợp hai nghiệm phức liên hợp $k_1 = \\alpha + i\\beta$, $k_2 = \\alpha - i\\beta$ ($\\alpha, \\beta \\in \\mathbb{R}$, $\\beta \\ne 0$):</strong> $y = e^{\\alpha x}(C_1 \\cos\\beta x + C_2 \\sin\\beta x)$."
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Lưu ý hiệu đính ký hiệu so với giáo trình",
+          "noiDung": "Trong bản in giáo trình (tr. 79), trường hợp nghiệm phức ghi nhầm điều kiện là $k_1, k_2 \\in \\mathbb{C}, \\beta \\ne 0$ thay vì nêu rõ phần thực $\\alpha \\in \\mathbb{R}$ và phần ảo $\\beta \\in \\mathbb{R}, \\beta \\ne 0$ (công thức nghiệm $y = e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$ vẫn đúng hoàn toàn)."
+        },
+        {
+          "loai": "dinhLy",
+          "soHieu": "Định lý 5.3",
+          "tieuDe": "Phương pháp biến thiên hằng số giải phương trình không thuần nhất",
+          "noiDung": "Nếu nghiệm tổng quát của phương trình thuần nhất liên kết $(2.1)$ là $y = C_1 y_1(x) + C_2 y_2(x)$ thì nghiệm tổng quát của phương trình không thuần nhất $(2)$ có dạng $$y = C_1(x)y_1(x) + C_2(x)y_2(x),$$ trong đó $C_1(x)$ và $C_2(x)$ là các hàm số thỏa mãn hệ phương trình tuyến tính: $$\\begin{cases} C'_1(x)\\cdot y_1(x) + C'_2(x)\\cdot y_2(x) = 0, \\\\ C'_1(x)\\cdot y'_1(x) + C'_2(x)\\cdot y'_2(x) = f(x). \\end{cases}$$<br>Sau khi giải hệ tìm $C'_1(x), C'_2(x)$ rồi lấy nguyên hàm, nghiệm tổng quát của $(2)$ luôn bằng tổng nghiệm tổng quát của $(2.1)$ và một nghiệm riêng $Y(x)$ của $(2)$: $y = y_0 + Y$."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.2.2 — Các trường hợp riêng",
+          "tieuDe": "Phương pháp hệ số bất định",
+          "noiDung": "Với vế phải $f(x)$ có dạng đặc biệt, ta tìm trực tiếp một nghiệm riêng $Y$ rồi cộng vào nghiệm tổng quát thuần nhất $y_0$:<br>• <strong>Trường hợp 1:</strong> $f(x) = e^{\\alpha x} P_n(x)$, với $\\alpha \\in \\mathbb{R}$ và $P_n(x)$ là đa thức bậc $n$. Tìm nghiệm riêng dạng $Y = x^s e^{\\alpha x} Q_n(x)$, trong đó $Q_n(x)$ là đa thức đầy đủ bậc $n$ cần tìm hệ số, và $s \\in \\{0, 1, 2\\}$ là số lần $\\alpha$ làm nghiệm của phương trình đặc trưng ($s = 0$: không là nghiệm; $s = 1$: nghiệm đơn; $s = 2$: nghiệm kép).<br>• <strong>Trường hợp 2:</strong> $f(x) = e^{\\alpha x}\\left[P_m(x)\\cos\\beta x + P_n(x)\\sin\\beta x\\right]$, với $\\alpha, \\beta \\in \\mathbb{R}$ và $P_m, P_n$ là các đa thức bậc $m, n$. Đặt $k = \\max\\{m, n\\}$. Tìm nghiệm riêng dạng $Y = x^s e^{\\alpha x}\\left[Q_k(x)\\cos\\beta x + R_k(x)\\sin\\beta x\\right]$, trong đó $Q_k, R_k$ là hai đa thức đầy đủ bậc $k$; $s = 0$ nếu $\\alpha + i\\beta$ không là nghiệm đặc trưng, và $s = 1$ nếu $\\alpha + i\\beta$ là nghiệm đặc trưng.<br>• <strong>Trường hợp 3 (Nguyên lý chồng chất nghiệm):</strong> Nếu $f(x) = f_1(x) + f_2(x)$, $Y_1$ là nghiệm riêng ứng với vế phải $f_1(x)$ và $Y_2$ là nghiệm riêng ứng với vế phải $f_2(x)$, thì $Y = Y_1 + Y_2$ là một nghiệm riêng của phương trình với vế phải $f_1(x) + f_2(x)$."
+        }
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-7",
+        "C5-8"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 5.9",
+          "de": "Giải phương trình vi phân bằng phương pháp biến thiên hằng số: $$y'' + 3y' - 4y = x. \\tag{a}$$",
+          "loiGiai": [
+            {
+              "buoc": "Giải phương trình thuần nhất liên kết $y'' + 3y' - 4y = 0$. Phương trình đặc trưng: $$k^2 + 3k - 4 = 0 \\iff (k - 1)(k + 4) = 0 \\iff k_1 = 1,\\; k_2 = -4.$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = C_1 e^x + C_2 e^{-4x},$$ với hai nghiệm cơ bản $y_1 = e^x$ và $y_2 = e^{-4x}$.",
+              "lyDo": "Áp dụng công thức phương trình đặc trưng có hai nghiệm thực phân biệt ($k_1 \\ne k_2$).",
+              "dung": [
+                "C5-5",
+                "C5-6",
+                "N-DS-3"
+              ]
+            },
+            {
+              "buoc": "Xem $C_1 = C_1(x)$, $C_2 = C_2(x)$ và lập hệ theo Định lý 5.3 (với $y'_1 = e^x$, $y'_2 = -4e^{-4x}$, $f(x) = x$): $$\\begin{cases} C'_1(x) e^x + C'_2(x) e^{-4x} = 0, \\\\ C'_1(x) e^x - 4C'_2(x) e^{-4x} = x. \\end{cases}$$",
+              "lyDo": "Áp dụng trực tiếp hệ phương trình của phương pháp biến thiên hằng số Lagrange.",
+              "dung": [
+                "N-DH-3",
+                "C5-6"
+              ]
+            },
+            {
+              "buoc": "Trừ phương trình thứ nhất cho phương trình thứ hai: $$5C'_2(x) e^{-4x} = -x \\implies C'_2(x) = -\\frac{x e^{4x}}{5}.$$ Thay vào phương trình thứ nhất: $$C'_1(x) e^x = -C'_2(x) e^{-4x} = \\frac{x}{5} \\implies C'_1(x) = \\frac{x e^{-x}}{5}.$$",
+              "lyDo": "Khử $C'_1(x) e^x$ để giải chính xác $C'_2(x)$ rồi thế ngược tìm $C'_1(x)$.",
+              "dung": [
+                "N-ML-1"
+              ]
+            },
+            {
+              "buoc": "Tính nguyên hàm bằng tích phân từng phần:<br>• Với $C_1(x) = \\frac{1}{5}\\int x e^{-x}\\,\\mathrm{d}x$: đặt $u = x$, $\\mathrm{d}v = e^{-x}\\,\\mathrm{d}x \\implies \\mathrm{d}u = \\mathrm{d}x$, $v = -e^{-x}$. Suy ra: $$C_1(x) = \\frac{1}{5}\\left(-x e^{-x} + \\int e^{-x}\\,\\mathrm{d}x\\right) = -\\frac{1}{5}(x + 1)e^{-x} + A.$$<br>• Với $C_2(x) = -\\frac{1}{5}\\int x e^{4x}\\,\\mathrm{d}x$: đặt $u = x$, $\\mathrm{d}v = e^{4x}\\,\\mathrm{d}x \\implies \\mathrm{d}u = \\mathrm{d}x$, $v = \\frac{1}{4}e^{4x}$. Suy ra: $$C_2(x) = -\\frac{1}{5}\\left(\\frac{x}{4}e^{4x} - \\frac{1}{4}\\int e^{4x}\\,\\mathrm{d}x\\right) = -\\frac{1}{20}\\left(x - \\frac{1}{4}\\right)e^{4x} + B.$$",
+              "lyDo": "Áp dụng công thức tích phân từng phần $\\int u\\,\\mathrm{d}v = uv - \\int v\\,\\mathrm{d}u$ và nguyên hàm hàm hợp tuyến tính $\\int e^{ax}\\,\\mathrm{d}x = \\frac{1}{a}e^{ax}$.",
+              "dung": [
+                "C4-1",
+                "N-NH-2",
+                "N-NH-5"
+              ]
+            },
+            {
+              "buoc": "Thay $C_1(x), C_2(x)$ vào $y = C_1(x)e^x + C_2(x)e^{-4x}$: $$y = -\\frac{1}{5}(x + 1) - \\frac{1}{20}\\left(x - \\frac{1}{4}\\right) + A e^x + B e^{-4x} = \\left(-\\frac{4}{20} - \\frac{1}{20}\\right)x + \\left(-\\frac{16}{80} + \\frac{1}{80}\\right) + A e^x + B e^{-4x} = -\\frac{x}{4} - \\frac{3}{16} + A e^x + B e^{-4x}.$$ Đổi tên hằng số $A, B$ thành $C_1, C_2$, ta được nghiệm tổng quát: $$y = C_1 e^x + C_2 e^{-4x} - \\frac{x}{4} - \\frac{3}{16}.$$",
+              "lyDo": "Rút gọn $e^{-x}\\cdot e^x = 1$, $e^{4x}\\cdot e^{-4x} = 1$ và quy đồng mẫu số các hệ số của $x$ và hằng số: $-\\frac{5}{20} = -\\frac{1}{4}$ và $-\\frac{15}{80} = -\\frac{3}{16}$.",
+              "dung": [
+                "N-ML-1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.10",
+          "de": "Giải lại phương trình ở Ví dụ 5.9 bằng phương pháp hệ số bất định: $$y'' + 3y' - 4y = x. \\tag{a}$$",
+          "loiGiai": [
+            {
+              "buoc": "Phương trình đặc trưng $k^2 + 3k - 4 = 0$ có hai nghiệm đơn $k_1 = 1$, $k_2 = -4$. Nghiệm tổng quát của phương trình thuần nhất liên kết là: $$y_0 = C_1 e^x + C_2 e^{-4x}.$$",
+              "lyDo": "Hai nghiệm thực phân biệt cho tổ hợp tuyến tính hai hàm mũ tương ứng.",
+              "dung": [
+                "C5-5",
+                "C5-6",
+                "N-DS-3"
+              ]
+            },
+            {
+              "buoc": "Vế phải $f(x) = x = e^{0\\cdot x}\\cdot x$ có dạng Trường hợp 1 với $\\alpha = 0$ và $P_1(x) = x$ (bậc $1$). Vì $\\alpha = 0$ không là nghiệm của $k^2 + 3k - 4 = 0$ (thay $k = 0$ được $-4 \\ne 0$), nên $s = 0$. Ta tìm nghiệm riêng dạng: $$Y = Ax + B.$$ Tính đạo hàm: $Y' = A$, $Y'' = 0$.",
+              "lyDo": "Áp dụng dạng nghiệm riêng Trường hợp 1 với $s = 0$ và $Q_1(x) = Ax + B$.",
+              "dung": [
+                "C5-7",
+                "N-DH-2"
+              ]
+            },
+            {
+              "buoc": "Thay $Y, Y', Y''$ vào phương trình (a): $$0 + 3A - 4(Ax + B) = x \\iff -4Ax + (3A - 4B) = x.$$ Đồng nhất hệ số theo lũy thừa của $x$: $$\\begin{cases} -4A = 1, \\\\ 3A - 4B = 0 \\end{cases} \\iff \\begin{cases} A = -\\dfrac{1}{4}, \\\\ B = \\dfrac{3A}{4} = -\\dfrac{3}{16}. \\end{cases}$$ Suy ra $Y = -\\frac{x}{4} - \\frac{3}{16}$. Nghiệm tổng quát của (a) là: $$y = C_1 e^x + C_2 e^{-4x} - \\frac{x}{4} - \\frac{3}{16}.$$",
+              "lyDo": "Hai đa thức bằng nhau với mọi $x$ khi và chỉ khi các hệ số cùng bậc bằng nhau. Kết quả trùng khớp với phương pháp biến thiên hằng số ở Ví dụ 5.9.",
+              "dung": [
+                "C5-7"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.11",
+          "de": "Giải phương trình vi phân: $$y'' - y' = e^x(x + 1). \\tag{b}$$",
+          "loiGiai": [
+            {
+              "buoc": "Phương trình đặc trưng $k^2 - k = 0 \\iff k(k - 1) = 0$ có hai nghiệm đơn $k_1 = 0$, $k_2 = 1$. Nghiệm tổng quát của phương trình thuần nhất liên kết là: $$y_0 = C_1 e^{0\\cdot x} + C_2 e^x = C_1 + C_2 e^x.$$",
+              "lyDo": "Áp dụng công thức nghiệm khi phương trình đặc trưng có hai nghiệm thực phân biệt.",
+              "dung": [
+                "C5-5",
+                "C5-6"
+              ]
+            },
+            {
+              "buoc": "Vế phải $f(x) = e^x(x + 1)$ có dạng Trường hợp 1 với $\\alpha = 1$, $P_1(x) = x + 1$ (bậc $1$). Vì $\\alpha = 1$ là nghiệm đơn của phương trình đặc trưng nên $s = 1$. Ta tìm nghiệm riêng dạng: $$Y = x e^x(Ax + B) = e^x(Ax^2 + Bx).$$",
+              "lyDo": "Khi $\\alpha$ là nghiệm đơn của phương trình đặc trưng, phải nhân thêm thừa số $x^1 = x$ vào dạng nghiệm riêng.",
+              "dung": [
+                "C5-7"
+              ]
+            },
+            {
+              "buoc": "Tính đạo hàm cấp 1 và cấp 2 của $Y$ theo quy tắc tích:<br>$$Y' = e^x(Ax^2 + Bx) + e^x(2Ax + B) = e^x\\left[Ax^2 + (2A + B)x + B\\right],$$ $$Y'' = e^x\\left[Ax^2 + (2A + B)x + B\\right] + e^x\\left[2Ax + (2A + B)\\right] = e^x\\left[Ax^2 + (4A + B)x + (2A + 2B)\\right].$$",
+              "lyDo": "Áp dụng quy tắc đạo hàm tích $(e^x g)' = e^x(g + g')$.",
+              "dung": [
+                "N-DH-1",
+                "N-DH-2",
+                "N-DH-3"
+              ]
+            },
+            {
+              "buoc": "Thay $Y'', Y'$ vào phương trình (b) và rút gọn $e^x > 0$ ở hai vế: $$Y'' - Y' = e^x\\left[(4A + B - 2A - B)x + (2A + 2B - B)\\right] = e^x(2Ax + 2A + B) = e^x(x + 1).$$ Đồng nhất hệ số: $$\\begin{cases} 2A = 1, \\\\ 2A + B = 1 \\end{cases} \\iff \\begin{cases} A = \\dfrac{1}{2}, \\\\ B = 0. \\end{cases}$$ Suy ra $Y = \\frac{1}{2}x^2 e^x$. Nghiệm tổng quát của (b) là: $$y = C_1 + C_2 e^x + \\frac{1}{2}x^2 e^x.$$",
+              "lyDo": "Chia hai vế cho $e^x \\ne 0$ rồi đồng nhất hệ số đa thức bậc $1$ để tìm $A, B$, cuối cùng ghép $y = y_0 + Y$.",
+              "dung": [
+                "C5-7"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.12",
+          "de": "Giải phương trình vi phân: $$y'' - 6y' + 9y = x e^{3x}. \\tag{c}$$",
+          "loiGiai": [
+            {
+              "buoc": "Phương trình đặc trưng $k^2 - 6k + 9 = 0 \\iff (k - 3)^2 = 0$ có nghiệm kép $k = 3$. Nghiệm tổng quát của phương trình thuần nhất liên kết là: $$y_0 = (C_1 x + C_2)e^{3x}.$$",
+              "lyDo": "Áp dụng trường hợp nghiệm kép $k_1 = k_2 = k$ của phương trình đặc trưng.",
+              "dung": [
+                "C5-5",
+                "C5-6",
+                "N-DS-1"
+              ]
+            },
+            {
+              "buoc": "Vế phải $f(x) = x e^{3x}$ có dạng Trường hợp 1 với $\\alpha = 3$ và $P_1(x) = x$ (bậc $1$). Vì $\\alpha = 3$ là nghiệm kép của phương trình đặc trưng nên $s = 2$. Ta tìm nghiệm riêng dạng: $$Y = x^2 e^{3x}(Ax + B) = e^{3x}(Ax^3 + Bx^2).$$",
+              "lyDo": "Khi $\\alpha$ là nghiệm kép của phương trình đặc trưng, phải nhân thêm thừa số $x^2$ vào dạng nghiệm riêng.",
+              "dung": [
+                "C5-7"
+              ]
+            },
+            {
+              "buoc": "Tính đạo hàm cấp 1 và cấp 2 của $Y$ (viết $Y = e^{3x} z$ với $z = Ax^3 + Bx^2$):<br>• $z' = 3Ax^2 + 2Bx$, $z'' = 6Ax + 2B$.<br>• $Y' = e^{3x}(z' + 3z) = e^{3x}\\left[3Ax^3 + 3(A + B)x^2 + 2Bx\\right]$.<br>• $Y'' = e^{3x}(z'' + 6z' + 9z) = e^{3x}\\left[9Ax^3 + 9(2A + B)x^2 + 6(A + 2B)x + 2B\\right]$.",
+              "lyDo": "Áp dụng quy tắc đạo hàm tích và hàm hợp $(e^{3x})' = 3e^{3x}$ cho $Y = e^{3x} z$.",
+              "dung": [
+                "N-DH-1",
+                "N-DH-2",
+                "N-DH-3"
+              ]
+            },
+            {
+              "buoc": "Thay $Y, Y', Y''$ vào phương trình (c): $$Y'' - 6Y' + 9Y = e^{3x}\\left[(z'' + 6z' + 9z) - 6(z' + 3z) + 9z\\right] = e^{3x} z'' = e^{3x}(6Ax + 2B) = xe^{3x}.$$ Rút gọn $e^{3x} > 0$ và đồng nhất hệ số: $$\\begin{cases} 6A = 1, \\\\ 2B = 0 \\end{cases} \\iff A = \\frac{1}{6},\\; B = 0.$$ Suy ra $Y = \\frac{x^3}{6}e^{3x}$. Nghiệm tổng quát của (c) là: $$y = (C_1 x + C_2)e^{3x} + \\frac{x^3}{6}e^{3x} = e^{3x}\\left(\\frac{x^3}{6} + C_1 x + C_2\\right).$$",
+              "lyDo": "Các số hạng chứa $z$ và $z'$ triệt tiêu hoàn toàn do $k = 3$ là nghiệm kép; đồng nhất hệ số còn lại cho $A = \\frac{1}{6}, B = 0$.",
+              "dung": [
+                "C5-7"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.13",
+          "de": "Giải phương trình vi phân: $$y'' + y = x\\sin x. \\tag{a}$$",
+          "loiGiai": [
+            {
+              "buoc": "Phương trình đặc trưng $k^2 + 1 = 0 \\iff k = \\pm i$ (tức $\\alpha_0 = 0$, $\\beta_0 = 1$). Nghiệm tổng quát của phương trình thuần nhất liên kết là: $$y_0 = C_1\\cos x + C_2\\sin x.$$",
+              "lyDo": "Áp dụng trường hợp phương trình đặc trưng có hai nghiệm phức liên hợp thuần ảo $k = 0 \\pm i$.",
+              "dung": [
+                "C5-5",
+                "C5-6"
+              ]
+            },
+            {
+              "buoc": "Vế phải $f(x) = x\\sin x = e^{0\\cdot x}(0\\cdot\\cos x + x\\sin x)$ có dạng Trường hợp 2 với $\\alpha = 0$, $\\beta = 1$, $P_m(x) = 0$, $P_n(x) = x$ nên $k = \\max\\{m, n\\} = 1$. Vì $\\alpha + i\\beta = i$ là nghiệm của phương trình đặc trưng nên $s = 1$. Ta tìm nghiệm riêng dạng: $$Y = x\\left[(Ax + B)\\cos x + (Cx + D)\\sin x\\right] = (Ax^2 + Bx)\\cos x + (Cx^2 + Dx)\\sin x.$$",
+              "lyDo": "Áp dụng dạng nghiệm riêng Trường hợp 2 có cộng hưởng ($s = 1$) với hai đa thức bậc $1$ là $Q_1(x) = Ax + B$ và $R_1(x) = Cx + D$.",
+              "dung": [
+                "C5-8"
+              ]
+            },
+            {
+              "buoc": "Tính đạo hàm cấp 1 của $Y$: $$Y' = (2Ax + B)\\cos x - (Ax^2 + Bx)\\sin x + (2Cx + D)\\sin x + (Cx^2 + Dx)\\cos x$$ $$= \\left[Cx^2 + (2A + D)x + B\\right]\\cos x + \\left[-Ax^2 + (2C - B)x + D\\right]\\sin x.$$ Tính đạo hàm cấp 2 của $Y$: $$Y'' = (2Cx + 2A + D)\\cos x - \\left[Cx^2 + (2A + D)x + B\\right]\\sin x$$ $$+ (-2Ax + 2C - B)\\sin x + \\left[-Ax^2 + (2C - B)x + D\\right]\\cos x$$ $$= \\left[-Ax^2 + (4C - B)x + 2A + 2D\\right]\\cos x + \\left[-Cx^2 + (-4A - D)x + 2C - 2B\\right]\\sin x.$$",
+              "lyDo": "Áp dụng quy tắc đạo hàm tích cùng với $(\\cos x)' = -\\sin x$ và $(\\sin x)' = \\cos x$.",
+              "dung": [
+                "N-DH-1",
+                "N-DH-2",
+                "N-DH-4"
+              ]
+            },
+            {
+              "buoc": "Cộng $Y'' + Y$, các số hạng bậc $2$ triệt tiêu hoàn toàn: $$Y'' + Y = (4Cx + 2A + 2D)\\cos x + (-4Ax + 2C - 2B)\\sin x = x\\sin x.$$ Đồng nhất hệ số của $x\\cos x$, $\\cos x$, $x\\sin x$ và $\\sin x$: $$\\begin{cases} 4C = 0, \\\\ 2A + 2D = 0, \\\\ -4A = 1, \\\\ 2C - 2B = 0 \\end{cases} \\iff A = -\\frac{1}{4},\\quad B = 0,\\quad C = 0,\\quad D = \\frac{1}{4}.$$",
+              "lyDo": "Giải trực tiếp từng phương trình của hệ: $C = 0$, kéo theo $B = C = 0$; $A = -\\frac{1}{4}$, kéo theo $D = -A = \\frac{1}{4}$.",
+              "dung": [
+                "C5-8"
+              ]
+            },
+            {
+              "buoc": "Suy ra nghiệm riêng: $$Y = x\\left(-\\frac{x}{4}\\cos x + \\frac{1}{4}\\sin x\\right) = \\frac{x}{4}(\\sin x - x\\cos x).$$ Vậy nghiệm tổng quát của phương trình (a) là: $$y = C_1\\cos x + C_2\\sin x + \\frac{x}{4}(\\sin x - x\\cos x) = \\left(\\frac{x}{4} + C_2\\right)\\sin x - \\left(\\frac{x^2}{4} - C_1\\right)\\cos x.$$",
+              "lyDo": "Cộng nghiệm tổng quát thuần nhất $y_0$ và nghiệm riêng $Y$, sau đó gom theo $\\sin x$ và $\\cos x$.",
+              "dung": [
+                "C5-6",
+                "C5-8"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 5.14",
+          "de": "Giải phương trình vi phân: $$y'' + 2y' + 2y = x e^{-x}\\sin x. \\tag{b}$$",
+          "loiGiai": [
+            {
+              "buoc": "Phương trình đặc trưng $k^2 + 2k + 2 = 0$ có biệt thức thu gọn $\\Delta' = 1^2 - 2 = -1 < 0$, nên có hai nghiệm phức liên hợp $k = -1 \\pm i$ ($\\alpha_0 = -1$, $\\beta_0 = 1$). Nghiệm tổng quát của phương trình thuần nhất liên kết là: $$y_0 = e^{-x}(C_1\\cos x + C_2\\sin x).$$",
+              "lyDo": "Áp dụng công thức nghiệm phức liên hợp $k = \\alpha_0 \\pm i\\beta_0$ của phương trình đặc trưng.",
+              "dung": [
+                "C5-5",
+                "C5-6",
+                "N-DS-3"
+              ]
+            },
+            {
+              "buoc": "Vế phải $f(x) = e^{-x}(x\\sin x)$ có dạng Trường hợp 2 với $\\alpha = -1$, $\\beta = 1$, bậc lớn nhất của đa thức là $k = 1$. Vì $\\alpha + i\\beta = -1 + i$ là nghiệm của phương trình đặc trưng nên $s = 1$. Ta tìm nghiệm riêng dạng: $$Y = e^{-x} z, \\qquad z = x\\left[(Ax + B)\\cos x + (Cx + D)\\sin x\\right].$$",
+              "lyDo": "Áp dụng dạng nghiệm riêng Trường hợp 2 có cộng hưởng ($s = 1$) và đặt nhân tử phụ $z$ để tách riêng $e^{-x}$ khi lấy đạo hàm.",
+              "dung": [
+                "C5-8"
+              ]
+            },
+            {
+              "buoc": "Tính đạo hàm theo quy tắc tích:<br>$$Y' = e^{-x}(z' - z), \\qquad Y'' = e^{-x}(z'' - 2z' + z).$$ Thay vào vế trái của phương trình (b): $$Y'' + 2Y' + 2Y = e^{-x}\\left[(z'' - 2z' + z) + 2(z' - z) + 2z\\right] = e^{-x}(z'' + z).$$ Rút gọn $e^{-x} > 0$, ta được phương trình cho $z$: $$z'' + z = x\\sin x.$$",
+              "lyDo": "Phép đặt $Y = e^{-x} z$ khử toàn bộ hạng tử chứa $z'$ và rút gọn hệ số mũ $e^{-x}$ hai vế.",
+              "dung": [
+                "N-DH-1",
+                "N-DH-3"
+              ]
+            },
+            {
+              "buoc": "Tính đạo hàm cấp 1 và cấp 2 của $z = (Ax^2 + Bx)\\cos x + (Cx^2 + Dx)\\sin x$:<br>$$z' = \\left[Cx^2 + (2A + D)x + B\\right]\\cos x + \\left[-Ax^2 + (2C - B)x + D\\right]\\sin x,$$ $$z'' = \\left[-Ax^2 + (4C - B)x + 2A + 2D\\right]\\cos x + \\left[-Cx^2 + (-4A - D)x + 2C - 2B\\right]\\sin x.$$ Cộng $z'' + z$ ta thu được: $$(4Cx + 2A + 2D)\\cos x + (-4Ax + 2C - 2B)\\sin x = x\\sin x.$$",
+              "lyDo": "Khai triển tường minh đạo hàm $z', z''$ theo quy tắc tích và đạo hàm lượng giác, sau đó gộp các hạng tử chứa $\\cos x$ và $\\sin x$.",
+              "dung": [
+                "N-DH-1",
+                "N-DH-2",
+                "N-DH-4"
+              ]
+            },
+            {
+              "buoc": "Đồng nhất hệ số của $x\\cos x$, $\\cos x$, $x\\sin x$ và $\\sin x$: $$\\begin{cases} 4C = 0, \\\\ 2A + 2D = 0, \\\\ -4A = 1, \\\\ 2C - 2B = 0 \\end{cases} \\iff A = -\\frac{1}{4},\\quad B = 0,\\quad C = 0,\\quad D = \\frac{1}{4}.$$ Suy ra $z = \\frac{x}{4}(\\sin x - x\\cos x)$, tức $Y = e^{-x}\\frac{x}{4}(\\sin x - x\\cos x)$. Nghiệm tổng quát của phương trình (b) là: $$y = e^{-x}\\left[C_1\\cos x + C_2\\sin x + \\frac{x}{4}(\\sin x - x\\cos x)\\right].$$",
+              "lyDo": "Giải tường minh hệ bốn phương trình tuyến tính thu được $A, B, C, D$, rồi ghép $y = y_0 + Y$.",
+              "dung": [
+                "C5-6",
+                "C5-8"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "V-5.a",
+        "V-5.b",
+        "V-5.c",
+        "V-5.d",
+        "V-5.e",
+        "V-5.f",
+        "V-5.g",
+        "V-5.h"
+      ]
+    }
+  ],
+  "baiTap": [
+    {
+      "ma": "V-1.a",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $y'\\cos x = \\dfrac{y}{\\ln y}$ thỏa điều kiện đầu $y(0) = 1$.",
+      "nen": [
+        "N-ML",
+        "N-LG",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1"
+      ],
+      "goiY": "Viết $y' = \\frac{\\mathrm{d}y}{\\mathrm{d}x}$, tách biến thành $\\frac{\\ln y}{y}\\,\\mathrm{d}y = \\frac{\\mathrm{d}x}{\\cos x}$. Để tính $\\int \\frac{\\mathrm{d}x}{\\cos x}$, nhân cả tử và mẫu với $\\cos x$ rồi đặt $t = \\sin x$.",
+      "dapSo": "Với $y > 0$, $y \\ne 1$, $\\cos x \\ne 0$, tích phân tổng quát là $\\dfrac{1}{2}\\ln^2 y = \\ln\\left|\\dfrac{1+\\sin x}{\\cos x}\\right| + \\ln C$ ($C > 0$). Thay điều kiện đầu $y(0) = 1$ (xét theo giới hạn liên tục) thu được $C = 1$, tức $\\dfrac{1}{2}\\ln^2 y = \\ln\\left|\\dfrac{1+\\sin x}{\\cos x}\\right|$ (trên khoảng có $\\left|\\dfrac{1+\\sin x}{\\cos x}\\right| \\ge 1$, ví dụ $0 \\le x < \\dfrac{\\pi}{2}$).",
+      "loiGiai": [
+        {
+          "buoc": "Xác định điều kiện để các biểu thức trong phương trình có nghĩa: $y > 0$ và $\\ln y \\ne 0$ (tức $y \\ne 1$), đồng thời xét $\\cos x \\ne 0$.",
+          "lyDo": "Hàm $\\ln y$ xác định khi $y > 0$, nằm ở mẫu nên cần $y \\ne 1$; bước sau chia cho $\\cos x$ nên cần $\\cos x \\ne 0$.",
+          "dung": [
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Viết $y' = \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ và tách biến: $\\dfrac{\\ln y}{y}\\,\\mathrm{d}y = \\dfrac{\\mathrm{d}x}{\\cos x}$.",
+          "lyDo": "Đưa phương trình về dạng tách biến $g(y)\\,\\mathrm{d}y = f(x)\\,\\mathrm{d}x$.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân vế trái bằng cách đặt $u = \\ln y$, suy ra $\\mathrm{d}u = \\dfrac{\\mathrm{d}y}{y}$: $$\\int \\frac{\\ln y}{y}\\,\\mathrm{d}y = \\int u\\,\\mathrm{d}u = \\frac{u^2}{2} + C_1 = \\frac{1}{2}\\ln^2 y + C_1.$$",
+          "lyDo": "Áp dụng đổi biến số và nguyên hàm hàm lũy thừa.",
+          "dung": [
+            "N-DH-3",
+            "N-NH-1",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân vế phải bằng cách nhân tử và mẫu với $\\cos x$, rồi đặt $t = \\sin x$ ($\\mathrm{d}t = \\cos x\\,\\mathrm{d}x$): $$\\int \\frac{\\mathrm{d}x}{\\cos x} = \\int \\frac{\\cos x\\,\\mathrm{d}x}{1 - \\sin^2 x} = \\int \\frac{\\mathrm{d}t}{1 - t^2} = \\frac{1}{2}\\ln\\left|\\frac{1+t}{1-t}\\right| + C_2 = \\ln\\left|\\frac{1+\\sin x}{\\cos x}\\right| + C_2.$$",
+          "lyDo": "Dùng $\\cos^2 x = 1 - \\sin^2 x$, công thức nguyên hàm $\\int \\frac{\\mathrm{d}t}{t^2 - 1} = \\frac{1}{2}\\ln\\left|\\frac{t-1}{t+1}\\right| + C$ và rút gọn $\\frac{1+\\sin x}{1-\\sin x} = \\frac{(1+\\sin x)^2}{\\cos^2 x}$.",
+          "dung": [
+            "N-LG-1",
+            "N-ML-2",
+            "N-NH-6",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Kết hợp hai vế và viết hằng số tích phân dưới dạng $\\ln C$ ($C > 0$), ta thu được tích phân tổng quát: $$\\frac{1}{2}\\ln^2 y = \\ln\\left|\\frac{1+\\sin x}{\\cos x}\\right| + \\ln C.$$",
+          "lyDo": "Gộp $C_2 - C_1 = \\ln C$ với $C > 0$ để thuận tiện áp dụng điều kiện đầu.",
+          "dung": [
+            "C5-1",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = 0$, $y = 1$ (xem là giới hạn của tích phân tổng quát): $\\frac{1}{2}\\ln^2 1 = \\ln\\left|\\frac{1+0}{1}\\right| + \\ln C \\iff 0 = 0 + \\ln C \\implies C = 1$.",
+          "lyDo": "Áp dụng điều kiện đầu để xác định hằng số $C$. (Lưu ý: tại đúng $y = 1$ biểu thức $\\frac{y}{\\ln y}$ không xác định; tích phân riêng $\\frac{1}{2}\\ln^2 y = \\ln\\left|\\frac{1+\\sin x}{\\cos x}\\right|$ xác định với $x$ thỏa $\\left|\\frac{1+\\sin x}{\\cos x}\\right| \\ge 1$, chẳng hạn $0 \\le x < \\frac{\\pi}{2}$.)",
+          "dung": [
+            "N-ML-2",
+            "N-LG-9"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-1.b",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $(1 + x^2)\\,\\mathrm{d}y + y\\,\\mathrm{d}x = 0$ thỏa điều kiện đầu $y(1) = 1$.",
+      "nen": [
+        "N-ML",
+        "N-LG",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1"
+      ],
+      "goiY": "Xét riêng $y = 0$, sau đó chia hai vế cho $y(1+x^2)$ và tích phân bằng $\\int \\frac{\\mathrm{d}x}{1+x^2} = \\arctan x + C$.",
+      "dapSo": "Nghiệm tổng quát: $y = Ce^{-\\arctan x}$ ($C \\in \\mathbb{R}$, bao gồm cả nghiệm $y = 0$ ứng với $C = 0$). Nghiệm riêng thỏa $y(1) = 1$: $y = e^{\\frac{\\pi}{4} - \\arctan x}$ ($C = e^{\\frac{\\pi}{4}}$).",
+      "loiGiai": [
+        {
+          "buoc": "Xét $y = 0$: ta có $\\mathrm{d}y = 0$, thay vào phương trình được $(1+x^2)\\cdot 0 + 0\\cdot \\mathrm{d}x = 0$ (luôn đúng). Vậy $y = 0$ là một nghiệm riêng.",
+          "lyDo": "Kiểm tra nghiệm làm triệt tiêu nhân tử $y$ trước khi chia hai vế cho $y$.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Với $y \\ne 0$, vì $1 + x^2 > 0$ với mọi $x \\in \\mathbb{R}$, chia hai vế cho $y(1+x^2)$: $$\\frac{\\mathrm{d}y}{y} + \\frac{\\mathrm{d}x}{1 + x^2} = 0.$$",
+          "lyDo": "Đưa về phương trình tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân hai vế: $$\\int \\frac{\\mathrm{d}y}{y} = -\\int \\frac{\\mathrm{d}x}{1+x^2} \\implies \\ln|y| = -\\arctan x + C_1.$$",
+          "lyDo": "Áp dụng các nguyên hàm cơ bản $\\int \\frac{\\mathrm{d}y}{y} = \\ln|y|$ và $\\int \\frac{\\mathrm{d}x}{1+x^2} = \\arctan x$.",
+          "dung": [
+            "N-NH-1",
+            "N-NH-6"
+          ]
+        },
+        {
+          "buoc": "Mũ hóa hai vế: $|y| = e^{C_1} e^{-\\arctan x} \\implies y = Ce^{-\\arctan x}$ với $C = \\pm e^{C_1} \\ne 0$. Cho phép $C = 0$ thì bao gồm cả nghiệm $y = 0$. Vậy nghiệm tổng quát là $y = Ce^{-\\arctan x}$ ($C \\in \\mathbb{R}$).",
+          "lyDo": "Dùng đồng nhất thức $e^{\\ln|y|} = |y|$ và hợp nhất nghiệm $y = 0$ vào họ nghiệm.",
+          "dung": [
+            "N-ML-1",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = 1$, $y = 1$: $1 = Ce^{-\\arctan 1} = Ce^{-\\frac{\\pi}{4}} \\implies C = e^{\\frac{\\pi}{4}}$.",
+          "lyDo": "Giá trị đặc biệt $\\arctan 1 = \\frac{\\pi}{4}$.",
+          "dung": [
+            "N-LG-9",
+            "N-ML-1"
+          ]
+        },
+        {
+          "buoc": "Kết luận: nghiệm riêng thỏa điều kiện đầu là $y = e^{\\frac{\\pi}{4} - \\arctan x}$.",
+          "lyDo": "Thay $C = e^{\\frac{\\pi}{4}}$ vào nghiệm tổng quát và gộp lũy thừa cùng cơ số $e$.",
+          "dung": [
+            "N-ML-1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-1.c",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $\\ln(\\cos y)\\,\\mathrm{d}x + x\\tan y\\,\\mathrm{d}y = 0$ (xét trên miền $0 \\le y < \\dfrac{\\pi}{2}$).",
+      "nen": [
+        "N-ML",
+        "N-LG",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1"
+      ],
+      "goiY": "Xét riêng $y = 0$ và $x = 0$. Khi $\\ln(\\cos y) \\ne 0$ và $x \\ne 0$, tách biến và nhận xét $\\mathrm{d}(\\ln\\cos y) = -\\tan y\\,\\mathrm{d}y$.",
+      "dapSo": "Nghiệm riêng: $y = 0$ (và nghiệm kỳ dị $x = 0$). Với $x \\ne 0$ và $0 < y < \\dfrac{\\pi}{2}$, tích phân tổng quát là $\\cos y = e^{Cx}$ (với điều kiện $Cx < 0$; nếu cho $C = 0$ thì bao gồm luôn $y = 0$).",
+      "loiGiai": [
+        {
+          "buoc": "Điều kiện xác định trên miền $0 \\le y < \\frac{\\pi}{2}$ là $\\cos y > 0$ (luôn thỏa). Xét hai trường hợp làm triệt tiêu các nhân tử: khi $y = 0$, ta có $\\ln(\\cos 0) = \\ln 1 = 0$ và $\\tan 0 = 0$, nên phương trình trở thành $0\\cdot \\mathrm{d}x + 0\\cdot \\mathrm{d}y = 0$ (đúng); khi $x = 0$ (đường thẳng đứng $\\mathrm{d}x = 0$), phương trình cũng thỏa mãn.",
+          "lyDo": "Phải kiểm tra riêng các giá trị làm bằng $0$ hai biểu thức $x$ và $\\ln(\\cos y)$ trước khi chia.",
+          "dung": [
+            "C5-1",
+            "N-ML-2",
+            "N-LG-9"
+          ]
+        },
+        {
+          "buoc": "Với $x \\ne 0$ và $0 < y < \\frac{\\pi}{2}$ (nên $0 < \\cos y < 1$, do đó $\\ln(\\cos y) < 0$), chia hai vế cho $x\\ln(\\cos y)$: $$\\frac{\\mathrm{d}x}{x} + \\frac{\\tan y}{\\ln(\\cos y)}\\,\\mathrm{d}y = 0.$$",
+          "lyDo": "Đưa phương trình về dạng tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tính vi phân: $\\mathrm{d}\\big(\\ln(\\cos y)\\big) = \\dfrac{-\\sin y}{\\cos y}\\,\\mathrm{d}y = -\\tan y\\,\\mathrm{d}y$. Do đó phương trình trở thành: $$\\frac{\\mathrm{d}x}{x} - \\frac{\\mathrm{d}\\big(\\ln(\\cos y)\\big)}{\\ln(\\cos y)} = 0.$$",
+          "lyDo": "Áp dụng đạo hàm hàm hợp $\\big(\\ln u\\big)' = \\frac{u'}{u}$ với $u = \\cos y$.",
+          "dung": [
+            "N-DH-3",
+            "N-DH-4"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế: $$\\ln|x| - \\ln\\big|\\ln(\\cos y)\\big| = C_1 \\iff \\ln\\left|\\frac{\\ln(\\cos y)}{x}\\right| = -C_1.$$",
+          "lyDo": "Dùng nguyên hàm $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$ và quy tắc hiệu hai logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Mũ hóa hai vế: $\\dfrac{\\ln(\\cos y)}{x} = C$ (với $C = \\pm e^{-C_1} \\ne 0$), suy ra $\\ln(\\cos y) = Cx \\iff \\cos y = e^{Cx}$ (cần $Cx < 0$ để $0 < \\cos y < 1$).",
+          "lyDo": "Khử dấu logarit tự nhiên bằng đồng nhất thức $e^{\\ln u} = u$.",
+          "dung": [
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Kết luận: nghiệm riêng $y = 0$ (thu được nếu cho $C = 0$) và $x = 0$ (nghiệm kỳ dị); tích phân tổng quát là $\\cos y = e^{Cx}$ ($Cx \\le 0$).",
+          "lyDo": "Tổng hợp đầy đủ các trường hợp đã xét. Lưu ý: nếu không hạn chế $y \\ge 0$ thì các nghiệm hằng tổng quát là $y = 2k\\pi$ ($k \\in \\mathbb{Z}$) và tích phân tổng quát vẫn là $\\cos y = e^{Cx}$.",
+          "dung": [
+            "C5-1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-1.d",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $(1 + e^{2x})y^2\\,\\mathrm{d}y = e^x\\,\\mathrm{d}x$ thỏa điều kiện đầu $y(0) = 0$.",
+      "nen": [
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1",
+        "C4-3"
+      ],
+      "goiY": "Chia hai vế cho $1 + e^{2x} > 0$, sau đó đặt $t = e^x$ để tính tích phân vế phải.",
+      "dapSo": "Tích phân tổng quát: $y^3 = 3\\arctan(e^x) + 3C$ (hay $y = \\sqrt[3]{3\\arctan(e^x) + 3C}$). Nghiệm riêng thỏa $y(0) = 0$ ứng với $C = -\\dfrac{\\pi}{4}$: $y = \\sqrt[3]{3\\arctan(e^x) - \\dfrac{3\\pi}{4}}$.",
+      "loiGiai": [
+        {
+          "buoc": "Vì $1 + e^{2x} > 0$ với mọi $x \\in \\mathbb{R}$, chia hai vế phương trình cho $1 + e^{2x}$: $$y^2\\,\\mathrm{d}y = \\frac{e^x}{1 + e^{2x}}\\,\\mathrm{d}x.$$",
+          "lyDo": "Phép chia hợp lệ trên toàn $\\mathbb{R}$ và đưa phương trình về dạng tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân vế trái: $$\\int y^2\\,\\mathrm{d}y = \\frac{y^3}{3} + C_1.$$",
+          "lyDo": "Áp dụng nguyên hàm hàm lũy thừa.",
+          "dung": [
+            "N-NH-1"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân vế phải bằng cách đặt $t = e^x$, suy ra $\\mathrm{d}t = e^x\\,\\mathrm{d}x$ và $e^{2x} = t^2$: $$\\int \\frac{e^x}{1 + e^{2x}}\\,\\mathrm{d}x = \\int \\frac{\\mathrm{d}t}{1 + t^2} = \\arctan t + C_2 = \\arctan(e^x) + C_2.$$",
+          "lyDo": "Áp dụng đổi biến số và công thức nguyên hàm $\\int \\frac{\\mathrm{d}t}{1+t^2} = \\arctan t$.",
+          "dung": [
+            "N-DH-3",
+            "N-NH-6",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Đồng nhất hai vế và đặt $C = C_2 - C_1$: $$\\frac{y^3}{3} = \\arctan(e^x) + C \\iff y^3 = 3\\arctan(e^x) + 3C.$$",
+          "lyDo": "Thu gọn thành tích phân tổng quát theo dạng trong giáo trình.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = 0$, $y = 0$: $$0^3 = 3\\arctan(e^0) + 3C \\iff 0 = 3\\arctan 1 + 3C \\iff 0 = \\frac{3\\pi}{4} + 3C \\implies C = -\\frac{\\pi}{4}.$$",
+          "lyDo": "Sử dụng $e^0 = 1$ và $\\arctan 1 = \\frac{\\pi}{4}$.",
+          "dung": [
+            "N-LG-9"
+          ]
+        },
+        {
+          "buoc": "Kết luận: nghiệm riêng là $y^3 = 3\\arctan(e^x) - \\dfrac{3\\pi}{4}$, tức $y = \\sqrt[3]{3\\arctan(e^x) - \\dfrac{3\\pi}{4}}$.",
+          "lyDo": "Thay $C = -\\frac{\\pi}{4}$ vào tích phân tổng quát và khai căn bậc ba.",
+          "dung": [
+            "C5-1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-1.e",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $y' + \\cos(x + 2y) = \\cos(x - 2y)$ thỏa điều kiện đầu $y(0) = \\dfrac{\\pi}{4}$.",
+      "nen": [
+        "N-LG",
+        "N-ML",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1"
+      ],
+      "goiY": "Dùng công thức cộng lượng giác rút gọn $\\cos(x - 2y) - \\cos(x + 2y) = 2\\sin x\\sin 2y$, sau đó tách biến và viết $\\sin 2y = 2\\sin y\\cos y$.",
+      "dapSo": "Các nghiệm hằng là $y = \\dfrac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$). Với $\\sin 2y \\ne 0$, tích phân tổng quát là $\\ln\\sqrt{|\\tan y|} = -2\\cos x + C$. Nghiệm riêng thỏa $y(0) = \\dfrac{\\pi}{4}$ ứng với $C = 2$: $\\ln\\sqrt{\\tan y} = 2(1 - \\cos x)$, tức $y = \\arctan\\big(e^{4(1 - \\cos x)}\\big)$.",
+      "loiGiai": [
+        {
+          "buoc": "Biến đổi vế phải bằng công thức cộng lượng giác: $$y' = \\cos(x - 2y) - \\cos(x + 2y) = (\\cos x\\cos 2y + \\sin x\\sin 2y) - (\\cos x\\cos 2y - \\sin x\\sin 2y) = 2\\sin x\\sin 2y.$$",
+          "lyDo": "Áp dụng công thức $\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$.",
+          "dung": [
+            "N-LG-2"
+          ]
+        },
+        {
+          "buoc": "Xét $\\sin 2y = 0 \\iff y = \\frac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$): khi đó $y' = 0$ và vế phải bằng $0$ nên đây là các nghiệm hằng. Tuy nhiên chúng không thỏa điều kiện đầu $y(0) = \\frac{\\pi}{4}$.",
+          "lyDo": "Kiểm tra nghiệm làm triệt tiêu nhân tử $\\sin 2y$ trước khi chia.",
+          "dung": [
+            "C5-1",
+            "N-LG-8"
+          ]
+        },
+        {
+          "buoc": "Với $\\sin 2y \\ne 0$, tách biến: $$\\frac{\\mathrm{d}y}{\\sin 2y} = 2\\sin x\\,\\mathrm{d}x.$$",
+          "lyDo": "Đưa phương trình về dạng tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tính tích phân vế trái bằng cách dùng $\\sin 2y = 2\\sin y\\cos y$ và chia tử, mẫu cho $\\cos^2 y$ (vì $\\cos y \\ne 0$ khi $\\sin 2y \\ne 0$): $$\\int \\frac{\\mathrm{d}y}{\\sin 2y} = \\int \\frac{\\mathrm{d}y}{2\\sin y\\cos y} = \\frac{1}{2}\\int \\frac{\\frac{\\mathrm{d}y}{\\cos^2 y}}{\\tan y} = \\frac{1}{2}\\int \\frac{\\mathrm{d}(\\tan y)}{\\tan y} = \\frac{1}{2}\\ln|\\tan y| + C_1 = \\ln\\sqrt{|\\tan y|} + C_1.$$",
+          "lyDo": "Áp dụng công thức nhân đôi, đạo hàm $(\\tan y)' = \\frac{1}{\\cos^2 y}$, nguyên hàm $\\int \\frac{\\mathrm{d}u}{u} = \\ln|u|$ và quy tắc $n\\ln a = \\ln(a^n)$.",
+          "dung": [
+            "N-LG-3",
+            "N-DH-4",
+            "N-NH-1",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Tính tích phân vế phải: $$\\int 2\\sin x\\,\\mathrm{d}x = -2\\cos x + C_2.$$",
+          "lyDo": "Áp dụng nguyên hàm $\\int \\sin x\\,\\mathrm{d}x = -\\cos x$.",
+          "dung": [
+            "N-NH-3"
+          ]
+        },
+        {
+          "buoc": "Đồng nhất hai vế và đặt $C = C_2 - C_1$, ta có tích phân tổng quát: $$\\ln\\sqrt{|\\tan y|} = -2\\cos x + C.$$",
+          "lyDo": "Kết hợp hai tích phân thành phương trình ẩn chứa hằng số tùy ý $C$.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = 0$, $y = \\frac{\\pi}{4}$ (lân cận điểm này có $\\tan y > 0$ và $0 < y < \\frac{\\pi}{2}$): $$\\ln\\sqrt{\\tan\\frac{\\pi}{4}} = -2\\cos 0 + C \\iff \\ln 1 = -2 + C \\implies C = 2.$$",
+          "lyDo": "Dùng $\\tan\\frac{\\pi}{4} = 1$, $\\cos 0 = 1$ và $\\ln 1 = 0$.",
+          "dung": [
+            "N-LG-9",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Từ $\\ln\\sqrt{\\tan y} = 2(1 - \\cos x)$, suy ra $\\tan y = e^{4(1 - \\cos x)}$. Do $0 < y < \\frac{\\pi}{2}$, nghiệm riêng là: $$y = \\arctan\\big(e^{4(1 - \\cos x)}\\big).$$",
+          "lyDo": "Nhân hai vế với $2$, mũ hóa để khử logarit và lấy hàm ngược $\\arctan$ trên nhánh $(0, \\frac{\\pi}{2})$.",
+          "dung": [
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-1.f",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $y' = 2^{x-y}$ thỏa điều kiện đầu $y(-3) = -5$.",
+      "nen": [
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1"
+      ],
+      "goiY": "Viết $2^{x-y} = \\frac{2^x}{2^y}$, tách biến thành $2^y\\,\\mathrm{d}y = 2^x\\,\\mathrm{d}x$ rồi tích phân hai vế.",
+      "dapSo": "Nghiệm tổng quát: $y = \\log_2(2^x + C)$ (với điều kiện $2^x + C > 0$). Nghiệm riêng thỏa $y(-3) = -5$ ứng với $C = -\\dfrac{3}{32}$: $y = \\log_2\\!\\left(2^x - \\dfrac{3}{32}\\right)$ (với $2^x > \\dfrac{3}{32}$).",
+      "loiGiai": [
+        {
+          "buoc": "Viết lại phương trình bằng quy tắc lũy thừa: $$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2^x}{2^y} \\iff 2^y\\,\\mathrm{d}y = 2^x\\,\\mathrm{d}x.$$",
+          "lyDo": "Vì $2^y > 0$ với mọi $y \\in \\mathbb{R}$, phép nhân hai vế cho $2^y$ tương đương và không mất nghiệm.",
+          "dung": [
+            "N-ML-1",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế: $$\\int 2^y\\,\\mathrm{d}y = \\int 2^x\\,\\mathrm{d}x \\implies \\frac{2^y}{\\ln 2} = \\frac{2^x}{\\ln 2} + C_1.$$",
+          "lyDo": "Áp dụng nguyên hàm hàm mũ $\\int a^u\\,\\mathrm{d}u = \\frac{a^u}{\\ln a}$ với $a = 2$.",
+          "dung": [
+            "N-NH-2"
+          ]
+        },
+        {
+          "buoc": "Nhân hai vế với $\\ln 2$ và đặt $C = C_1\\ln 2$: $$2^y = 2^x + C \\implies y = \\log_2(2^x + C) \\quad (2^x + C > 0).$$",
+          "lyDo": "Lấy logarit cơ số $2$ hai vế để giải tường minh $y$ theo $x$.",
+          "dung": [
+            "N-ML-3",
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = -3$, $y = -5$: $$2^{-5} = 2^{-3} + C \\iff \\frac{1}{32} = \\frac{1}{8} + C \\implies C = \\frac{1}{32} - \\frac{4}{32} = -\\frac{3}{32}.$$",
+          "lyDo": "Thay trực tiếp vào hệ thức $2^y = 2^x + C$.",
+          "dung": [
+            "N-ML-1"
+          ]
+        },
+        {
+          "buoc": "Kết luận: nghiệm riêng là $y = \\log_2\\!\\left(2^x - \\dfrac{3}{32}\\right)$, xác định với $2^x > \\dfrac{3}{32}$ (tức $x > \\log_2\\frac{3}{32} = \\log_2 3 - 5$, khoảng này chứa $x = -3$ vì $\\frac{1}{8} = \\frac{4}{32} > \\frac{3}{32}$).",
+          "lyDo": "Đảm bảo biểu thức dưới dấu logarit dương và kiểm tra điểm đầu $x = -3$ thuộc miền xác định.",
+          "dung": [
+            "N-DS-7",
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-1.g",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $(x^2 - 1)\\,\\mathrm{d}y + xy\\,\\mathrm{d}x = 0$.",
+      "nen": [
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1",
+        "C4-3"
+      ],
+      "goiY": "Xét riêng $y = 0$ và $x = \\pm 1$. Sau đó tách biến thành $\\frac{\\mathrm{d}y}{y} = -\\frac{x\\,\\mathrm{d}x}{x^2 - 1}$.",
+      "dapSo": "Nghiệm tổng quát: $y = \\dfrac{C}{\\sqrt{|x^2 - 1|}}$ ($C \\in \\mathbb{R}$, với $x \\ne \\pm 1$; $C = 0$ cho nghiệm $y = 0$). Ngoài ra $x = 1$ và $x = -1$ là các đường nghiệm đứng (kỳ dị).",
+      "loiGiai": [
+        {
+          "buoc": "Kiểm tra các giá trị làm triệt tiêu nhân tử: với $y = 0$ (nên $\\mathrm{d}y = 0$), phương trình thỏa mãn; với $x = 1$ hoặc $x = -1$ (nên $\\mathrm{d}x = 0$ và $x^2 - 1 = 0$), phương trình cũng thỏa mãn.",
+          "lyDo": "Xét đầy đủ các nghiệm riêng/kỳ dị trước khi chia cho $y(x^2 - 1)$.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Với $y \\ne 0$ và $x \\ne \\pm 1$, chia hai vế cho $y(x^2 - 1)$: $$\\frac{\\mathrm{d}y}{y} = -\\frac{x\\,\\mathrm{d}x}{x^2 - 1}.$$",
+          "lyDo": "Đưa về phương trình tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân hai vế. Ở vế phải, đặt $t = x^2 - 1$ ($\\mathrm{d}t = 2x\\,\\mathrm{d}x$): $$\\ln|y| = -\\frac{1}{2}\\int \\frac{\\mathrm{d}t}{t} = -\\frac{1}{2}\\ln|x^2 - 1| + C_1 = -\\ln\\sqrt{|x^2 - 1|} + C_1.$$",
+          "lyDo": "Áp dụng đổi biến số, nguyên hàm $\\int \\frac{\\mathrm{d}u}{u} = \\ln|u|$ và quy tắc $\\frac{1}{2}\\ln a = \\ln\\sqrt{a}$.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Viết $C_1 = \\ln|C|$ ($C \\ne 0$) rồi khử logarit: $$\\ln|y| = \\ln\\frac{|C|}{\\sqrt{|x^2 - 1|}} \\implies y = \\frac{C}{\\sqrt{|x^2 - 1|}}.$$",
+          "lyDo": "Áp dụng quy tắc hiệu hai logarit và tính chất hàm mũ – logarit.",
+          "dung": [
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Cho phép $C = 0$ ta thu được luôn nghiệm $y = 0$. Kết luận nghiệm tổng quát là $y = \\dfrac{C}{\\sqrt{|x^2 - 1|}}$ ($C \\in \\mathbb{R}$, $x \\ne \\pm 1$), cùng hai nghiệm đứng $x = \\pm 1$.",
+          "lyDo": "Hợp nhất nghiệm $y = 0$ vào họ nghiệm tổng quát và ghi nhận rõ miền $x \\ne \\pm 1$.",
+          "dung": [
+            "C5-1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-1.h",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $y' = e^{x+y}$.",
+      "nen": [
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-1",
+        "C4-3"
+      ],
+      "goiY": "Viết $e^{x+y} = e^x \\cdot e^y$, chia hai vế cho $e^y > 0$ để tách biến.",
+      "dapSo": "Tích phân tổng quát: $-\\dfrac{1}{e^y} = e^x + C$ (hay dạng tường minh $y = -\\ln(-e^x - C)$ với $e^x + C < 0$).",
+      "loiGiai": [
+        {
+          "buoc": "Dùng quy tắc lũy thừa viết $e^{x+y} = e^x e^y$. Vì $e^y > 0$ với mọi $y \\in \\mathbb{R}$, tách biến: $$e^{-y}\\,\\mathrm{d}y = e^x\\,\\mathrm{d}x.$$",
+          "lyDo": "Phép chia cho $e^y$ luôn hợp lệ trên toàn $\\mathbb{R}$, không làm mất nghiệm.",
+          "dung": [
+            "N-ML-1",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân hai vế: $$\\int e^{-y}\\,\\mathrm{d}y = \\int e^x\\,\\mathrm{d}x \\implies -e^{-y} = e^x + C.$$",
+          "lyDo": "Áp dụng nguyên hàm hàm mũ $\\int e^x\\,\\mathrm{d}x = e^x$ và nguyên hàm hàm hợp tuyến tính $\\int e^{-y}\\,\\mathrm{d}y = -e^{-y}$.",
+          "dung": [
+            "N-NH-2",
+            "N-NH-5"
+          ]
+        },
+        {
+          "buoc": "Viết dưới dạng tương đương $-\\dfrac{1}{e^y} = e^x + C$. Khi cần biểu diễn tường minh (với điều kiện $e^x + C < 0$, tức $-e^x - C > 0$): $e^{-y} = -e^x - C \\implies y = -\\ln(-e^x - C)$.",
+          "lyDo": "Dùng $e^{-y} = \\frac{1}{e^y}$ và lấy logarit tự nhiên hai vế.",
+          "dung": [
+            "N-ML-1",
+            "N-ML-3",
+            "N-DS-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-2.a",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $(x^2 + 2xy)\\,\\mathrm{d}x + xy\\,\\mathrm{d}y = 0$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Nhận thấy phương trình đẳng cấp bậc $2$. Xét $x = 0$, sau đó đặt $y = ux$ và phân tích $\\frac{u}{(u+1)^2} = \\frac{1}{u+1} - \\frac{1}{(u+1)^2}$.",
+      "dapSo": "Nghiệm riêng: $y = -x$ (và đường nghiệm đứng $x = 0$). Với $x \\ne 0$, $y \\ne -x$, tích phân tổng quát là $\\ln\\left|1 + \\dfrac{y}{x}\\right| + \\dfrac{x}{x + y} = \\ln\\left|\\dfrac{C}{x}\\right|$ ($C \\ne 0$), tương đương $|x + y|\\,e^{\\frac{x}{x+y}} = |C|$.",
+      "loiGiai": [
+        {
+          "buoc": "Kiểm tra $M(x,y) = x^2 + 2xy$ và $N(x,y) = xy$: với mọi $t > 0$, $M(tx, ty) = t^2(x^2 + 2xy) = t^2 M(x,y)$ và $N(tx, ty) = t^2 xy = t^2 N(x,y)$. Vậy đây là phương trình thuần nhất (đẳng cấp) cấp $2$. Xét riêng $x = 0$ ($\\mathrm{d}x = 0$): phương trình thỏa mãn.",
+          "lyDo": "Xác định đúng dạng đẳng cấp theo Định nghĩa 5.3, 5.4 và kiểm tra $x = 0$ trước khi đặt $y = ux$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Với $x \\ne 0$, đặt $y = ux$ thì $\\mathrm{d}y = u\\,\\mathrm{d}x + x\\,\\mathrm{d}u$. Thay vào phương trình: $$(x^2 + 2x^2 u)\\,\\mathrm{d}x + x^2 u(u\\,\\mathrm{d}x + x\\,\\mathrm{d}u) = 0.$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp và vi phân của tích.",
+          "dung": [
+            "C5-2",
+            "N-DH-1"
+          ]
+        },
+        {
+          "buoc": "Chia hai vế cho $x^2 > 0$ và gom hạng tử theo $\\mathrm{d}x$, $\\mathrm{d}u$: $$(u^2 + 2u + 1)\\,\\mathrm{d}x + xu\\,\\mathrm{d}u = 0 \\iff (u + 1)^2\\,\\mathrm{d}x + xu\\,\\mathrm{d}u = 0.$$",
+          "lyDo": "Áp dụng hằng đẳng thức $(u+1)^2 = u^2 + 2u + 1$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Xét $u + 1 = 0 \\iff u = -1$, tức $y = -x$ ($\\mathrm{d}u = 0$): phương trình trở thành $0 + 0 = 0$ (đúng). Thử lại vào phương trình gốc: $(x^2 - 2x^2)\\,\\mathrm{d}x + (-x^2)(-\\mathrm{d}x) = -x^2\\,\\mathrm{d}x + x^2\\,\\mathrm{d}x = 0$. Vậy $y = -x$ là nghiệm riêng.",
+          "lyDo": "Kiểm tra nghiệm làm triệt tiêu nhân tử $(u+1)^2$ trước khi chia.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Với $u \\ne -1$, tách biến: $$\\frac{u}{(u+1)^2}\\,\\mathrm{d}u = -\\frac{\\mathrm{d}x}{x} \\iff \\left(\\frac{1}{u+1} - \\frac{1}{(u+1)^2}\\right)\\mathrm{d}u = -\\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Tách tử số $u = (u+1) - 1$ để đưa về tổng các phân thức có nguyên hàm trực tiếp.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (viết hằng số tích phân là $\\ln|C|$ với $C \\ne 0$): $$\\ln|u + 1| + \\frac{1}{u + 1} = -\\ln|x| + \\ln|C| = \\ln\\left|\\frac{C}{x}\\right|.$$",
+          "lyDo": "Áp dụng nguyên hàm $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$, $\\int -\\frac{\\mathrm{d}t}{t^2} = \\frac{1}{t}$ và quy tắc hiệu hai logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-NH-5",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Thay ngược $u = \\dfrac{y}{x}$, ta có $\\dfrac{1}{u+1} = \\dfrac{x}{x+y}$, nên tích phân tổng quát là: $$\\ln\\left|1 + \\frac{y}{x}\\right| + \\frac{x}{x + y} = \\ln\\left|\\frac{C}{x}\\right| \\quad (C \\ne 0).$$ (Rút gọn tương đương: $\\ln|x+y| + \\frac{x}{x+y} = \\ln|C| \\iff |x+y|\\,e^{\\frac{x}{x+y}} = |C|$.)",
+          "lyDo": "Trả về biến gốc $x, y$ và kiểm tra tương đương bằng quy tắc cộng logarit.",
+          "dung": [
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-2.b",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $xy + y^2 = (2x^2 + xy)y'$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Xét riêng $y = 0$, sau đó đặt $y = ux$ ($x \\ne 0$) với $y' = u + xu'$.",
+      "dapSo": "Nghiệm riêng: $y = 0$. Với $x \\ne 0$ và $y \\ne 0$, tích phân tổng quát là $\\ln\\left(\\dfrac{y^2}{x^2}\\right) + \\dfrac{y}{x} = \\ln\\left|\\dfrac{C}{x}\\right|$ ($C \\ne 0$), tương đương $y^2 e^{\\frac{y}{x}} = C_1 x$ ($C_1 \\in \\mathbb{R}$, bao gồm $y = 0$ khi $C_1 = 0$).",
+      "loiGiai": [
+        {
+          "buoc": "Kiểm tra $y = 0$ ($y' = 0$): hai vế đều bằng $0$, nên $y = 0$ là một nghiệm riêng. Với $x = 0$, phương trình cho $y^2 = 0 \\implies y = 0$.",
+          "lyDo": "Xét trước trường hợp $y = 0$ và $x = 0$ trước khi chia cho $x^2$ và $u$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Với $x \\ne 0$ và $y \\ne 0$, chia hai vế cho $x^2$: $$\\frac{y}{x} + \\left(\\frac{y}{x}\\right)^2 = \\left(2 + \\frac{y}{x}\\right)y'.$$ Đặt $y = ux$ ($u \\ne 0$), suy ra $y' = u + xu'$. Thay vào ta được: $$u + u^2 = (2 + u)(u + xu').$$",
+          "lyDo": "Đưa phương trình đẳng cấp về biến $u = \\frac{y}{x}$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Khai triển và rút gọn vế phải: $$u + u^2 = 2u + u^2 + (2 + u)xu' \\iff -u = (2 + u)x\\frac{\\mathrm{d}u}{\\mathrm{d}x}.$$",
+          "lyDo": "Nhân phân phối và triệt tiêu $u^2$ ở cả hai vế.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Vì $u \\ne 0$ và $x \\ne 0$, tách biến: $$\\frac{2 + u}{u}\\,\\mathrm{d}u = -\\frac{\\mathrm{d}x}{x} \\iff \\left(\\frac{2}{u} + 1\\right)\\mathrm{d}u = -\\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Chuyển về phương trình tách biến và chia từng hạng tử ở tử cho $u$.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (đặt hằng số tích phân là $\\ln|C|$, $C \\ne 0$): $$2\\ln|u| + u = -\\ln|x| + \\ln|C| \\iff \\ln(u^2) + u = \\ln\\left|\\frac{C}{x}\\right|.$$",
+          "lyDo": "Áp dụng $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$, $\\int \\mathrm{d}u = u$ và quy tắc $2\\ln|u| = \\ln(u^2)$.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Thay ngược $u = \\dfrac{y}{x}$, ta thu được tích phân tổng quát: $$\\ln\\left(\\frac{y^2}{x^2}\\right) + \\frac{y}{x} = \\ln\\left|\\frac{C}{x}\\right| \\quad (C \\ne 0).$$ (Tương đương: $y^2 e^{\\frac{y}{x}} = C_1 x$ với $C_1 = \\pm C$.)",
+          "lyDo": "Chuyển về biến ban đầu $x, y$; nếu viết dưới dạng $y^2 e^{y/x} = C_1 x$ và cho $C_1 = 0$ thì bao gồm luôn nghiệm $y = 0$.",
+          "dung": [
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-2.c",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $xy' = y\\ln\\left|\\dfrac{y}{x}\\right|$.",
+      "nen": [
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Xét điều kiện $x \\ne 0$, $y \\ne 0$. Đặt $y = ux$ thu được $xu' = u(\\ln|u| - 1)$, tách biến và đặt $t = \\ln|u| - 1$.",
+      "dapSo": "Với $x \\ne 0$, $y \\ne 0$: nghiệm tổng quát là $y = \\pm x e^{Cx + 1}$ ($C \\in \\mathbb{R}$; khi $C = 0$ thu được hai nghiệm riêng $y = \\pm e x$). (Ghi chú đối chiếu GT: giáo trình in thiếu dấu $\\pm$, ghi $y = x e^{Cx+1}$ và tách riêng $y = \\pm ex$, $y = 0$; thực tế $y = 0$ không thuộc miền xác định của $\\ln|y/x|$ nhưng thỏa mãn theo nghĩa giới hạn $\\lim_{y \\to 0} y\\ln|y/x| = 0$.)",
+      "loiGiai": [
+        {
+          "buoc": "Tìm điều kiện xác định: để $\\ln\\left|\\frac{y}{x}\\right|$ có nghĩa, cần $x \\ne 0$ và $y \\ne 0$. (Xét theo giới hạn: khi $y \\to 0$ với $x \\ne 0$ cố định thì $y\\ln\\left|\\frac{y}{x}\\right| \\to 0$, nên theo quy ước mở rộng của giáo trình $y = 0$ được xem là nghiệm riêng giới hạn.)",
+          "lyDo": "Hàm $\\ln A$ chỉ xác định khi $A > 0$.",
+          "dung": [
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Chia hai vế cho $x \\ne 0$ được $y' = \\dfrac{y}{x}\\ln\\left|\\dfrac{y}{x}\\right|$. Đặt $y = ux$ ($u \\ne 0$), ta có $y' = u + xu'$, thay vào phương trình: $$u + xu' = u\\ln|u| \\iff x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = u(\\ln|u| - 1).$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp $y = ux$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Xét $\\ln|u| - 1 = 0 \\iff |u| = e \\iff u = \\pm e$, tức $y = \\pm ex$. Kiểm tra trực tiếp: với $y = \\pm ex$ thì $xy' = \\pm ex$ và $y\\ln\\left|\\frac{y}{x}\\right| = (\\pm ex)\\ln e = \\pm ex$ (đúng). Vậy $y = \\pm ex$ là hai nghiệm riêng.",
+          "lyDo": "Kiểm tra nghiệm làm triệt tiêu nhân tử $(\\ln|u| - 1)$ trước khi chia.",
+          "dung": [
+            "C5-1",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Với $\\ln|u| \\ne 1$, tách biến: $$\\frac{\\mathrm{d}u}{u(\\ln|u| - 1)} = \\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Đưa về phương trình tách biến theo $u$ và $x$.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Lấy tích phân vế trái bằng cách đặt $t = \\ln|u| - 1$, suy ra $\\mathrm{d}t = \\dfrac{\\mathrm{d}u}{u}$: $$\\int \\frac{\\mathrm{d}u}{u(\\ln|u| - 1)} = \\int \\frac{\\mathrm{d}t}{t} = \\ln|t| + C_1 = \\ln\\big|\\ln|u| - 1\\big| + C_1.$$",
+          "lyDo": "Áp dụng đổi biến số với đạo hàm $(\\ln|u|)' = \\frac{1}{u}$ và nguyên hàm $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$.",
+          "dung": [
+            "N-DH-3",
+            "N-NH-1",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Tích phân vế phải là $\\ln|x| + C_2$. Đồng nhất hai vế và viết $C_2 - C_1 = \\ln|C_0|$ ($C_0 \\ne 0$): $$\\ln\\big|\\ln|u| - 1\\big| = \\ln|C_0 x| \\implies \\ln|u| - 1 = Cx,$$ với $C = \\pm C_0 \\ne 0$ (hấp thụ cả hai dấu $\\pm$ của trị tuyệt đối).",
+          "lyDo": "Dùng tính chất hàm logarit một-một và quy ước hằng số thực khác $0$.",
+          "dung": [
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Giải theo $u$: $\\ln|u| = Cx + 1 \\implies |u| = e^{Cx + 1} \\implies u = \\pm e^{Cx + 1}$. Thay $u = \\dfrac{y}{x}$, thu được: $$y = \\pm x e^{Cx + 1}.$$",
+          "lyDo": "Khi phá trị tuyệt đối $|u| = e^{Cx+1}$ bắt buộc phải giữ cả hai dấu $\\pm$ (trường hợp $u < 0$, tức $y$ và $x$ trái dấu, vẫn thỏa mãn phương trình gốc vì $|y/x|$ không đổi). Nếu cho $C = 0$ thì thu được đúng hai nghiệm $y = \\pm ex$.",
+          "dung": [
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-2.d",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $(y - x)y\\,\\mathrm{d}x + x^2\\,\\mathrm{d}y = 0$.",
+      "nen": [
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Xét riêng $y = 0$ và $x = 0$, sau đó đặt $y = ux$ sẽ thu được $u^2\\,\\mathrm{d}x + x\\,\\mathrm{d}u = 0$.",
+      "dapSo": "Nghiệm riêng: $y = 0$ (và nghiệm đứng $x = 0$). Với $x \\ne 0$, $y \\ne 0$, nghiệm tổng quát là $y = \\dfrac{x}{\\ln|Cx|}$ ($C \\ne 0$, $|Cx| \\ne 1$).",
+      "loiGiai": [
+        {
+          "buoc": "Kiểm tra các nghiệm đặc biệt: với $y = 0$ ($\\mathrm{d}y = 0$), phương trình cho $0 + 0 = 0$ (đúng); với $x = 0$ ($\\mathrm{d}x = 0$), phương trình cũng thỏa mãn.",
+          "lyDo": "Xét trước các giá trị làm bằng $0$ hai biến trước khi chia và đặt $y = ux$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Với $x \\ne 0$ và $y \\ne 0$, phương trình thuần nhất cấp $2$. Đặt $y = ux$ ($u \\ne 0$), suy ra $\\mathrm{d}y = u\\,\\mathrm{d}x + x\\,\\mathrm{d}u$. Thay vào phương trình: $$(ux - x)(ux)\\,\\mathrm{d}x + x^2(u\\,\\mathrm{d}x + x\\,\\mathrm{d}u) = 0.$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp và quy tắc vi phân của tích.",
+          "dung": [
+            "C5-2",
+            "N-DH-1"
+          ]
+        },
+        {
+          "buoc": "Chia hai vế cho $x^2 > 0$ rồi thu gọn: $$(u^2 - u + u)\\,\\mathrm{d}x + x\\,\\mathrm{d}u = 0 \\iff u^2\\,\\mathrm{d}x + x\\,\\mathrm{d}u = 0.$$",
+          "lyDo": "Triệt tiêu $-u$ và $+u$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Vì $u \\ne 0$ và $x \\ne 0$, tách biến: $$\\frac{\\mathrm{d}u}{u^2} = -\\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Đưa về phương trình tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế: $$-\\frac{1}{u} = -\\ln|x| - \\ln|C| \\iff \\frac{1}{u} = \\ln|Cx| \\quad (C \\ne 0).$$",
+          "lyDo": "Áp dụng nguyên hàm $\\int u^{-2}\\,\\mathrm{d}u = -u^{-1}$, $\\int \\frac{\\mathrm{d}x}{x} = \\ln|x|$ và quy tắc cộng hai logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Thay $u = \\dfrac{y}{x}$ và giải theo $y$ (với $|Cx| \\ne 1$): $$\\frac{x}{y} = \\ln|Cx| \\implies y = \\frac{x}{\\ln|Cx|}.$$",
+          "lyDo": "Đảo ngược phân số để thu được nghiệm tổng quát tường minh.",
+          "dung": [
+            "N-DS-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-2.e",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $xy' = y + \\sqrt{x^2 + y^2}$ thỏa điều kiện đầu $y(1) = 0$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Xét riêng $x > 0$ và $x < 0$ khi đưa $x$ vào trong căn bậc hai: $\\sqrt{x^2} = |x|$. Sau đó đặt $y = ux$ và dùng $\\int \\frac{\\mathrm{d}u}{\\sqrt{u^2+1}} = \\ln|u + \\sqrt{u^2+1}| + C$.",
+      "dapSo": "Với mọi $x \\ne 0$, nghiệm tổng quát là $y = \\dfrac{C^2 x^2 - 1}{2C}$ với $C > 0$ (tương đương $y = -\\dfrac{1 - C^2 x^2}{2C}$ với $C > 0$, hoặc $y = \\dfrac{1 - K^2 x^2}{2K}$ với $K < 0$). Nghiệm riêng thỏa $y(1) = 0$ ứng với $C = 1$: $y = \\dfrac{x^2 - 1}{2}$. (Ghi chú đối chiếu GT: giáo trình viết $y = \\pm\\frac{1-C^2x^2}{2C}$ nhưng cần lưu ý ràng buộc dấu $C > 0$ cho dấu $-$ và $C < 0$ cho dấu $+$ để thỏa dấu của $\\sqrt{x^2+y^2} \\ge 0$.)",
+      "loiGiai": [
+        {
+          "buoc": "Xét $x = 0$: phương trình trở thành $0 = y + |y|$, đúng với mọi $y \\le 0$. Với $x \\ne 0$, chia hai vế cho $x$: $$y' = \\frac{y}{x} + \\frac{|x|}{x}\\sqrt{1 + \\left(\\frac{y}{x}\\right)^2}.$$",
+          "lyDo": "Dùng đồng nhất thức $\\sqrt{x^2} = |x|$ nên dấu trước căn phụ thuộc vào dấu của $x$.",
+          "dung": [
+            "N-DS-7",
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 1 ($x > 0$): $\\frac{|x|}{x} = 1$. Đặt $y = ux$, suy ra $y' = u + xu'$, thay vào được: $$u + xu' = u + \\sqrt{1 + u^2} \\iff \\frac{\\mathrm{d}u}{\\sqrt{1 + u^2}} = \\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp $y = ux$ và tách biến (vì $\\sqrt{1+u^2} \\ge 1 > 0$).",
+          "dung": [
+            "C5-2",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (để ý $u + \\sqrt{1+u^2} > 0$ với mọi $u \\in \\mathbb{R}$, và đặt hằng số là $\\ln C$ với $C > 0$): $$\\ln\\left(u + \\sqrt{1 + u^2}\\right) = \\ln x + \\ln C \\implies u + \\sqrt{1 + u^2} = Cx.$$",
+          "lyDo": "Áp dụng nguyên hàm mở rộng $\\int \\frac{\\mathrm{d}u}{\\sqrt{u^2 + 1}} = \\ln|u + \\sqrt{u^2+1}|$ và quy tắc cộng logarit.",
+          "dung": [
+            "N-NH-7",
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Giải theo $u$: chuyển $u$ sang vế phải $\\sqrt{1 + u^2} = Cx - u$. Bình phương hai vế: $$1 + u^2 = C^2 x^2 - 2Cxu + u^2 \\iff 2Cxu = C^2 x^2 - 1 \\iff u = \\frac{C^2 x^2 - 1}{2Cx}.$$ (Kiểm tra điều kiện không âm: $Cx - u = \\frac{C^2 x^2 + 1}{2Cx} > 0$ luôn đúng vì $C > 0$, $x > 0$.) Thay $u = \\frac{y}{x}$, thu được: $$y = \\frac{C^2 x^2 - 1}{2C} \\quad (C > 0).$$",
+          "lyDo": "Khử căn bằng bình phương và kiểm tra lại điều kiện tương đương $Cx - u \\ge 0$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 2 ($x < 0$): $\\frac{|x|}{x} = -1$. Đặt $y = ux$, suy ra $u + xu' = u - \\sqrt{1+u^2}$, tức $\\frac{\\mathrm{d}u}{\\sqrt{1+u^2}} = -\\frac{\\mathrm{d}x}{x}$. Tích phân hai vế với hằng số $\\ln C_1$ ($C_1 > 0$): $$\\ln\\left(u + \\sqrt{1 + u^2}\\right) = -\\ln(-x) + \\ln C_1 \\implies u + \\sqrt{1 + u^2} = -\\frac{C_1}{x}.$$",
+          "lyDo": "Với $x < 0$ thì $|x| = -x > 0$.",
+          "dung": [
+            "C5-2",
+            "C5-1",
+            "N-NH-7",
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Chuyển $u$ sang vế phải: $\\sqrt{1+u^2} = -\\frac{C_1}{x} - u$. Bình phương hai vế: $$1 + u^2 = \\frac{C_1^2}{x^2} + \\frac{2C_1 u}{x} + u^2 \\iff \\frac{2C_1 u}{x} = \\frac{x^2 - C_1^2}{x^2} \\iff 2C_1 y = x^2 - C_1^2 \\iff y = \\frac{x^2 - C_1^2}{2C_1}.$$ (Kiểm tra: $-\\frac{C_1}{x} - u = -\\frac{x^2 + C_1^2}{2C_1 x} > 0$ luôn đúng vì $C_1 > 0$, $x < 0$.) Đặt $C = \\frac{1}{C_1} > 0$, ta lại được $y = \\dfrac{C^2 x^2 - 1}{2C}$ ($C > 0$).",
+          "lyDo": "Biến đổi đại số chính xác và thống nhất tham số giữa hai miền $x > 0$ và $x < 0$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = 1$, $y = 0$ (thuộc trường hợp $x > 0$, $C > 0$): $$0 = \\frac{C^2 \\cdot 1^2 - 1}{2C} \\iff C^2 = 1 \\implies C = 1 \\quad (\\text{do } C > 0).$$ Vậy nghiệm riêng là $y = \\dfrac{x^2 - 1}{2}$.",
+          "lyDo": "Loại giá trị $C = -1$ vì không thỏa điều kiện $C > 0$ (nếu thay $C = -1$ thì $y = \\frac{1-x^2}{2}$, tại $x=2$ vế trái là $-4$ còn vế phải là $-\\frac{3}{2} + \\frac{5}{2} = 1 \\ne -4$).",
+          "dung": [
+            "N-DS-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-2.f",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $y' = \\dfrac{x + y}{x - y}$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Đặt $y = ux$ ($x \\ne 0$), đưa về $\\frac{1 - u}{1 + u^2}\\,\\mathrm{d}u = \\frac{\\mathrm{d}x}{x}$ rồi tách thành hai tích phân cơ bản.",
+      "dapSo": "Tích phân tổng quát: $-\\ln\\sqrt{1 + \\dfrac{y^2}{x^2}} + \\arctan\\dfrac{y}{x} = \\ln|Cx|$ ($C \\ne 0$), tương đương $\\sqrt{x^2 + y^2} = C_1 e^{\\arctan\\frac{y}{x}}$ ($C_1 > 0$).",
+      "loiGiai": [
+        {
+          "buoc": "Điều kiện xác định: $x \\ne y$. Kiểm tra $x = 0$: phương trình cho $y' = -1$, không có đường nghiệm đứng $x = 0$ (vì $\\mathrm{d}x = 0$ thay vào $(x+y)\\mathrm{d}x - (x-y)\\mathrm{d}y = 0$ cho $y\\,\\mathrm{d}y = 0$).",
+          "lyDo": "Mẫu số $x - y$ phải khác $0$ và kiểm tra riêng $x = 0$.",
+          "dung": [
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Với $x \\ne 0$, chia tử và mẫu vế phải cho $x$: $$y' = \\frac{1 + \\frac{y}{x}}{1 - \\frac{y}{x}}.$$ Đặt $y = ux$ ($u \\ne 1$), ta có $y' = u + xu'$, thay vào phương trình: $$u + x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1 + u}{1 - u}.$$",
+          "lyDo": "Áp dụng phương pháp giải phương trình thuần nhất (đẳng cấp).",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Chuyển $u$ sang vế phải và quy đồng: $$x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1 + u - u(1 - u)}{1 - u} = \\frac{1 + u^2}{1 - u}.$$",
+          "lyDo": "Thu gọn phân thức đại số.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Vì $1 + u^2 \\ge 1 > 0$ với mọi $u \\in \\mathbb{R}$, tách biến: $$\\frac{1 - u}{1 + u^2}\\,\\mathrm{d}u = \\frac{\\mathrm{d}x}{x} \\iff \\left(\\frac{1}{1 + u^2} - \\frac{u}{1 + u^2}\\right)\\mathrm{d}u = \\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Đưa về phương trình tách biến và tách tử số thành hiệu hai phân thức.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (đặt hằng số là $\\ln|C|$, $C \\ne 0$): $$\\int \\frac{\\mathrm{d}u}{1 + u^2} - \\frac{1}{2}\\int \\frac{\\mathrm{d}(1 + u^2)}{1 + u^2} = \\int \\frac{\\mathrm{d}x}{x} \\implies \\arctan u - \\frac{1}{2}\\ln(1 + u^2) = \\ln|x| + \\ln|C|.$$",
+          "lyDo": "Áp dụng $\\int \\frac{\\mathrm{d}u}{1+u^2} = \\arctan u$, đổi biến $t = 1 + u^2$ và $\\int \\frac{\\mathrm{d}x}{x} = \\ln|x|$.",
+          "dung": [
+            "N-NH-1",
+            "N-NH-6",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Viết $\\frac{1}{2}\\ln(1+u^2) = \\ln\\sqrt{1+u^2}$ và $\\ln|x| + \\ln|C| = \\ln|Cx|$: $$-\\ln\\sqrt{1 + u^2} + \\arctan u = \\ln|Cx| \\quad (u = \\frac{y}{x},; C \\ne 0).$$ (Tương đương: $\\sqrt{x^2 + y^2} = C_1 e^{\\arctan\\frac{y}{x}}$ với $C_1 = \\frac{1}{|C|} > 0$.)",
+          "lyDo": "Dùng quy tắc logarit và trả về biến ban đầu $x, y$.",
+          "dung": [
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-2.g",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $xy' = xe^{\\frac{y}{x}} + y$ thỏa điều kiện đầu $y(1) = 0$.",
+      "nen": [
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Chia hai vế cho $x \\ne 0$, đặt $y = ux$ thu được $xu' = e^u$, rồi tách biến $e^{-u}\\,\\mathrm{d}u = \\frac{\\mathrm{d}x}{x}$.",
+      "dapSo": "Nghiệm tổng quát: $y = x\\ln\\!\\left(\\dfrac{1}{\\ln\\left|\\frac{C}{x}\\right|}\\right)$ (với $0 < |x| < |C|$). Nghiệm riêng thỏa $y(1) = 0$ ứng với $C = \\pm e$: $y = -x\\ln(1 - \\ln|x|)$ (với $0 < |x| < e$).",
+      "loiGiai": [
+        {
+          "buoc": "Điều kiện xác định: $x \\ne 0$. Chia hai vế cho $x$: $$y' = e^{\\frac{y}{x}} + \\frac{y}{x}.$$",
+          "lyDo": "Để biểu thức $\\frac{y}{x}$ có nghĩa thì $x \\ne 0$, và phương trình ở dạng thuần nhất cấp $0$.",
+          "dung": [
+            "N-DS-7",
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Đặt $y = ux$, ta có $y' = u + xu'$. Thay vào phương trình: $$u + x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = e^u + u \\iff x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = e^u.$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp và triệt tiêu $u$ ở hai vế.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Vì $e^u > 0$ với mọi $u \\in \\mathbb{R}$ và $x \\ne 0$, tách biến: $$e^{-u}\\,\\mathrm{d}u = \\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Đưa về phương trình tách biến mà không mất nghiệm.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (viết hằng số tích phân là $\\ln|C|$ với $C \\ne 0$): $$-e^{-u} = \\ln|x| - \\ln|C| \\iff e^{-u} = \\ln\\left|\\frac{C}{x}\\right|.$$",
+          "lyDo": "Áp dụng $\\int e^{-u}\\,\\mathrm{d}u = -e^{-u}$, $\\int \\frac{\\mathrm{d}x}{x} = \\ln|x|$ và quy tắc hiệu hai logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-NH-5",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Để $e^{-u} > 0$, cần $\\ln\\left|\\frac{C}{x}\\right| > 0 \\iff 0 < |x| < |C|$. Khi đó: $$e^u = \\frac{1}{\\ln\\left|\\frac{C}{x}\\right|} \\implies u = \\ln\\left(\\frac{1}{\\ln\\left|\\frac{C}{x}\\right|}\\right) \\implies y = x\\ln\\left(\\frac{1}{\\ln\\left|\\frac{C}{x}\\right|}\\right).$$",
+          "lyDo": "Nghịch đảo hai vế, lấy logarit tự nhiên và thay ngược $u = \\frac{y}{x}$.",
+          "dung": [
+            "N-ML-1",
+            "N-ML-3",
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = 1$, $y = 0$: $$0 = 1\\cdot \\ln\\left(\\frac{1}{\\ln|C|}\\right) \\iff \\frac{1}{\\ln|C|} = 1 \\iff \\ln|C| = 1 \\implies |C| = e \\implies C = \\pm e.$$",
+          "lyDo": "Sử dụng $\\ln 1 = 0$ và $\\ln e = 1$.",
+          "dung": [
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Kết luận: với $|C| = e$ (và $0 < |x| < e$), ta có $\\ln\\left|\\frac{e}{x}\\right| = 1 - \\ln|x| > 0$, nên nghiệm riêng là $y = -x\\ln(1 - \\ln|x|)$.",
+          "lyDo": "Rút gọn bằng quy tắc $\\ln\\frac{1}{a} = -\\ln a$ và $\\ln\\frac{e}{|x|} = 1 - \\ln|x|$.",
+          "dung": [
+            "N-ML-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-3.a",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $(y - x)\\,\\mathrm{d}x + (y + x)\\,\\mathrm{d}y = 0$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Đặt $y = ux$ ($x \\ne 0$), đưa về $\\frac{u+1}{u^2 + 2u - 1}\\,\\mathrm{d}u = -\\frac{\\mathrm{d}x}{x}$, để ý $(u^2 + 2u - 1)' = 2(u + 1)$.",
+      "dapSo": "Tích phân tổng quát: $y^2 + 2xy - x^2 = C$ ($C \\in \\mathbb{R}$, bao gồm cả hai đường nghiệm riêng $y = (-1 \\pm \\sqrt{2})x$ ứng với $C = 0$).",
+      "loiGiai": [
+        {
+          "buoc": "Kiểm tra $M(x,y) = y - x$ và $N(x,y) = y + x$: đều thuần nhất cấp $1$. Xét riêng $x = 0$ ($\\mathrm{d}x = 0$): phương trình cho $y\\,\\mathrm{d}y = 0$, không tạo ra nghiệm đứng $x = 0$.",
+          "lyDo": "Xác nhận phương trình đẳng cấp theo Định nghĩa 5.4 và xét trước $x = 0$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Với $x \\ne 0$, đặt $y = ux$, suy ra $\\mathrm{d}y = u\\,\\mathrm{d}x + x\\,\\mathrm{d}u$. Thay vào phương trình: $$(ux - x)\\,\\mathrm{d}x + (ux + x)(u\\,\\mathrm{d}x + x\\,\\mathrm{d}u) = 0.$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp và vi phân của tích.",
+          "dung": [
+            "C5-2",
+            "N-DH-1"
+          ]
+        },
+        {
+          "buoc": "Chia hai vế cho $x \\ne 0$ rồi gom hạng tử: $$(u - 1 + u^2 + u)\\,\\mathrm{d}x + x(u + 1)\\,\\mathrm{d}u = 0 \\iff (u^2 + 2u - 1)\\,\\mathrm{d}x + x(u + 1)\\,\\mathrm{d}u = 0.$$",
+          "lyDo": "Khai triển và thu gọn biểu thức đại số.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Xét $u^2 + 2u - 1 = 0 \\iff u = -1 \\pm \\sqrt{2}$: ta được hai nghiệm riêng $y = (-1 \\pm \\sqrt{2})x$ (thử trực tiếp vào phương trình đều đúng).",
+          "lyDo": "Kiểm tra nghiệm làm triệt tiêu nhân tử $(u^2 + 2u - 1)$ trước khi chia.",
+          "dung": [
+            "N-DS-3",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Với $u^2 + 2u - 1 \\ne 0$, tách biến: $$\\frac{u + 1}{u^2 + 2u - 1}\\,\\mathrm{d}u = -\\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Đưa về phương trình tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (đặt $t = u^2 + 2u - 1$, $\\mathrm{d}t = 2(u + 1)\\,\\mathrm{d}u$): $$\\frac{1}{2}\\ln|u^2 + 2u - 1| = -\\ln|x| + C_1 \\iff \\ln\\big|x^2(u^2 + 2u - 1)\\big| = 2C_1.$$",
+          "lyDo": "Áp dụng đổi biến số, nguyên hàm $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$ và quy tắc cộng logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Mũ hóa hai vế với $C = \\pm e^{2C_1} \\ne 0$ rồi thay $u = \\dfrac{y}{x}$: $$x^2\\left(\\frac{y^2}{x^2} + \\frac{2y}{x} - 1\\right) = C \\iff y^2 + 2xy - x^2 = C.$$ Khi cho $C = 0$ ta thu được luôn hai nghiệm $y = (-1 \\pm \\sqrt{2})x$ (và kiểm tra trực tiếp thấy $y^2 + 2xy - x^2 = C$ còn đúng tại $x = 0$ với $y = \\pm\\sqrt{C}$ khi $C > 0$).",
+          "lyDo": "Hợp nhất tất cả nghiệm về một tích phân tổng quát gọn nhất.",
+          "dung": [
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-3.b",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $x\\,\\mathrm{d}y - y\\,\\mathrm{d}x = \\sqrt{x^2 + y^2}\\,\\mathrm{d}x$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Viết phương trình dưới dạng $xy' = y + \\sqrt{x^2+y^2}$ ($x \\ne 0$), đặt $y = ux$ và xét riêng cả $x > 0$ lẫn $x < 0$.",
+      "dapSo": "Tích phân tổng quát (với $x \\ne 0$): $C^2 x^2 - 2Cy - 1 = 0$ với $C > 0$ (tức $y = \\dfrac{C^2 x^2 - 1}{2C}$). (Ghi chú đối chiếu GT: giáo trình viết $C^2x^2 - 2Cy - 1 = 0$ không nêu điều kiện $C > 0$; thực tế cần $C > 0$ để thỏa dấu không âm của $\\sqrt{x^2+y^2}$ khi phá căn.)",
+      "loiGiai": [
+        {
+          "buoc": "Chuyển phương trình về dạng $x\\,\\mathrm{d}y = (y + \\sqrt{x^2 + y^2})\\,\\mathrm{d}x$. Khi $x = 0$ ($\\mathrm{d}x = 0$), ta được $0 = 0$ (đường $x = 0$ thỏa). Với $x \\ne 0$, chia hai vế cho $x\\,\\mathrm{d}x$: $$y' = \\frac{y}{x} + \\frac{|x|}{x}\\sqrt{1 + \\left(\\frac{y}{x}\\right)^2}.$$",
+          "lyDo": "Đưa phương trình về dạng đẳng cấp và tách $\\sqrt{x^2} = |x|$ chính xác theo dấu của $x$.",
+          "dung": [
+            "C5-2",
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 1 ($x > 0$): đặt $y = ux$ ($y' = u + xu'$), được $u + xu' = u + \\sqrt{1+u^2} \\iff \\dfrac{\\mathrm{d}u}{\\sqrt{1+u^2}} = \\dfrac{\\mathrm{d}x}{x}$.",
+          "lyDo": "Áp dụng phép thế đẳng cấp và tách biến.",
+          "dung": [
+            "C5-2",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế với hằng số $\\ln C$ ($C > 0$): $$\\ln\\left(u + \\sqrt{1 + u^2}\\right) = \\ln x + \\ln C \\implies u + \\sqrt{1 + u^2} = Cx.$$ Chuyển vế và bình phương: $\\sqrt{1+u^2} = Cx - u \\implies 1 + u^2 = C^2 x^2 - 2Cxu + u^2 \\iff C^2 x^2 - 2Cxu - 1 = 0$. Thay $u = \\frac{y}{x}$, thu được: $$C^2 x^2 - 2Cy - 1 = 0 \\quad (C > 0).$$ (Kiểm tra điều kiện không âm: $Cx - u = \\frac{C^2x^2 + 1}{2Cx} > 0$, luôn thỏa.)",
+          "lyDo": "Dùng nguyên hàm $\\int \\frac{\\mathrm{d}u}{\\sqrt{u^2+1}} = \\ln|u+\\sqrt{u^2+1}|$ và kiểm tra lại điều kiện khi bình phương hai vế.",
+          "dung": [
+            "N-NH-7",
+            "N-ML-2",
+            "N-ML-3",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 2 ($x < 0$): đặt $y = ux$, được $u + xu' = u - \\sqrt{1+u^2} \\iff \\dfrac{\\mathrm{d}u}{\\sqrt{1+u^2}} = -\\dfrac{\\mathrm{d}x}{x}$. Tích phân hai vế với hằng số $\\ln C_1$ ($C_1 > 0$): $$\\ln\\left(u + \\sqrt{1 + u^2}\\right) = -\\ln(-x) + \\ln C_1 \\implies \\sqrt{1 + u^2} = -\\frac{C_1}{x} - u.$$",
+          "lyDo": "Khi $x < 0$ thì $\\frac{|x|}{x} = -1$ và $|x| = -x$.",
+          "dung": [
+            "C5-2",
+            "C5-1",
+            "N-NH-7",
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Bình phương hai vế: $1 + u^2 = \\frac{C_1^2}{x^2} + \\frac{2C_1 u}{x} + u^2 \\iff x^2 - 2C_1 xu - C_1^2 = 0$. Thay $xu = y$, chia hai vế cho $C_1^2$ và đặt $C = \\frac{1}{C_1} > 0$: $$C^2 x^2 - 2Cy - 1 = 0 \\quad (C > 0).$$ (Kiểm tra điều kiện không âm: $-\\frac{C_1}{x} - u = -\\frac{x^2 + C_1^2}{2C_1 x} > 0$, luôn thỏa vì $C_1 > 0$, $x < 0$.)",
+          "lyDo": "Biến đổi đại số đưa về cùng dạng tích phân tổng quát như trường hợp $x > 0$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Kết luận: trên cả hai miền $x > 0$ và $x < 0$, tích phân tổng quát là $C^2 x^2 - 2Cy - 1 = 0$ với $C > 0$ (cùng kiểm tra được nếu $C < 0$ thì tại $C = -1$, $x = 2$, $y = -\\frac{3}{2}$, $y' = -2$, vế trái là $-\\frac{5}{2}$ khác vế phải $+\\frac{5}{2}$).",
+          "lyDo": "Khẳng định điều kiện $C > 0$ bảo đảm nghiệm đúng phương trình ban đầu.",
+          "dung": [
+            "C5-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-3.c",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $xyy' + x^2 - 2y^2 = 0$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Đặt $y = ux$ ($x \\ne 0$), đưa về $\\frac{u}{u^2 - 1}\\,\\mathrm{d}u = \\frac{\\mathrm{d}x}{x}$.",
+      "dapSo": "Hai nghiệm riêng là $y = \\pm x$. Nghiệm tổng quát: $y = \\pm x\\sqrt{1 + Cx^2}$ ($C \\in \\mathbb{R}$, với điều kiện $1 + Cx^2 \\ge 0$ và $x \\ne 0$; cho $C = 0$ bao gồm luôn $y = \\pm x$).",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình tương đương $(x^2 - 2y^2)\\,\\mathrm{d}x + xy\\,\\mathrm{d}y = 0$, thuần nhất cấp $2$. Kiểm tra $x = 0$: thay vào phương trình được $-2y^2 = 0 \\implies y = 0$ (tại $x = 0$, $y = 0$ bị suy biến). Xét $x \\ne 0$.",
+          "lyDo": "Xác nhận dạng phương trình đẳng cấp theo Định nghĩa 5.4.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Đặt $y = ux$, suy ra $y' = u + xu'$. Thay vào $xyy' + x^2 - 2y^2 = 0$: $$x^2 u(u + xu') + x^2 - 2x^2 u^2 = 0.$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp $y = ux$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Chia hai vế cho $x^2 > 0$ và thu gọn: $$u^2 + xuu' + 1 - 2u^2 = 0 \\iff xu\\frac{\\mathrm{d}u}{\\mathrm{d}x} = u^2 - 1.$$",
+          "lyDo": "Nhóm các hạng tử cùng loại.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Xét $u^2 - 1 = 0 \\iff u = \\pm 1$, tức $y = \\pm x$. Kiểm tra trực tiếp: với $y = \\pm x$ thì $y' = \\pm 1$, suy ra $xyy' + x^2 - 2y^2 = x^2 + x^2 - 2x^2 = 0$ (đúng). Vậy $y = \\pm x$ là hai nghiệm riêng.",
+          "lyDo": "Kiểm tra các nghiệm làm triệt tiêu nhân tử $(u^2 - 1)$ trước khi chia.",
+          "dung": [
+            "C5-1",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Với $u \\ne \\pm 1$, tách biến: $$\\frac{u}{u^2 - 1}\\,\\mathrm{d}u = \\frac{\\mathrm{d}x}{x}.$$",
+          "lyDo": "Đưa về phương trình tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (đặt $t = u^2 - 1$, $\\mathrm{d}t = 2u\\,\\mathrm{d}u$): $$\\frac{1}{2}\\ln|u^2 - 1| = \\ln|x| + C_1 \\iff \\ln|u^2 - 1| = \\ln(x^2) + 2C_1.$$",
+          "lyDo": "Áp dụng đổi biến số, nguyên hàm $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$ và quy tắc $2\\ln|x| = \\ln(x^2)$.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Mũ hóa hai vế với $C = \\pm e^{2C_1} \\ne 0$: $$u^2 - 1 = Cx^2 \\iff u^2 = 1 + Cx^2 \\iff u = \\pm\\sqrt{1 + Cx^2} \\quad (1 + Cx^2 \\ge 0).$$ Thay $u = \\frac{y}{x}$, thu được $y = \\pm x\\sqrt{1 + Cx^2}$ (cho phép $C = 0$ thì bao gồm cả $y = \\pm x$).",
+          "lyDo": "Khử logarit và giải $y$ theo $x$ kèm điều kiện biểu thức dưới căn không âm.",
+          "dung": [
+            "N-ML-3",
+            "N-DS-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-3.d",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân $(3x^2 + y^2)y + (y^2 - x^2)xy' = 0$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-2",
+        "C5-1"
+      ],
+      "goiY": "Xét $y = 0$ và $x = 0$, sau đó đặt $y = ux$ và phân tích $\\frac{u^2 - 1}{u(u^2 + 1)} = \\frac{2u}{u^2 + 1} - \\frac{1}{u}$.",
+      "dapSo": "Nghiệm tổng quát (dạng ẩn): $x(y^2 + x^2) = Cy$ ($C \\in \\mathbb{R}$; bao gồm cả nghiệm $x = 0$ khi $C = 0$, còn $y = 0$ là nghiệm riêng đặc biệt).",
+      "loiGiai": [
+        {
+          "buoc": "Kiểm tra các nghiệm đặc biệt: khi $y = 0$ ($y' = 0$), phương trình cho $0 + 0 = 0$ (đúng); khi viết lại dưới dạng $(3x^2+y^2)y\\,\\mathrm{d}x + (y^2-x^2)x\\,\\mathrm{d}y = 0$ thì đường đứng $x = 0$ ($\\mathrm{d}x = 0$) cũng thỏa mãn.",
+          "lyDo": "Kiểm tra nghiệm làm triệt tiêu $x$ và $y$ trước khi chia.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Với $x \\ne 0$ và $y \\ne 0$, phương trình thuần nhất cấp $3$. Đặt $y = ux$ ($u \\ne 0$), ta có $y' = u + xu'$. Thay vào phương trình: $$(3x^2 + x^2 u^2)(ux) + (x^2 u^2 - x^2)x(u + xu') = 0.$$",
+          "lyDo": "Áp dụng phép thế đẳng cấp $y = ux$.",
+          "dung": [
+            "C5-2"
+          ]
+        },
+        {
+          "buoc": "Chia hai vế cho $x^3 \\ne 0$ rồi thu gọn: $$(3u + u^3) + (u^3 - u) + (u^2 - 1)xu' = 0 \\iff 2u(u^2 + 1) + (u^2 - 1)x\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 0.$$",
+          "lyDo": "Rút gọn $3u - u = 2u$ và $u^3 + u^3 = 2u^3$, sau đó đặt nhân tử chung $2u$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Vì $u \\ne 0$, $u^2 + 1 > 0$ và $x \\ne 0$, tách biến: $$\\frac{u^2 - 1}{u(u^2 + 1)}\\,\\mathrm{d}u = -\\frac{2}{x}\\,\\mathrm{d}x.$$",
+          "lyDo": "Đưa về phương trình tách biến.",
+          "dung": [
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Phân tích phân thức vế trái thành phân thức tối giản: $$\\frac{u^2 - 1}{u(u^2 + 1)} = \\frac{2u^2 - (u^2 + 1)}{u(u^2 + 1)} = \\frac{2u}{u^2 + 1} - \\frac{1}{u}.$$",
+          "lyDo": "Tách phân thức để đưa về các nguyên hàm cơ bản dạng $\\int \\frac{\\mathrm{d}t}{t}$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế (đặt hằng số là $\\ln|C|$ với $C \\ne 0$): $$\\ln(u^2 + 1) - \\ln|u| = -2\\ln|x| + \\ln|C| \\iff \\ln\\left|\\frac{x^2(u^2 + 1)}{u}\\right| = \\ln|C|.$$",
+          "lyDo": "Áp dụng $\\int \\frac{2u\\,\\mathrm{d}u}{u^2+1} = \\ln(u^2+1)$, $\\int \\frac{\\mathrm{d}u}{u} = \\ln|u|$, và quy tắc cộng/trừ logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Khử logarit và thay ngược $u = \\dfrac{y}{x}$: $$\\frac{x^2\\left(\\frac{y^2}{x^2} + 1\\right)}{\\frac{y}{x}} = C \\iff \\frac{x(y^2 + x^2)}{y} = C \\iff x(y^2 + x^2) = Cy.$$ (Cho $C = 0$ bao gồm nghiệm $x = 0$, và $y = 0$ là nghiệm riêng đã xét ở bước đầu.)",
+          "lyDo": "Hợp nhất nghiệm và trả về biến ban đầu $x, y$.",
+          "dung": [
+            "N-ML-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-4.a",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân tuyến tính cấp một $2x(x - 1)y' + (2x - 1)y + 1 = 0$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-3",
+        "C5-1"
+      ],
+      "goiY": "Giải phương trình thuần nhất để tìm $y_0 = \\frac{C}{\\sqrt{|x^2 - x|}}$, sau đó dùng biến thiên hằng số riêng biệt cho HAI trường hợp: (1) $x < 0$ hoặc $x > 1$ (đặt $x^2 - x = (x - \\frac{1}{2})^2 - \\frac{1}{4}$); (2) $0 < x < 1$ (đặt $x - x^2 = \\frac{1}{4} - (x - \\frac{1}{2})^2$).",
+      "dapSo": "Với $x < 0$ hoặc $x > 1$: $y = \\dfrac{-\\frac{1}{2}\\ln\\left|x - \\frac{1}{2} + \\sqrt{x^2 - x}\\right| + C_1}{\\sqrt{x^2 - x}}$ ($C_1 \\in \\mathbb{R}$). Với $0 < x < 1$: $y = \\dfrac{\\frac{1}{2}\\arcsin(2x - 1) + C_2}{\\sqrt{x(1 - x)}}$ ($C_2 \\in \\mathbb{R}$).",
+      "loiGiai": [
+        {
+          "buoc": "Xác định miền giải: hệ số của $y'$ là $2x(x - 1) = 0$ tại $x = 0$ và $x = 1$, nên ta xét hai miền: Trường hợp 1 là $x < 0$ hoặc $x > 1$ (khi đó $x^2 - x > 0$), và Trường hợp 2 là $0 < x < 1$ (khi đó $x - x^2 > 0$).",
+          "lyDo": "Để đưa về dạng chuẩn tuyến tính cấp 1 cần chia cho $2x(x - 1) \\ne 0$, và dấu của $x(x - 1)$ quyết định dạng căn thức khi tích phân.",
+          "dung": [
+            "N-DS-5",
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Giải phương trình thuần nhất liên kết $2x(x - 1)y' + (2x - 1)y = 0$. Với $y = 0$, phương trình thỏa mãn. Với $y \\ne 0$, tách biến: $$\\frac{\\mathrm{d}y}{y} = -\\frac{2x - 1}{2(x^2 - x)}\\,\\mathrm{d}x = -\\frac{1}{2}\\frac{\\mathrm{d}(x^2 - x)}{x^2 - x}.$$",
+          "lyDo": "Áp dụng Bước 1 của phương pháp tuyến tính cấp 1 và nhận xét $(x^2 - x)' = 2x - 1$.",
+          "dung": [
+            "C5-3",
+            "C5-1",
+            "N-DH-2"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế: $$\\ln|y| = -\\frac{1}{2}\\ln|x^2 - x| + \\ln|C| \\implies y = \\frac{C}{\\sqrt{|x^2 - x|}} \\quad (C \\in \\mathbb{R},\\text{ bao gồm } y = 0 \\text{ khi } C = 0).$$ Tách theo hai miền: $$y = \\begin{cases} \\dfrac{C}{\\sqrt{x(x - 1)}} & \\text{nếu } x < 0 \\text{ hoặc } x > 1, \\\\ \\dfrac{C}{\\sqrt{x(1 - x)}} & \\text{nếu } 0 < x < 1. \\end{cases}$$",
+          "lyDo": "Phá dấu trị tuyệt đối $|x^2 - x|$ theo từng khoảng xác định của biến $x$.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2",
+            "N-ML-3",
+            "N-DS-5"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 1 ($x < 0$ hoặc $x > 1$): biến thiên hằng số, tìm nghiệm dạng $y = \\dfrac{C(x)}{\\sqrt{x^2 - x}}$. Lấy đạo hàm: $$y' = \\frac{C'(x)}{\\sqrt{x^2 - x}} - \\frac{2x - 1}{2(x^2 - x)\\sqrt{x^2 - x}}C(x).$$ Thay vào phương trình gốc $2(x^2 - x)y' + (2x - 1)y + 1 = 0$: $$2\\sqrt{x^2 - x}\\,C'(x) - \\frac{2x - 1}{\\sqrt{x^2 - x}}C(x) + \\frac{2x - 1}{\\sqrt{x^2 - x}}C(x) + 1 = 0 \\iff C'(x) = -\\frac{1}{2\\sqrt{x^2 - x}}.$$",
+          "lyDo": "Áp dụng phương pháp biến thiên hằng số (C5-3) và quy tắc đạo hàm thương/căn thức.",
+          "dung": [
+            "C5-3",
+            "N-DH-1",
+            "N-DH-2"
+          ]
+        },
+        {
+          "buoc": "Tích phân tìm $C(x)$ trong Trường hợp 1: viết $x^2 - x = \\left(x - \\frac{1}{2}\\right)^2 - \\frac{1}{4}$ và đặt $t = x - \\frac{1}{2}$ ($\\mathrm{d}t = \\mathrm{d}x$): $$C(x) = -\\frac{1}{2}\\int \\frac{\\mathrm{d}t}{\\sqrt{t^2 - \\frac{1}{4}}} = -\\frac{1}{2}\\ln\\left|x - \\frac{1}{2} + \\sqrt{x^2 - x}\\right| + C_1.$$ Vậy trên miền $x < 0$ hoặc $x > 1$, nghiệm tổng quát là: $$y = \\frac{-\\frac{1}{2}\\ln\\left|x - \\frac{1}{2} + \\sqrt{x^2 - x}\\right| + C_1}{\\sqrt{x^2 - x}} \\quad (C_1 \\in \\mathbb{R}).$$",
+          "lyDo": "Dùng công thức nguyên hàm mở rộng $\\int \\frac{\\mathrm{d}t}{\\sqrt{t^2 + k}} = \\ln|t + \\sqrt{t^2 + k}| + C$ với $k = -\\frac{1}{4}$.",
+          "dung": [
+            "N-DS-1",
+            "N-NH-7",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 2 ($0 < x < 1$): biến thiên hằng số, tìm nghiệm dạng $y = \\dfrac{C(x)}{\\sqrt{x - x^2}}$. Lấy đạo hàm (lưu ý $(x - x^2)' = 1 - 2x = -(2x - 1)$): $$y' = \\frac{C'(x)}{\\sqrt{x - x^2}} + \\frac{2x - 1}{2(x - x^2)\\sqrt{x - x^2}}C(x).$$ Thay vào phương trình gốc $-2(x - x^2)y' + (2x - 1)y + 1 = 0$: $$-2\\sqrt{x - x^2}\\,C'(x) - \\frac{2x - 1}{\\sqrt{x - x^2}}C(x) + \\frac{2x - 1}{\\sqrt{x - x^2}}C(x) + 1 = 0 \\iff C'(x) = \\frac{1}{2\\sqrt{x - x^2}}.$$",
+          "lyDo": "Giải tường minh riêng cho miền $0 < x < 1$; chú ý dấu trừ ở $2x(x-1) = -2(x-x^2)$ làm đổi dấu $C'(x)$ so với Trường hợp 1.",
+          "dung": [
+            "C5-3",
+            "N-DH-1",
+            "N-DH-2"
+          ]
+        },
+        {
+          "buoc": "Tích phân tìm $C(x)$ trong Trường hợp 2: viết $x - x^2 = \\frac{1}{4} - \\left(x - \\frac{1}{2}\\right)^2 = \\left(\\frac{1}{2}\\right)^2 - \\left(x - \\frac{1}{2}\\right)^2$ và đặt $t = x - \\frac{1}{2}$ ($\\mathrm{d}t = \\mathrm{d}x$, $|t| < \\frac{1}{2}$): $$C(x) = \\frac{1}{2}\\int \\frac{\\mathrm{d}t}{\\sqrt{\\left(\\frac{1}{2}\\right)^2 - t^2}} = \\frac{1}{2}\\arcsin\\frac{t}{\\frac{1}{2}} + C_2 = \\frac{1}{2}\\arcsin(2x - 1) + C_2.$$ Vậy trên miền $0 < x < 1$, nghiệm tổng quát là: $$y = \\frac{\\frac{1}{2}\\arcsin(2x - 1) + C_2}{\\sqrt{x(1 - x)}} \\quad (C_2 \\in \\mathbb{R}).$$",
+          "lyDo": "Dùng công thức nguyên hàm mở rộng $\\int \\frac{\\mathrm{d}t}{\\sqrt{a^2 - t^2}} = \\arcsin\\frac{t}{a} + C$ với $a = \\frac{1}{2}$.",
+          "dung": [
+            "N-DS-1",
+            "N-NH-7",
+            "C4-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-4.b",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân tuyến tính cấp một $x(1 + x^2)y' - (x^2 - 1)y + 2x = 0$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-3",
+        "C5-1"
+      ],
+      "goiY": "Với $x \\ne 0$, chia hai vế cho $x(1+x^2)$ và phân tích $\\frac{1 - x^2}{x(1+x^2)} = \\frac{1}{x} - \\frac{2x}{1+x^2}$.",
+      "dapSo": "Với $x \\ne 0$, nghiệm tổng quát là $y = C_1 x + \\dfrac{C_1 + 1}{x}$ ($C_1 \\in \\mathbb{R}$).",
+      "loiGiai": [
+        {
+          "buoc": "Xét $x \\ne 0$ (vì $1 + x^2 > 0$ với mọi $x \\in \\mathbb{R}$), chia hai vế cho $x(1 + x^2)$ đưa về dạng chuẩn tuyến tính cấp 1: $$y' - \\frac{x^2 - 1}{x(1 + x^2)}y = -\\frac{2}{1 + x^2}.$$",
+          "lyDo": "Đưa về dạng $y' + p(x)y = q(x)$ với $p(x) = \\frac{1 - x^2}{x(1+x^2)}$ và $q(x) = -\\frac{2}{1+x^2}$.",
+          "dung": [
+            "C5-3"
+          ]
+        },
+        {
+          "buoc": "Giải phương trình thuần nhất $y' + \\frac{1 - x^2}{x(1 + x^2)}y = 0$. Với $y = 0$, phương trình thỏa mãn. Với $y \\ne 0$, tách $p(x) = \\frac{1 + x^2 - 2x^2}{x(1+x^2)} = \\frac{1}{x} - \\frac{2x}{1+x^2}$: $$\\frac{\\mathrm{d}y}{y} = \\left(\\frac{2x}{1 + x^2} - \\frac{1}{x}\\right)\\mathrm{d}x.$$",
+          "lyDo": "Phân tích phân thức để tích phân trực tiếp.",
+          "dung": [
+            "C5-3",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế: $$\\ln|y| = \\ln(1 + x^2) - \\ln|x| + \\ln|C| = \\ln\\left|C\\frac{1 + x^2}{x}\\right| \\implies y = C\\frac{1 + x^2}{x} \\quad (C \\in \\mathbb{R}).$$",
+          "lyDo": "Áp dụng $\\int \\frac{2x\\,\\mathrm{d}x}{1+x^2} = \\ln(1+x^2)$, $\\int \\frac{\\mathrm{d}x}{x} = \\ln|x|$ và quy tắc logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2",
+            "N-ML-3",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Biến thiên hằng số: đặt $y = C(x)\\dfrac{1 + x^2}{x}$. Tính đạo hàm: $$y' = C'(x)\\frac{1 + x^2}{x} + C(x)\\frac{2x^2 - (1 + x^2)}{x^2} = C'(x)\\frac{1 + x^2}{x} + C(x)\\frac{x^2 - 1}{x^2}.$$",
+          "lyDo": "Áp dụng quy tắc đạo hàm tích và thương.",
+          "dung": [
+            "C5-3",
+            "N-DH-1"
+          ]
+        },
+        {
+          "buoc": "Thay $y$ và $y'$ vào phương trình dạng chuẩn: $$C'(x)\\frac{1 + x^2}{x} + C(x)\\frac{x^2 - 1}{x^2} - C(x)\\frac{x^2 - 1}{x^2} = -\\frac{2}{1 + x^2} \\iff C'(x) = -\\frac{2x}{(1 + x^2)^2}.$$",
+          "lyDo": "Các hạng tử chứa $C(x)$ tự triệt tiêu, còn lại phương trình theo $C'(x)$.",
+          "dung": [
+            "C5-3"
+          ]
+        },
+        {
+          "buoc": "Tích phân tìm $C(x)$ bằng cách đặt $t = 1 + x^2$ ($\\mathrm{d}t = 2x\\,\\mathrm{d}x$): $$C(x) = -\\int \\frac{\\mathrm{d}t}{t^2} = \\frac{1}{t} + C_1 = \\frac{1}{1 + x^2} + C_1.$$",
+          "lyDo": "Áp dụng đổi biến số và nguyên hàm $\\int -t^{-2}\\,\\mathrm{d}t = t^{-1}$.",
+          "dung": [
+            "N-NH-1",
+            "C4-3"
+          ]
+        },
+        {
+          "buoc": "Thay $C(x)$ trở lại biểu thức nghiệm và rút gọn: $$y = \\left(\\frac{1}{1 + x^2} + C_1\\right)\\frac{1 + x^2}{x} = \\frac{1}{x} + C_1 x + \\frac{C_1}{x} = C_1 x + \\frac{C_1 + 1}{x} \\quad (C_1 \\in \\mathbb{R}).$$",
+          "lyDo": "Nhân phân phối và gom hạng tử có mẫu $x$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-4.c",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân tuyến tính cấp một $y' + 2xy = xe^{-x^2}$.",
+      "nen": [
+        "N-ML",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-3",
+        "C5-1"
+      ],
+      "goiY": "Phương trình thuần nhất $y' + 2xy = 0$ có nghiệm $y = Ce^{-x^2}$. Khi biến thiên hằng số $C = C(x)$ ta thu được $C'(x) = x$.",
+      "dapSo": "Nghiệm tổng quát: $y = \\left(\\dfrac{x^2}{2} + C_1\\right)e^{-x^2}$ ($C_1 \\in \\mathbb{R}$).",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đã ở dạng chuẩn tuyến tính cấp 1 với $p(x) = 2x$ và $q(x) = xe^{-x^2}$, đều liên tục trên $\\mathbb{R}$. Giải phương trình thuần nhất $y' + 2xy = 0$: với $y = 0$ phương trình thỏa; với $y \\ne 0$, tách biến $\\dfrac{\\mathrm{d}y}{y} = -2x\\,\\mathrm{d}x$.",
+          "lyDo": "Áp dụng Bước 1 của phương pháp tuyến tính cấp 1.",
+          "dung": [
+            "C5-3",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế: $$\\ln|y| = -x^2 + \\ln|C| \\implies y = Ce^{-x^2} \\quad (C \\in \\mathbb{R},\\text{ bao gồm } y = 0 \\text{ khi } C = 0).$$",
+          "lyDo": "Áp dụng nguyên hàm lũy thừa và khử logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Biến thiên hằng số: đặt $y = C(x)e^{-x^2}$. Tính đạo hàm: $$y' = C'(x)e^{-x^2} - 2x C(x)e^{-x^2}.$$",
+          "lyDo": "Áp dụng đạo hàm tích và đạo hàm hàm hợp $(e^{-x^2})' = -2xe^{-x^2}$.",
+          "dung": [
+            "C5-3",
+            "N-DH-1",
+            "N-DH-3"
+          ]
+        },
+        {
+          "buoc": "Thay vào phương trình gốc: $$C'(x)e^{-x^2} - 2xC(x)e^{-x^2} + 2xC(x)e^{-x^2} = xe^{-x^2} \\iff C'(x)e^{-x^2} = xe^{-x^2} \\iff C'(x) = x.$$",
+          "lyDo": "Hai hạng tử chứa $C(x)$ triệt tiêu nhau và $e^{-x^2} > 0$ với mọi $x \\in \\mathbb{R}$.",
+          "dung": [
+            "C5-3"
+          ]
+        },
+        {
+          "buoc": "Tích phân tìm $C(x)$: $$C(x) = \\int x\\,\\mathrm{d}x = \\frac{x^2}{2} + C_1 \\quad (C_1 \\in \\mathbb{R}).$$",
+          "lyDo": "Áp dụng nguyên hàm hàm lũy thừa.",
+          "dung": [
+            "N-NH-1"
+          ]
+        },
+        {
+          "buoc": "Kết luận: nghiệm tổng quát là $y = \\left(\\dfrac{x^2}{2} + C_1\\right)e^{-x^2}$ ($C_1 \\in \\mathbb{R}$, xác định trên toàn $\\mathbb{R}$).",
+          "lyDo": "Thay $C(x)$ vào biểu thức $y = C(x)e^{-x^2}$.",
+          "dung": [
+            "C5-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-4.d",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân tuyến tính cấp một $(1 + x^2)y' - 2xy = (1 + x^2)^2$.",
+      "nen": [
+        "N-ML",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-3",
+        "C5-1"
+      ],
+      "goiY": "Chia hai vế cho $1 + x^2 > 0$. Nghiệm thuần nhất là $y = C(1 + x^2)$, sau đó biến thiên hằng số thu được $C'(x) = 1$.",
+      "dapSo": "Nghiệm tổng quát: $y = (x + C_1)(1 + x^2)$ ($C_1 \\in \\mathbb{R}$).",
+      "loiGiai": [
+        {
+          "buoc": "Vì $1 + x^2 > 0$ với mọi $x \\in \\mathbb{R}$, chia hai vế cho $1 + x^2$ để đưa về dạng chuẩn tuyến tính cấp 1: $$y' - \\frac{2x}{1 + x^2}y = 1 + x^2.$$",
+          "lyDo": "Đưa về dạng $y' + p(x)y = q(x)$ trên toàn $\\mathbb{R}$.",
+          "dung": [
+            "C5-3"
+          ]
+        },
+        {
+          "buoc": "Giải phương trình thuần nhất $y' - \\dfrac{2x}{1 + x^2}y = 0$: với $y = 0$ thỏa mãn; với $y \\ne 0$, tách biến: $$\\frac{\\mathrm{d}y}{y} = \\frac{2x}{1 + x^2}\\,\\mathrm{d}x = \\frac{\\mathrm{d}(1 + x^2)}{1 + x^2}.$$",
+          "lyDo": "Áp dụng Bước 1 và nhận xét $(1 + x^2)' = 2x$.",
+          "dung": [
+            "C5-3",
+            "C5-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân hai vế: $$\\ln|y| = \\ln(1 + x^2) + \\ln|C| \\implies y = C(1 + x^2) \\quad (C \\in \\mathbb{R}).$$",
+          "lyDo": "Áp dụng $\\int \\frac{\\mathrm{d}t}{t} = \\ln|t|$ và khử logarit.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-2",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Biến thiên hằng số: đặt $y = C(x)(1 + x^2)$. Tính đạo hàm: $$y' = C'(x)(1 + x^2) + 2xC(x).$$",
+          "lyDo": "Áp dụng quy tắc đạo hàm tích.",
+          "dung": [
+            "C5-3",
+            "N-DH-1"
+          ]
+        },
+        {
+          "buoc": "Thay vào phương trình dạng chuẩn: $$C'(x)(1 + x^2) + 2xC(x) - 2xC(x) = 1 + x^2 \\iff C'(x)(1 + x^2) = 1 + x^2 \\iff C'(x) = 1.$$",
+          "lyDo": "Triệt tiêu $2xC(x)$ và chia hai vế cho $1 + x^2 > 0$.",
+          "dung": [
+            "C5-3"
+          ]
+        },
+        {
+          "buoc": "Tích phân tìm $C(x) = \\int 1\\,\\mathrm{d}x = x + C_1$ ($C_1 \\in \\mathbb{R}$), suy ra nghiệm tổng quát: $$y = (x + C_1)(1 + x^2) \\quad (C_1 \\in \\mathbb{R}).$$",
+          "lyDo": "Thay $C(x)$ vào biểu thức $y = C(x)(1 + x^2)$.",
+          "dung": [
+            "N-NH-1",
+            "C5-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-BS.1",
+      "baiHoc": "5.2",
+      "de": "Giải phương trình vi phân Bernoulli $y' + \\dfrac{1}{x}y = x^2 y^2$ ($x \\ne 0$).",
+      "nen": [
+        "N-ML",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-4",
+        "C5-3",
+        "C5-1"
+      ],
+      "goiY": "Nhận dạng Bernoulli với $\\alpha = 2$. Xét riêng nghiệm $y = 0$, sau đó chia hai vế cho $y^2$ và đặt $z = y^{-1} = \\frac{1}{y}$ để đưa về phương trình tuyến tính cấp 1 theo $z$.",
+      "dapSo": "Nghiệm tổng quát: $y = \\dfrac{2}{x(C - x^2)}$ ($C \\in \\mathbb{R}$, với $x(C - x^2) \\ne 0$) và nghiệm kỳ dị $y = 0$.",
+      "loiGiai": [
+        {
+          "buoc": "Nhận dạng phương trình Bernoulli $y' + p(x)y = q(x)y^\\alpha$ với $p(x) = \\frac{1}{x}$, $q(x) = x^2$ và $\\alpha = 2$ (xét $x \\ne 0$). Vì $\\alpha = 2 > 0$, xét $y \\equiv 0$: ta có $y' = 0$, thay vào phương trình được $0 + 0 = 0$ (đúng). Vậy $y = 0$ là một nghiệm kỳ dị.",
+          "lyDo": "Theo Định nghĩa 5.6 và cách giải phương trình Bernoulli, khi $\\alpha > 0$ phải xét riêng nghiệm $y = 0$ trước khi chia cho $y^\\alpha$.",
+          "dung": [
+            "C5-4"
+          ]
+        },
+        {
+          "buoc": "Với $y \\ne 0$, chia hai vế cho $y^2$: $$y^{-2}y' + \\frac{1}{x}y^{-1} = x^2.$$",
+          "lyDo": "Đưa phương trình về dạng thích hợp để đổi biến $z = y^{1-\\alpha}$.",
+          "dung": [
+            "C5-4"
+          ]
+        },
+        {
+          "buoc": "Đặt $z = y^{1 - 2} = y^{-1}$, lấy đạo hàm theo $x$: $z' = -y^{-2}y' \\implies y^{-2}y' = -z'$. Thay vào phương trình trên: $$-z' + \\frac{1}{x}z = x^2 \\iff z' - \\frac{1}{x}z = -x^2.$$",
+          "lyDo": "Phép đổi biến $z = y^{1-\\alpha}$ đưa phương trình Bernoulli về phương trình tuyến tính cấp 1 theo $z$.",
+          "dung": [
+            "C5-4",
+            "N-DH-2"
+          ]
+        },
+        {
+          "buoc": "Giải phương trình thuần nhất $z' - \\dfrac{1}{x}z = 0$: với $z = 0$ thỏa; với $z \\ne 0$, tách biến $\\dfrac{\\mathrm{d}z}{z} = \\dfrac{\\mathrm{d}x}{x} \\implies \\ln|z| = \\ln|x| + \\ln|K| \\implies z = Kx$ ($K \\in \\mathbb{R}$).",
+          "lyDo": "Áp dụng Bước 1 của phương pháp giải phương trình tuyến tính cấp 1.",
+          "dung": [
+            "C5-3",
+            "C5-1",
+            "N-NH-1",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Biến thiên hằng số: đặt $z = K(x)x$, suy ra $z' = K'(x)x + K(x)$. Thay vào $z' - \\frac{1}{x}z = -x^2$: $$K'(x)x + K(x) - K(x) = -x^2 \\iff K'(x) = -x.$$",
+          "lyDo": "Triệt tiêu $K(x)$ và chia hai vế cho $x \\ne 0$.",
+          "dung": [
+            "C5-3",
+            "N-DH-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân tìm $K(x) = \\int (-x)\\,\\mathrm{d}x = -\\dfrac{x^2}{2} + C_1$. Đặt $C = 2C_1 \\in \\mathbb{R}$: $$z = x\\left(C_1 - \\frac{x^2}{2}\\right) = \\frac{x(C - x^2)}{2}.$$",
+          "lyDo": "Áp dụng nguyên hàm hàm lũy thừa và viết gọn tham số $C = 2C_1$.",
+          "dung": [
+            "N-NH-1"
+          ]
+        },
+        {
+          "buoc": "Thay ngược $y = \\dfrac{1}{z}$ (với $x(C - x^2) \\ne 0$): $$y = \\frac{2}{x(C - x^2)} \\quad (C \\in \\mathbb{R}).$$ Kết luận: nghiệm tổng quát là $y = \\dfrac{2}{x(C - x^2)}$ và nghiệm kỳ dị là $y = 0$ (không suy ra được từ giá trị hữu hạn nào của $C$).",
+          "lyDo": "Trả về biến $y$ và ghi nhận đầy đủ nghiệm kỳ dị $y = 0$.",
+          "dung": [
+            "C5-4"
+          ]
+        }
+      ],
+      "nguon": "bổ sung"
+    },
+    {
+      "ma": "V-BS.2",
+      "baiHoc": "5.2",
+      "de": "Giải bài toán Cauchy cho phương trình Bernoulli: $y' + 2y = 4e^x\\sqrt{y}$, với điều kiện đầu $y(0) = 4$.",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-DH",
+        "N-NH"
+      ],
+      "congThuc": [
+        "C5-4",
+        "C5-3",
+        "C5-1"
+      ],
+      "goiY": "Nhận dạng Bernoulli với $\\alpha = \\frac{1}{2}$ (điều kiện $y \\ge 0$). Xét riêng $y = 0$, sau đó với $y > 0$ đặt $z = y^{1 - 1/2} = \\sqrt{y}$ để đưa về $z' + z = 2e^x$.",
+      "dapSo": "Với $y > 0$, nghiệm tổng quát là $y = (e^x + Ce^{-x})^2$ (kèm nghiệm kỳ dị $y = 0$, không thỏa điều kiện đầu). Nghiệm riêng thỏa $y(0) = 4$ là $y = (e^x + e^{-x})^2 = e^{2x} + 2 + e^{-2x}$ (ứng với $C = 1$, xác định trên toàn $\\mathbb{R}$).",
+      "loiGiai": [
+        {
+          "buoc": "Điều kiện xác định của $\\sqrt{y}$ là $y \\ge 0$. Đây là phương trình Bernoulli với $p(x) = 2$, $q(x) = 4e^x$, $\\alpha = \\frac{1}{2}$. Vì $\\alpha = \\frac{1}{2} > 0$, xét $y \\equiv 0$: ta có $0 + 0 = 0$ (đúng), nên $y = 0$ là một nghiệm kỳ dị nhưng không thỏa điều kiện đầu $y(0) = 4$.",
+          "lyDo": "Phải kiểm tra nghiệm $y = 0$ trước khi chia cho $\\sqrt{y}$, và đối chiếu với điều kiện đầu.",
+          "dung": [
+            "C5-4",
+            "N-DS-7"
+          ]
+        },
+        {
+          "buoc": "Với $y > 0$, chia hai vế cho $\\sqrt{y} = y^{\\frac{1}{2}}$: $$y^{-\\frac{1}{2}}y' + 2y^{\\frac{1}{2}} = 4e^x.$$",
+          "lyDo": "Thực hiện bước chuẩn hóa của phương trình Bernoulli.",
+          "dung": [
+            "C5-4"
+          ]
+        },
+        {
+          "buoc": "Đặt $z = y^{1 - \\frac{1}{2}} = \\sqrt{y}$ ($z > 0$). Lấy đạo hàm: $z' = \\dfrac{y'}{2\\sqrt{y}} = \\dfrac{1}{2}y^{-\\frac{1}{2}}y' \\implies y^{-\\frac{1}{2}}y' = 2z'$. Thay vào phương trình trên: $$2z' + 2z = 4e^x \\iff z' + z = 2e^x.$$",
+          "lyDo": "Đưa về phương trình vi phân tuyến tính cấp 1 theo hàm $z(x)$.",
+          "dung": [
+            "C5-4",
+            "N-DH-2"
+          ]
+        },
+        {
+          "buoc": "Giải phương trình thuần nhất $z' + z = 0$: tách biến $\\dfrac{\\mathrm{d}z}{z} = -\\mathrm{d}x$ (với $z > 0$), tích phân được $\\ln z = -x + \\ln K \\implies z = Ke^{-x}$ ($K > 0$, mở rộng $K \\in \\mathbb{R}$).",
+          "lyDo": "Áp dụng Bước 1 của phương pháp tuyến tính cấp 1.",
+          "dung": [
+            "C5-3",
+            "C5-1",
+            "N-NH-1",
+            "N-ML-3"
+          ]
+        },
+        {
+          "buoc": "Biến thiên hằng số: đặt $z = K(x)e^{-x}$, suy ra $z' = K'(x)e^{-x} - K(x)e^{-x}$. Thay vào $z' + z = 2e^x$: $$K'(x)e^{-x} = 2e^x \\iff K'(x) = 2e^{2x}.$$",
+          "lyDo": "Triệt tiêu $K(x)e^{-x}$ và nhân hai vế với $e^x$.",
+          "dung": [
+            "C5-3",
+            "N-DH-1",
+            "N-DH-3",
+            "N-ML-1"
+          ]
+        },
+        {
+          "buoc": "Tích phân tìm $K(x) = \\int 2e^{2x}\\,\\mathrm{d}x = e^{2x} + C$ ($C \\in \\mathbb{R}$). Suy ra: $$z = (e^{2x} + C)e^{-x} = e^x + Ce^{-x}.$$",
+          "lyDo": "Áp dụng nguyên hàm hàm hợp tuyến tính $\\int e^{2x}\\,\\mathrm{d}x = \\frac{1}{2}e^{2x}$.",
+          "dung": [
+            "N-NH-2",
+            "N-NH-5",
+            "N-ML-1"
+          ]
+        },
+        {
+          "buoc": "Thay điều kiện đầu $x = 0$, $y(0) = 4$, suy ra $z(0) = \\sqrt{4} = 2$: $$2 = e^0 + Ce^0 = 1 + C \\implies C = 1.$$",
+          "lyDo": "Vì $z = \\sqrt{y} > 0$, điều kiện $y(0) = 4$ tương đương $z(0) = 2$.",
+          "dung": [
+            "C5-4"
+          ]
+        },
+        {
+          "buoc": "Với $C = 1$, ta có $z(x) = e^x + e^{-x} > 0$ với mọi $x \\in \\mathbb{R}$ (nên điều kiện $z > 0$ được thỏa mãn trên toàn $\\mathbb{R}$). Bình phương hai vế thu được nghiệm riêng: $$y(x) = (e^x + e^{-x})^2 = e^{2x} + 2 + e^{-2x}.$$",
+          "lyDo": "Trả về biến $y = z^2$, kiểm tra tính dương của $z$ và khai triển bình phương của tổng.",
+          "dung": [
+            "N-DS-1",
+            "C5-4"
+          ]
+        }
+      ],
+      "nguon": "bổ sung"
+    },
+    {
+      "ma": "V-5.a",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' - 7y' + 6y = \\sin x.$$",
+      "nen": [
+        "N-DS",
+        "N-LG",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-8"
+      ],
+      "goiY": "Giải phương trình đặc trưng $k^2 - 7k + 6 = 0$, sau đó tìm nghiệm riêng dạng $Y = A\\cos x + B\\sin x$.",
+      "dapSo": "$y = C_1 e^x + C_2 e^{6x} + \\dfrac{5\\sin x + 7\\cos x}{74}$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' - 7y' + 6y = 0$ là: $$k^2 - 7k + 6 = 0 \\iff (k - 1)(k - 6) = 0 \\iff k_1 = 1,\\; k_2 = 6.$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = C_1 e^x + C_2 e^{6x}.$$",
+          "lyDo": "Phương trình đặc trưng có hai nghiệm thực phân biệt $k_1 = 1, k_2 = 6$.",
+          "dung": [
+            "C5-5",
+            "C5-6",
+            "N-DS-3"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = \\sin x = e^{0\\cdot x}(0\\cdot\\cos x + 1\\cdot\\sin x)$ có dạng Trường hợp 2 với $\\alpha = 0$, $\\beta = 1$ và bậc đa thức $k = 0$. Vì $\\alpha + i\\beta = i$ không là nghiệm của $k^2 - 7k + 6 = 0$ (thay $k = i$ được $5 - 7i \\ne 0$) nên $s = 0$. Tìm nghiệm riêng dạng: $$Y = A\\cos x + B\\sin x.$$",
+          "lyDo": "Áp dụng phương pháp hệ số bất định Trường hợp 2 khi không có cộng hưởng.",
+          "dung": [
+            "C5-8"
+          ]
+        },
+        {
+          "buoc": "Tính đạo hàm cấp 1 và cấp 2 của $Y$: $$Y' = -A\\sin x + B\\cos x, \\qquad Y'' = -A\\cos x - B\\sin x.$$ Thay vào phương trình ban đầu: $$Y'' - 7Y' + 6Y = (-A - 7B + 6A)\\cos x + (-B + 7A + 6B)\\sin x = (5A - 7B)\\cos x + (7A + 5B)\\sin x = \\sin x.$$",
+          "lyDo": "Dùng đạo hàm $(\\cos x)' = -\\sin x$, $(\\sin x)' = \\cos x$ và gom các hạng tử cùng chứa $\\cos x$ và $\\sin x$.",
+          "dung": [
+            "N-DH-1",
+            "N-DH-4"
+          ]
+        },
+        {
+          "buoc": "Đồng nhất hệ số của $\\cos x$ và $\\sin x$: $$\\begin{cases} 5A - 7B = 0, \\\\ 7A + 5B = 1. \\end{cases}$$ Nhân phương trình (1) với $5$, nhân phương trình (2) với $7$ rồi cộng vế theo vế: $$(25 + 49)A = 7 \\iff 74A = 7 \\iff A = \\frac{7}{74}.$$ Thay vào (1): $B = \\frac{5}{7}A = \\frac{5}{74}$.",
+          "lyDo": "Giải hệ phương trình tuyến tính hai ẩn bằng phương pháp cộng đại số.",
+          "dung": [
+            "C5-8"
+          ]
+        },
+        {
+          "buoc": "Nghiệm riêng là $Y = \\frac{7}{74}\\cos x + \\frac{5}{74}\\sin x = \\frac{5\\sin x + 7\\cos x}{74}$. Ghép $y = y_0 + Y$, ta được nghiệm tổng quát: $$y = C_1 e^x + C_2 e^{6x} + \\frac{5\\sin x + 7\\cos x}{74}.$$",
+          "lyDo": "Nghiệm tổng quát của phương trình không thuần nhất bằng tổng nghiệm tổng quát của phương trình thuần nhất liên kết và một nghiệm riêng.",
+          "dung": [
+            "C5-6",
+            "C5-8"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-5.b",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' + 9y = 6e^{3x}.$$",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-7"
+      ],
+      "goiY": "Phương trình đặc trưng $k^2 + 9 = 0$ có hai nghiệm thuần ảo $\\pm 3i$; số $\\alpha = 3$ không phải nghiệm nên đặt $Y = Ae^{3x}$.",
+      "dapSo": "$y = C_1\\cos 3x + C_2\\sin 3x + \\dfrac{1}{3}e^{3x}$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' + 9y = 0$ là: $$k^2 + 9 = 0 \\iff k = \\pm 3i \\quad (\\alpha_0 = 0,\\; \\beta_0 = 3).$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = C_1\\cos 3x + C_2\\sin 3x.$$",
+          "lyDo": "Áp dụng công thức nghiệm khi phương trình đặc trưng có cặp nghiệm phức liên hợp $0 \\pm 3i$.",
+          "dung": [
+            "C5-5",
+            "C5-6"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = 6e^{3x}$ có dạng Trường hợp 1 với $\\alpha = 3$ và $P_0(x) = 6$ (đa thức bậc $0$). Vì $\\alpha = 3$ không là nghiệm của $k^2 + 9 = 0$ ($3^2 + 9 = 18 \\ne 0$) nên $s = 0$. Tìm nghiệm riêng dạng: $$Y = A e^{3x}.$$",
+          "lyDo": "Áp dụng phương pháp hệ số bất định Trường hợp 1 khi $\\alpha$ không trùng nghiệm đặc trưng.",
+          "dung": [
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Tính đạo hàm: $Y' = 3Ae^{3x}$, $Y'' = 9Ae^{3x}$. Thay vào phương trình ban đầu: $$9Ae^{3x} + 9Ae^{3x} = 6e^{3x} \\iff 18Ae^{3x} = 6e^{3x} \\iff A = \\frac{6}{18} = \\frac{1}{3}.$$",
+          "lyDo": "Áp dụng đạo hàm hàm mũ hợp $(e^{3x})' = 3e^{3x}$ và chia hai vế cho $e^{3x} > 0$.",
+          "dung": [
+            "N-DH-3",
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Vậy nghiệm riêng là $Y = \\frac{1}{3}e^{3x}$, và nghiệm tổng quát của phương trình đã cho là: $$y = C_1\\cos 3x + C_2\\sin 3x + \\frac{1}{3}e^{3x}.$$",
+          "lyDo": "Cộng nghiệm tổng quát thuần nhất $y_0$ và nghiệm riêng $Y$.",
+          "dung": [
+            "C5-6",
+            "C5-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-5.c",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' - 3y' = 2 - 6x.$$",
+      "nen": [
+        "N-DS",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-7"
+      ],
+      "goiY": "Lưu ý $\\alpha = 0$ là nghiệm đơn của phương trình đặc trưng $k^2 - 3k = 0$, nên chọn nghiệm riêng dạng $Y = x(Ax + B)$.",
+      "dapSo": "$y = C_1 + C_2 e^{3x} + x^2$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' - 3y' = 0$ là: $$k^2 - 3k = 0 \\iff k(k - 3) = 0 \\iff k_1 = 0,\\; k_2 = 3.$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = C_1 e^{0\\cdot x} + C_2 e^{3x} = C_1 + C_2 e^{3x}.$$",
+          "lyDo": "Phương trình đặc trưng có hai nghiệm thực phân biệt $k_1 = 0, k_2 = 3$.",
+          "dung": [
+            "C5-5",
+            "C5-6"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = 2 - 6x = e^{0\\cdot x}(2 - 6x)$ có dạng Trường hợp 1 với $\\alpha = 0$ và $P_1(x) = 2 - 6x$ (bậc $1$). Vì $\\alpha = 0$ là nghiệm đơn của phương trình đặc trưng ($s = 1$), ta tìm nghiệm riêng dạng: $$Y = x(Ax + B) = Ax^2 + Bx.$$",
+          "lyDo": "Áp dụng Trường hợp 1 có cộng hưởng bội $s = 1$ nên nhân thêm $x$ vào đa thức tổng quát bậc $1$.",
+          "dung": [
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Tính đạo hàm: $Y' = 2Ax + B$, $Y'' = 2A$. Thay vào phương trình ban đầu: $$2A - 3(2Ax + B) = 2 - 6x \\iff -6Ax + (2A - 3B) = -6x + 2.$$ Đồng nhất hệ số theo lũy thừa của $x$: $$\\begin{cases} -6A = -6, \\\\ 2A - 3B = 2 \\end{cases} \\iff \\begin{cases} A = 1, \\\\ 2(1) - 3B = 2 \\iff B = 0. \\end{cases}$$",
+          "lyDo": "Lấy đạo hàm đa thức và đồng nhất hệ số bậc $1$ và bậc $0$ ở hai vế.",
+          "dung": [
+            "N-DH-2",
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Nghiệm riêng là $Y = x^2$. Do đó nghiệm tổng quát của phương trình đã cho là: $$y = C_1 + C_2 e^{3x} + x^2.$$",
+          "lyDo": "Cộng nghiệm tổng quát thuần nhất $y_0$ và nghiệm riêng $Y$.",
+          "dung": [
+            "C5-6",
+            "C5-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-5.d",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' - 2y' + 3y = e^{-x}\\cos x.$$",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-LG",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-8"
+      ],
+      "goiY": "Nghiệm đặc trưng là $k = 1 \\pm i\\sqrt{2}$, không trùng với $\\alpha + i\\beta = -1 + i$. Đặt $Y = e^{-x}(A\\cos x + B\\sin x)$.",
+      "dapSo": "$y = e^x\\left(C_1\\cos\\sqrt{2}\\,x + C_2\\sin\\sqrt{2}\\,x\\right) + \\dfrac{e^{-x}}{41}(5\\cos x - 4\\sin x)$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' - 2y' + 3y = 0$ là $k^2 - 2k + 3 = 0$. Biệt thức thu gọn $\\Delta' = (-1)^2 - 3 = -2 < 0$, nên có hai nghiệm phức liên hợp: $$k = 1 \\pm i\\sqrt{2} \\quad (\\alpha_0 = 1,\\; \\beta_0 = \\sqrt{2}).$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = e^x\\left(C_1\\cos\\sqrt{2}\\,x + C_2\\sin\\sqrt{2}\\,x\\right).$$",
+          "lyDo": "Áp dụng công thức nghiệm phức của phương trình bậc hai và công thức nghiệm tổng quát thuần nhất.",
+          "dung": [
+            "N-DS-3",
+            "C5-5",
+            "C5-6"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = e^{-x}\\cos x$ có dạng Trường hợp 2 với $\\alpha = -1$, $\\beta = 1$, bậc đa thức $k = 0$. Vì $\\alpha + i\\beta = -1 + i$ khác $1 \\pm i\\sqrt{2}$ nên không là nghiệm đặc trưng ($s = 0$). Ta đặt: $$Y = e^{-x} z, \\qquad z = A\\cos x + B\\sin x.$$",
+          "lyDo": "Áp dụng Trường hợp 2 khi không có cộng hưởng và tách thừa số $e^{-x}$ để tính đạo hàm gọn gàng.",
+          "dung": [
+            "C5-8"
+          ]
+        },
+        {
+          "buoc": "Tính đạo hàm của $Y = e^{-x} z$: $$Y' = e^{-x}(z' - z), \\qquad Y'' = e^{-x}(z'' - 2z' + z).$$ Thay vào phương trình ban đầu: $$Y'' - 2Y' + 3Y = e^{-x}\\left[(z'' - 2z' + z) - 2(z' - z) + 3z\\right] = e^{-x}(z'' - 4z' + 6z) = e^{-x}\\cos x.$$ Chia hai vế cho $e^{-x} > 0$, ta được: $$z'' - 4z' + 6z = \\cos x.$$",
+          "lyDo": "Áp dụng quy tắc đạo hàm tích với $(e^{-x})' = -e^{-x}$ và rút gọn thừa số dương $e^{-x}$.",
+          "dung": [
+            "N-DH-1",
+            "N-DH-3"
+          ]
+        },
+        {
+          "buoc": "Với $z = A\\cos x + B\\sin x$, ta có $z' = -A\\sin x + B\\cos x$ và $z'' = -A\\cos x - B\\sin x$. Thay vào phương trình theo $z$: $$z'' - 4z' + 6z = (-A - 4B + 6A)\\cos x + (-B + 4A + 6B)\\sin x = (5A - 4B)\\cos x + (4A + 5B)\\sin x = \\cos x.$$ Đồng nhất hệ số của $\\cos x$ và $\\sin x$: $$\\begin{cases} 5A - 4B = 1, \\\\ 4A + 5B = 0. \\end{cases}$$",
+          "lyDo": "Tính đạo hàm lượng giác và nhóm theo $\\cos x$, $\\sin x$ để thiết lập hệ phương trình cho $A, B$.",
+          "dung": [
+            "N-DH-4",
+            "C5-8"
+          ]
+        },
+        {
+          "buoc": "Nhân phương trình (1) với $5$, nhân phương trình (2) với $4$ rồi cộng vế theo vế: $$(25 + 16)A = 5 \\iff 41A = 5 \\iff A = \\frac{5}{41}.$$ Thay vào (2): $5B = -4A = -\\frac{20}{41} \\iff B = -\\frac{4}{41}$. Vậy $Y = \\frac{e^{-x}}{41}(5\\cos x - 4\\sin x)$, và nghiệm tổng quát là: $$y = e^x\\left(C_1\\cos\\sqrt{2}\\,x + C_2\\sin\\sqrt{2}\\,x\\right) + \\frac{e^{-x}}{41}(5\\cos x - 4\\sin x).$$",
+          "lyDo": "Giải hệ tuyến tính tìm $A, B$ và ghép tổng $y = y_0 + Y$.",
+          "dung": [
+            "C5-6",
+            "C5-8"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-5.e",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' + 2y' = 2\\sin 2x.$$",
+      "nen": [
+        "N-DS",
+        "N-LG",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-8"
+      ],
+      "goiY": "Phương trình đặc trưng $k^2 + 2k = 0$ có nghiệm $0, -2$; còn $2i$ không là nghiệm nên tìm $Y = A\\cos 2x + B\\sin 2x$.",
+      "dapSo": "$y = C_1 + C_2 e^{-2x} - \\dfrac{1}{4}(\\sin 2x + \\cos 2x)$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' + 2y' = 0$ là: $$k^2 + 2k = 0 \\iff k(k + 2) = 0 \\iff k_1 = 0,\\; k_2 = -2.$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = C_1 + C_2 e^{-2x}.$$",
+          "lyDo": "Hai nghiệm thực phân biệt $k_1 = 0, k_2 = -2$ cho $e^{0\\cdot x} = 1$ và $e^{-2x}$.",
+          "dung": [
+            "C5-5",
+            "C5-6"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = 2\\sin 2x$ có dạng Trường hợp 2 với $\\alpha = 0$, $\\beta = 2$, bậc đa thức $k = 0$. Vì $\\alpha + i\\beta = 2i$ không là nghiệm của $k^2 + 2k = 0$ ($-4 + 4i \\ne 0$) nên $s = 0$. Tìm nghiệm riêng dạng: $$Y = A\\cos 2x + B\\sin 2x.$$",
+          "lyDo": "Áp dụng Trường hợp 2 không cộng hưởng.",
+          "dung": [
+            "C5-8"
+          ]
+        },
+        {
+          "buoc": "Tính đạo hàm cấp 1 và cấp 2 của $Y$: $$Y' = -2A\\sin 2x + 2B\\cos 2x, \\qquad Y'' = -4A\\cos 2x - 4B\\sin 2x.$$ Thay vào phương trình ban đầu: $$Y'' + 2Y' = (-4A + 4B)\\cos 2x + (-4A - 4B)\\sin 2x = 2\\sin 2x.$$",
+          "lyDo": "Áp dụng đạo hàm hàm lượng giác hợp $(\\cos 2x)' = -2\\sin 2x$, $(\\sin 2x)' = 2\\cos 2x$ và gom số hạng.",
+          "dung": [
+            "N-DH-1",
+            "N-DH-4"
+          ]
+        },
+        {
+          "buoc": "Đồng nhất hệ số của $\\cos 2x$ và $\\sin 2x$: $$\\begin{cases} -4A + 4B = 0, \\\\ -4A - 4B = 2. \\end{cases}$$ Từ phương trình (1) suy ra $B = A$. Thay vào phương trình (2): $-8A = 2 \\iff A = -\\frac{1}{4}$, suy ra $B = -\\frac{1}{4}$.",
+          "lyDo": "Giải hệ phương trình tuyến tính hai ẩn tìm $A$ và $B$.",
+          "dung": [
+            "C5-8"
+          ]
+        },
+        {
+          "buoc": "Vậy nghiệm riêng là $Y = -\\frac{1}{4}\\cos 2x - \\frac{1}{4}\\sin 2x = -\\frac{1}{4}(\\sin 2x + \\cos 2x)$. Nghiệm tổng quát là: $$y = C_1 + C_2 e^{-2x} - \\frac{1}{4}(\\sin 2x + \\cos 2x).$$",
+          "lyDo": "Ghép nghiệm tổng quát thuần nhất $y_0$ với nghiệm riêng $Y$.",
+          "dung": [
+            "C5-6",
+            "C5-8"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-5.f",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' + 2y' + y = 4e^{-x}.$$",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-7"
+      ],
+      "goiY": "Phương trình đặc trưng có nghiệm kép $k = -1$ trùng với $\\alpha = -1$, nên tìm nghiệm riêng dạng $Y = Ax^2 e^{-x}$.",
+      "dapSo": "$y = (C_1 + C_2 x + 2x^2)e^{-x}$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' + 2y' + y = 0$ là: $$k^2 + 2k + 1 = 0 \\iff (k + 1)^2 = 0 \\iff k_1 = k_2 = -1.$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = (C_1 + C_2 x)e^{-x}.$$",
+          "lyDo": "Áp dụng công thức nghiệm khi phương trình đặc trưng có nghiệm kép thực $k = -1$.",
+          "dung": [
+            "C5-5",
+            "C5-6",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = 4e^{-x}$ có dạng Trường hợp 1 với $\\alpha = -1$, $P_0(x) = 4$ (bậc $0$). Vì $\\alpha = -1$ là nghiệm kép của phương trình đặc trưng nên $s = 2$. Ta tìm nghiệm riêng dạng: $$Y = Ax^2 e^{-x}.$$",
+          "lyDo": "Khi $\\alpha$ là nghiệm kép, nhân thêm thừa số $x^2$ vào đa thức bậc $0$ là $Q_0(x) = A$.",
+          "dung": [
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Đặt $z = Ax^2$, khi đó $Y = e^{-x} z$, $z' = 2Ax$, $z'' = 2A$. Tính đạo hàm của $Y$: $$Y' = e^{-x}(z' - z), \\qquad Y'' = e^{-x}(z'' - 2z' + z).$$ Thay vào vế trái phương trình: $$Y'' + 2Y' + Y = e^{-x}\\left[(z'' - 2z' + z) + 2(z' - z) + z\\right] = e^{-x} z'' = 2Ae^{-x}.$$",
+          "lyDo": "Áp dụng quy tắc đạo hàm tích với $(e^{-x})' = -e^{-x}$; các hạng tử chứa $z$ và $z'$ triệt tiêu hoàn toàn do $k = -1$ là nghiệm kép.",
+          "dung": [
+            "N-DH-1",
+            "N-DH-2",
+            "N-DH-3"
+          ]
+        },
+        {
+          "buoc": "Cho bằng vế phải $4e^{-x}$ và chia hai vế cho $e^{-x} > 0$: $$2A = 4 \\iff A = 2.$$ Suy ra $Y = 2x^2 e^{-x}$. Nghiệm tổng quát là: $$y = (C_1 + C_2 x)e^{-x} + 2x^2 e^{-x} = (C_1 + C_2 x + 2x^2)e^{-x}.$$",
+          "lyDo": "Đồng nhất hệ số tìm $A = 2$, rồi cộng nghiệm thuần nhất $y_0$ và nghiệm riêng $Y$.",
+          "dung": [
+            "C5-6",
+            "C5-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-5.g",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' - 9y' + 20y = x^2 e^{4x}.$$",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-7"
+      ],
+      "goiY": "Vì $\\alpha = 4$ là nghiệm đơn của $k^2 - 9k + 20 = 0$, tìm nghiệm riêng dạng $Y = x(Ax^2 + Bx + C)e^{4x}$ bằng cách đặt $z = Ax^3 + Bx^2 + Cx$.",
+      "dapSo": "$y = C_1 e^{4x} + C_2 e^{5x} - \\left(\\dfrac{x^3}{3} + x^2 + 2x\\right)e^{4x}$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' - 9y' + 20y = 0$ là: $$k^2 - 9k + 20 = 0 \\iff (k - 4)(k - 5) = 0 \\iff k_1 = 4,\\; k_2 = 5.$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = C_1 e^{4x} + C_2 e^{5x}.$$",
+          "lyDo": "Phương trình đặc trưng có hai nghiệm thực phân biệt $k_1 = 4, k_2 = 5$.",
+          "dung": [
+            "C5-5",
+            "C5-6",
+            "N-DS-3"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = x^2 e^{4x}$ có dạng Trường hợp 1 với $\\alpha = 4$ và $P_2(x) = x^2$ (bậc $2$). Vì $\\alpha = 4$ là nghiệm đơn của phương trình đặc trưng nên $s = 1$. Ta tìm nghiệm riêng dạng: $$Y = e^{4x} z(x), \\qquad z(x) = x(Ax^2 + Bx + C) = Ax^3 + Bx^2 + Cx.$$",
+          "lyDo": "Khi $\\alpha = 4$ là nghiệm đơn, nhân thêm $x$ vào đa thức đầy đủ bậc $2$ và tách riêng nhân tử $e^{4x}$.",
+          "dung": [
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Tính đạo hàm của $Y = e^{4x} z$: $$Y' = e^{4x}(z' + 4z), \\qquad Y'' = e^{4x}(z'' + 8z' + 16z).$$ Thay vào vế trái phương trình: $$Y'' - 9Y' + 20Y = e^{4x}\\left[(z'' + 8z' + 16z) - 9(z' + 4z) + 20z\\right] = e^{4x}(z'' - z').$$ Rút gọn $e^{4x} > 0$, ta thu được: $$z'' - z' = x^2.$$",
+          "lyDo": "Áp dụng quy tắc đạo hàm tích với $(e^{4x})' = 4e^{4x}$; hệ số của $z$ bằng $16 - 36 + 20 = 0$ đúng như tính chất nghiệm đặc trưng.",
+          "dung": [
+            "N-DH-1",
+            "N-DH-3"
+          ]
+        },
+        {
+          "buoc": "Tính $z' = 3Ax^2 + 2Bx + C$ và $z'' = 6Ax + 2B$. Thay vào $z'' - z' = x^2$: $$-3Ax^2 + (6A - 2B)x + (2B - C) = x^2.$$ Đồng nhất hệ số theo lũy thừa của $x$: $$\\begin{cases} -3A = 1, \\\\ 6A - 2B = 0, \\\\ 2B - C = 0 \\end{cases} \\iff \\begin{cases} A = -\\dfrac{1}{3}, \\\\ B = 3A = -1, \\\\ C = 2B = -2. \\end{cases}$$",
+          "lyDo": "Lấy đạo hàm đa thức và giải ngược từ phương trình bậc cao nhất xuống bậc thấp nhất.",
+          "dung": [
+            "N-DH-2",
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Suy ra nghiệm riêng: $$Y = \\left(-\\frac{x^3}{3} - x^2 - 2x\\right)e^{4x} = -\\left(\\frac{x^3}{3} + x^2 + 2x\\right)e^{4x}.$$ Vậy nghiệm tổng quát của phương trình đã cho là: $$y = C_1 e^{4x} + C_2 e^{5x} - \\left(\\frac{x^3}{3} + x^2 + 2x\\right)e^{4x}.$$",
+          "lyDo": "Cộng nghiệm tổng quát thuần nhất $y_0$ và nghiệm riêng $Y$.",
+          "dung": [
+            "C5-6",
+            "C5-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-5.h",
+      "baiHoc": "5.4",
+      "de": "Giải phương trình vi phân tuyến tính cấp hai: $$y'' + 4y' - 5y = 2e^x.$$",
+      "nen": [
+        "N-DS",
+        "N-ML",
+        "N-DH"
+      ],
+      "congThuc": [
+        "C5-5",
+        "C5-6",
+        "C5-7"
+      ],
+      "goiY": "Lưu ý $\\alpha = 1$ là nghiệm đơn của phương trình đặc trưng $k^2 + 4k - 5 = 0$, nên tìm nghiệm riêng dạng $Y = Ax e^x$.",
+      "dapSo": "$y = C_1 e^x + C_2 e^{-5x} + \\dfrac{x}{3}e^x$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình đặc trưng của phương trình thuần nhất liên kết $y'' + 4y' - 5y = 0$ là: $$k^2 + 4k - 5 = 0 \\iff (k - 1)(k + 5) = 0 \\iff k_1 = 1,\\; k_2 = -5.$$ Nghiệm tổng quát của phương trình thuần nhất là: $$y_0 = C_1 e^x + C_2 e^{-5x}.$$",
+          "lyDo": "Phương trình đặc trưng có hai nghiệm thực phân biệt $k_1 = 1, k_2 = -5$.",
+          "dung": [
+            "C5-5",
+            "C5-6",
+            "N-DS-3"
+          ]
+        },
+        {
+          "buoc": "Vế phải $f(x) = 2e^x$ có dạng Trường hợp 1 với $\\alpha = 1$ và $P_0(x) = 2$ (bậc $0$). Vì $\\alpha = 1$ là nghiệm đơn của phương trình đặc trưng nên $s = 1$. Ta tìm nghiệm riêng dạng: $$Y = Ax e^x.$$",
+          "lyDo": "Áp dụng Trường hợp 1 khi có cộng hưởng đơn ($s = 1$).",
+          "dung": [
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Tính đạo hàm: $Y' = Ae^x(x + 1)$, $Y'' = Ae^x(x + 2)$. Thay vào phương trình ban đầu: $$Y'' + 4Y' - 5Y = Ae^x\\left[(x + 2) + 4(x + 1) - 5x\\right] = 6Ae^x = 2e^x.$$ Chia hai vế cho $e^x > 0$: $$6A = 2 \\iff A = \\frac{1}{3}.$$",
+          "lyDo": "Áp dụng quy tắc đạo hàm tích; hệ số của $x$ bằng $1 + 4 - 5 = 0$ nên còn lại $6A = 2$.",
+          "dung": [
+            "N-DH-1",
+            "N-DH-3",
+            "C5-7"
+          ]
+        },
+        {
+          "buoc": "Vậy nghiệm riêng là $Y = \\frac{x}{3}e^x$, và nghiệm tổng quát của phương trình đã cho là: $$y = C_1 e^x + C_2 e^{-5x} + \\frac{x}{3}e^x.$$",
+          "lyDo": "Ghép tổng nghiệm tổng quát thuần nhất $y_0$ và nghiệm riêng $Y$.",
+          "dung": [
+            "C5-6",
+            "C5-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "V-BS.3",
+      "baiHoc": "5.3",
+      "de": "Giải phương trình vi phân cấp hai khuyết $x$: $$yy'' - 2(y')^2 = 0.$$",
+      "nen": [
+        "N-DH",
+        "N-NH",
+        "N-ML"
+      ],
+      "congThuc": [
+        "C5-1"
+      ],
+      "goiY": "Đặt $p = y'(x)$, khi đó $y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$. Nhớ xét riêng trường hợp $p = 0$ (tức $y = C$) trước khi chia hai vế cho $p$ và $y$.",
+      "dapSo": "Nghiệm tổng quát $y = \\dfrac{1}{Ax + B}$ ($A, B \\in \\mathbb{R}$, không đồng thời bằng $0$) và nghiệm kỳ dị $y = 0$ (tương đương: $y = C_2$ khi $C_1 = 0$, $y = \\dfrac{-1}{C_1 x + C_2}$ khi $C_1 \\ne 0$, và $y = 0$).",
+      "loiGiai": [
+        {
+          "buoc": "Nhận xét phương trình khuyết biến độc lập $x$. Đặt $p = y'(x)$, xem $p$ là hàm theo biến $y$. Theo quy tắc đạo hàm hàm hợp: $$y'' = \\frac{\\mathrm{d}p}{\\mathrm{d}x} = \\frac{\\mathrm{d}p}{\\mathrm{d}y}\\cdot\\frac{\\mathrm{d}y}{\\mathrm{d}x} = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}.$$ Thay vào phương trình đã cho: $$y p \\frac{\\mathrm{d}p}{\\mathrm{d}y} - 2p^2 = 0 \\iff p\\left(y\\frac{\\mathrm{d}p}{\\mathrm{d}y} - 2p\\right) = 0. \\tag{1}$$",
+          "lyDo": "Áp dụng phương pháp hạ cấp cho phương trình vi phân cấp 2 khuyết $x$.",
+          "dung": [
+            "N-DH-1"
+          ]
+        },
+        {
+          "buoc": "Xét trường hợp $p = 0$: khi đó $y' = 0 \\implies y = C$ (với $C \\in \\mathbb{R}$ là hằng số tùy ý). Kiểm tra trực tiếp vào phương trình gốc: với $y = C$, ta có $y' = 0$ và $y'' = 0$ nên $C\\cdot 0 - 2\\cdot 0^2 = 0$, thỏa mãn phương trình. Đặc biệt $y = 0$ là một nghiệm hằng.",
+          "lyDo": "Bắt buộc xét riêng $p = 0$ trước khi chia cho $p$ để không làm mất nghiệm hằng và nghiệm kỳ dị $y = 0$.",
+          "dung": [
+            "C5-1",
+            "N-DH-2"
+          ]
+        },
+        {
+          "buoc": "Xét trường hợp $p \\ne 0$: từ $(1)$ ta có $y\\frac{\\mathrm{d}p}{\\mathrm{d}y} = 2p$.<br>• Nếu $y = 0$: thử trực tiếp vào phương trình gốc được $0 = 0$ (đã nằm trong họ nghiệm $y = C$ ở bước 2).<br>• Nếu $y \\ne 0$: tách biến theo $p$ và $y$: $$\\frac{\\mathrm{d}p}{p} = \\frac{2\\,\\mathrm{d}y}{y}.$$ Lấy nguyên hàm hai vế: $$\\ln|p| = 2\\ln|y| + \\ln|C_1| = \\ln|C_1 y^2| \\implies p = C_1 y^2 \\quad (C_1 \\in \\mathbb{R},\\; C_1 \\ne 0).$$",
+          "lyDo": "Phương trình cấp 1 theo $p(y)$ là phương trình tách biến; quy tắc logarit $2\\ln|y| = \\ln(y^2)$ giúp khử logarit hai vế chính xác.",
+          "dung": [
+            "C5-1",
+            "N-NH-1",
+            "N-ML-2"
+          ]
+        },
+        {
+          "buoc": "Thay $p = y' = \\frac{\\mathrm{d}y}{\\mathrm{d}x}$ vào $p = C_1 y^2$ (với $y \\ne 0$): $$\\frac{\\mathrm{d}y}{y^2} = C_1\\,\\mathrm{d}x.$$ Lấy nguyên hàm hai vế: $$-\\frac{1}{y} = C_1 x + C_2 \\implies y = \\frac{-1}{C_1 x + C_2} \\quad (C_1 \\ne 0,\\; C_2 \\in \\mathbb{R}).$$",
+          "lyDo": "Tách biến lần thứ hai theo $x, y$ và dùng nguyên hàm lũy thừa $\\int y^{-2}\\,\\mathrm{d}y = -\\frac{1}{y} + C$.",
+          "dung": [
+            "C5-1",
+            "N-NH-1"
+          ]
+        },
+        {
+          "buoc": "Gộp tất cả các nghiệm:<br>• Đặt $A = -C_1$ và $B = -C_2$, họ nghiệm từ $p \\ne 0$ trở thành $y = \\frac{1}{Ax + B}$ ($A \\ne 0, B \\in \\mathbb{R}$).<br>• Với $p = 0$ và $y = C \\ne 0$: tương ứng trường hợp $A = 0$ và $B = \\frac{1}{C} \\ne 0$ trong công thức $y = \\frac{1}{Ax + B}$.<br>• Với $p = 0$ và $y = 0$: không thể thu được từ $\\frac{1}{Ax + B}$ với bất kỳ $A, B \\in \\mathbb{R}$ nào, nên $y = 0$ là <strong>nghiệm kỳ dị</strong>.<br>Vậy nghiệm của phương trình là $y = \\frac{1}{Ax + B}$ ($A, B \\in \\mathbb{R}$, không đồng thời bằng $0$) và nghiệm kỳ dị $y = 0$.",
+          "lyDo": "Phân biệt đầy đủ nghiệm hằng khác $0$ (gộp được vào công thức tổng quát) và nghiệm hằng $y = 0$ (nghiệm kỳ dị không suy ra được từ công thức tổng quát).",
+          "dung": [
+            "C5-1"
+          ]
+        }
+      ],
+      "nguon": "bổ sung"
+    },
+    {
+      "ma": "V-BS.4",
+      "baiHoc": "5.3",
+      "de": "Giải phương trình vi phân cấp hai khuyết $y$: $$xy'' - y' = x^2 \\qquad (x > 0).$$",
+      "nen": [
+        "N-DH",
+        "N-NH",
+        "N-ML"
+      ],
+      "congThuc": [
+        "C5-3"
+      ],
+      "goiY": "Đặt $u = y'(x)$ để đưa về phương trình tuyến tính cấp 1: $u' - \\frac{1}{x}u = x$ với $x > 0$, giải tìm $u$ rồi lấy nguyên hàm tìm $y$.",
+      "dapSo": "$y = \\dfrac{x^3}{3} + C_1 x^2 + C_2$ (với $C_1, C_2 \\in \\mathbb{R}$).",
+      "loiGiai": [
+        {
+          "buoc": "Nhận xét phương trình khuyết $y$. Đặt $u = y'(x)$, khi đó $y'' = u'(x)$. Thay vào phương trình ban đầu: $$xu' - u = x^2.$$ Vì $x > 0$, chia hai vế cho $x$ ta được phương trình vi phân tuyến tính cấp 1 theo $u$: $$u' - \\frac{1}{x}u = x.$$",
+          "lyDo": "Hạ cấp phương trình cấp 2 khuyết $y$ về phương trình tuyến tính cấp 1 dạng $u' + p(x)u = q(x)$ với $p(x) = -\\frac{1}{x}$, $q(x) = x$.",
+          "dung": [
+            "C5-3"
+          ]
+        },
+        {
+          "buoc": "Tính nguyên hàm của $p(x)$ (do $x > 0$ nên $|x| = x$): $$\\int p(x)\\,\\mathrm{d}x = \\int \\left(-\\frac{1}{x}\\right)\\mathrm{d}x = -\\ln x.$$ Suy ra: $$e^{\\int p(x)\\,\\mathrm{d}x} = e^{-\\ln x} = \\frac{1}{x}, \\qquad e^{-\\int p(x)\\,\\mathrm{d}x} = e^{\\ln x} = x.$$",
+          "lyDo": "Dùng nguyên hàm $\\int \\frac{\\mathrm{d}x}{x} = \\ln|x|$ và đồng nhất thức $e^{\\ln x} = x$ khi $x > 0$.",
+          "dung": [
+            "N-NH-1",
+            "N-ML-3",
+            "N-ML-1"
+          ]
+        },
+        {
+          "buoc": "Áp dụng công thức nghiệm tổng quát của phương trình tuyến tính cấp 1: $$u = x\\left[\\int x \\cdot \\frac{1}{x}\\,\\mathrm{d}x + K_1\\right] = x\\left(\\int 1\\,\\mathrm{d}x + K_1\\right) = x(x + K_1) = x^2 + K_1 x.$$",
+          "lyDo": "Thay trực tiếp vào công thức nghiệm tổng quát của phương trình tuyến tính cấp 1, rút gọn $x\\cdot\\frac{1}{x} = 1$ (vì $x > 0$) và tính nguyên hàm $\\int \\mathrm{d}x = x$.",
+          "dung": [
+            "C5-3",
+            "N-NH-1"
+          ]
+        },
+        {
+          "buoc": "Trả về $y' = u = x^2 + K_1 x$, lấy nguyên hàm hai vế theo $x$: $$y = \\int (x^2 + K_1 x)\\,\\mathrm{d}x = \\frac{x^3}{3} + \\frac{K_1}{2}x^2 + K_2.$$ Đặt lại hai hằng số tùy ý $C_1 = \\frac{K_1}{2}$ và $C_2 = K_2$ ($C_1, C_2 \\in \\mathbb{R}$), ta thu được nghiệm tổng quát: $$y = \\frac{x^3}{3} + C_1 x^2 + C_2.$$",
+          "lyDo": "Lấy nguyên hàm hàm lũy thừa $\\int x^2\\,\\mathrm{d}x = \\frac{x^3}{3}$, $\\int x\\,\\mathrm{d}x = \\frac{x^2}{2}$ và đổi tên hằng số tùy ý cho gọn.",
+          "dung": [
+            "N-NH-1"
+          ]
+        }
+      ],
+      "nguon": "bổ sung"
+    },
+    {
+      "ma": "V-BS.5",
+      "baiHoc": "5.3",
+      "de": "Giải bài toán Cauchy cho phương trình vi phân cấp hai khuyết $y$ và $y'$: $$y'' = 6x + e^{-x}, \\qquad y(0) = 2,\\quad y'(0) = 1.$$",
+      "nen": [
+        "N-DH",
+        "N-NH",
+        "N-ML"
+      ],
+      "congThuc": [
+        "N-NH-1",
+        "N-NH-2",
+        "N-NH-5"
+      ],
+      "goiY": "Lấy nguyên hàm hai lần liên tiếp để tìm nghiệm tổng quát $y(x)$ chứa $C_1, C_2$, sau đó lần lượt thay $y'(0) = 1$ và $y(0) = 2$ để xác định $C_1, C_2$.",
+      "dapSo": "$y = x^3 + e^{-x} + 2x + 1$.",
+      "loiGiai": [
+        {
+          "buoc": "Phương trình khuyết cả $y$ và $y'$. Đặt $u = y'(x)$, phương trình trở thành $u' = 6x + e^{-x}$. Lấy nguyên hàm hai vế theo $x$: $$y' = u = \\int (6x + e^{-x})\\,\\mathrm{d}x = 6\\cdot\\frac{x^2}{2} - e^{-x} + C_1 = 3x^2 - e^{-x} + C_1.$$",
+          "lyDo": "Áp dụng nguyên hàm lũy thừa $\\int x\\,\\mathrm{d}x = \\frac{x^2}{2}$ và nguyên hàm hàm mũ hợp tuyến tính $\\int e^{-x}\\,\\mathrm{d}x = -e^{-x}$.",
+          "dung": [
+            "N-NH-1",
+            "N-NH-2",
+            "N-NH-5"
+          ]
+        },
+        {
+          "buoc": "Lấy nguyên hàm hai vế của $y' = 3x^2 - e^{-x} + C_1$ theo $x$: $$y = \\int (3x^2 - e^{-x} + C_1)\\,\\mathrm{d}x = 3\\cdot\\frac{x^3}{3} + e^{-x} + C_1 x + C_2 = x^3 + e^{-x} + C_1 x + C_2.$$",
+          "lyDo": "Áp dụng $\\int x^2\\,\\mathrm{d}x = \\frac{x^3}{3}$, $\\int (-e^{-x})\\,\\mathrm{d}x = e^{-x}$ và $\\int C_1\\,\\mathrm{d}x = C_1 x + C_2$.",
+          "dung": [
+            "N-NH-1",
+            "N-NH-2",
+            "N-NH-5"
+          ]
+        },
+        {
+          "buoc": "Xác định $C_1$ từ điều kiện đầu $y'(0) = 1$: $$y'(0) = 3\\cdot 0^2 - e^0 + C_1 = -1 + C_1 = 1 \\iff C_1 = 2.$$",
+          "lyDo": "Thay $x = 0$ vào biểu thức $y'(x)$ và sử dụng $e^0 = 1$.",
+          "dung": [
+            "N-ML-1"
+          ]
+        },
+        {
+          "buoc": "Xác định $C_2$ từ điều kiện đầu $y(0) = 2$ (với $C_1 = 2$): $$y(0) = 0^3 + e^0 + 2\\cdot 0 + C_2 = 1 + C_2 = 2 \\iff C_2 = 1.$$ Vậy nghiệm riêng duy nhất thỏa mãn bài toán Cauchy là: $$y = x^3 + e^{-x} + 2x + 1.$$",
+          "lyDo": "Thay $x = 0$ và $C_1 = 2$ vào $y(x)$, sử dụng $e^0 = 1$. Nghiệm duy nhất theo Định lý 5.2 vì $f(x) = 6x + e^{-x}$ liên tục trên $\\mathbb{R}$.",
+          "dung": [
+            "N-ML-1"
+          ]
+        }
+      ],
+      "nguon": "bổ sung"
+    }
+  ]
+}

@@ -1,0 +1,1616 @@
+{
+  "so": 1,
+  "ma": "C1",
+  "ten": "Chương I. Ma trận – Định thức",
+  "moTaNen": "Số học với số âm và phân số, hằng đẳng thức, phân tích nhân tử, $\\sin^2 x + \\cos^2 x = 1$.",
+  "nen": [
+    "N-DS",
+    "N-LG"
+  ],
+  "tongKet": [
+    "Ma trận và phép toán: cộng, nhân với một số, nhân hai ma trận (không giao hoán), chuyển vị.",
+    "Định thức: quy tắc Sarrus (cấp 3), khai triển Laplace theo hàng/cột, biến đổi sơ cấp đưa về dạng tam giác.",
+    "Ma trận nghịch đảo: phương pháp phần bù đại số (ma trận phụ hợp) và phương pháp Gauss–Jordan $(A \\mid I) \\to (I \\mid A^{-1})$.",
+    "Hạng của ma trận: đưa về dạng bậc thang bằng biến đổi sơ cấp theo hàng và đếm số hàng khác $0$."
+  ],
+  "baiHoc": [
+    {
+      "ma": "1.1",
+      "ten": "Ma trận",
+      "nen": [
+        "N-DS"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 1.1",
+          "tieuDe": "Ma trận cấp $m \\times n$",
+          "noiDung": "<p>Một bảng gồm $m$ hàng, $n$ cột các phần tử thuộc $\\mathbb{R}$ gọi là một <strong>ma trận cấp $m \\times n$</strong> trên $\\mathbb{R}$:</p>$$A = \\begin{pmatrix} a_{11} & a_{12} & a_{13} & \\dots & a_{1n} \\\\ a_{21} & a_{22} & a_{23} & \\dots & a_{2n} \\\\ \\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{i1} & a_{i2} & a_{i3} & \\dots & a_{in} \\\\ \\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & a_{m3} & \\dots & a_{mn} \\end{pmatrix} = (a_{ij})_{m \\times n}, \\quad i = \\overline{1, m},\\; j = \\overline{1, n},$$<p>trong đó phần tử $a_{ij}$ là phần tử ở hàng $i$, cột $j$ của ma trận $A$. Ký hiệu $\\mathcal{M}_{m \\times n}(\\mathbb{R})$ là tập hợp các ma trận cấp $m \\times n$ trên $\\mathbb{R}$.</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục I.2",
+          "tieuDe": "Một số dạng ma trận đặc biệt",
+          "noiDung": "<ul><li><strong>Ma trận vuông:</strong> Nếu $m = n$ thì ma trận gồm $n$ hàng và $n$ cột gọi là ma trận vuông cấp $n$. Tập các ma trận vuông thực cấp $n$ ký hiệu là $\\mathcal{M}_n(\\mathbb{R})$.</li><li><strong>Ma trận đơn vị:</strong> Ma trận vuông $I = (a_{ij})_n$ trong đó $a_{ij} = 1$ nếu $i = j$ và $a_{ij} = 0$ nếu $i \\ne j$ gọi là ma trận đơn vị cấp $n$: $$I = \\begin{pmatrix} 1 & 0 & \\dots & 0 \\\\ 0 & 1 & \\dots & 0 \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ 0 & 0 & \\dots & 1 \\end{pmatrix}.$$</li><li><strong>Ma trận tam giác:</strong> Cho ma trận vuông $A = (a_{ij})_n$. (a) $A$ là <em>ma trận tam giác trên</em> nếu $a_{ij} = 0,\\; \\forall i > j$. (b) $A$ là <em>ma trận tam giác dưới</em> nếu $a_{ij} = 0,\\; \\forall i < j$.</li><li><strong>Ma trận bằng nhau:</strong> Hai ma trận $A = (a_{ij})_{m \\times n}$ và $B = (b_{ij})_{m \\times n}$ bằng nhau nếu $a_{ij} = b_{ij}$ với mọi $i, j$.</li><li><strong>Ma trận chuyển vị:</strong> Cho $A = (a_{ij})_{m \\times n}$. Ma trận $A^\\mathsf{T} = (a_{ji})_{n \\times m}$ thu được từ $A$ bằng cách đổi các cột thành các hàng tương ứng gọi là ma trận chuyển vị của $A$. Chẳng hạn: $$A = \\begin{pmatrix} 1 & 2 & 3 & 4 \\\\ 5 & 6 & 7 & 8 \\\\ 9 & 10 & 11 & 12 \\end{pmatrix} \\Longrightarrow A^\\mathsf{T} = \\begin{pmatrix} 1 & 5 & 9 \\\\ 2 & 6 & 10 \\\\ 3 & 7 & 11 \\\\ 4 & 8 & 12 \\end{pmatrix}.$$</li></ul>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục I.3.1–I.3.2",
+          "tieuDe": "Phép cộng các ma trận cùng cấp và phép nhân một số thực với ma trận",
+          "noiDung": "<ul><li><strong>Phép cộng:</strong> Cho $A = (a_{ij})_{m \\times n}$ và $B = (b_{ij})_{m \\times n}$. Ta có $A + B = (a_{ij} + b_{ij})_{m \\times n}$. Mỗi phần tử của ma trận tổng bằng tổng các phần tử tương ứng của hai ma trận thành phần.</li><li><strong>Phép nhân với một số thực:</strong> Cho $A = (a_{ij})_{m \\times n}$ và số thực $k$. Ta có $k \\cdot A = (k a_{ij})_{m \\times n}$. Mỗi phần tử bằng tích của $k$ với phần tử tương ứng của $A$.</li></ul>"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 1.2",
+          "tieuDe": "Tích hai ma trận",
+          "noiDung": "<p>Cho hai ma trận $A = (a_{ij})_{m \\times n}$ và $B = (b_{ij})_{n \\times k}$. Tích của hai ma trận $A$ và $B$ là ma trận $C = (c_{ij})_{m \\times k}$ với mỗi phần tử $c_{ij}$ là tổng các tích của các phần tử hàng $i$ trong $A$ với các phần tử tương ứng của cột $j$ trong $B$:</p>$$c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\dots + a_{in}b_{nj} = \\sum_{t=1}^{n} a_{it}b_{tj}, \\quad i = 1, \\dots, m;\\; j = 1, \\dots, k.$$<p>Viết gọn: $A \\cdot B = \\left(\\sum_{t=1}^{n} a_{it}b_{tj}\\right)_{m \\times k}$.</p>"
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Điều kiện nhân hai ma trận và tính không giao hoán",
+          "noiDung": "<p>Điều kiện để phép nhân $A \\cdot B$ thực hiện được là <strong>số cột của ma trận $A$ bằng số hàng của ma trận $B$</strong>. Nếu $A$ có cấp $m \\times n$ và $B$ có cấp $n \\times k$ thì $A \\cdot B$ có cấp $m \\times k$. Phép nhân ma trận nói chung <strong>không có tính chất giao hoán</strong> ($A \\cdot B \\ne B \\cdot A$).</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục I.3.4",
+          "tieuDe": "Một số tính chất của phép toán ma trận",
+          "noiDung": "<p>Cho ba ma trận $A, B, C$ và số thực $k$. Với điều kiện các phép cộng và nhân thực hiện được, ta có:</p><ul><li>$(A \\cdot B) \\cdot C = A \\cdot (B \\cdot C)$ (tính kết hợp);</li><li>$A(B + C) = AB + AC$ (tính phân phối trái);</li><li>$(B + C)A = BA + CA$ (tính phân phối phải);</li><li>$k(BC) = (kB)C = B(kC)$;</li><li>$A + B = B + A$ (tính giao hoán của phép cộng).</li></ul>"
+        }
+      ],
+      "congThuc": [
+        "C1-1"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 1.1",
+          "de": "Xác định cấp của ma trận $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix}$.",
+          "loiGiai": [
+            {
+              "buoc": "Đếm số hàng: hàng 1 là $(1, 2, 3)$, hàng 2 là $(4, 5, 6)$, nên $m = 2$.",
+              "lyDo": "Theo Định nghĩa 1.1, chỉ số $m$ là số hàng ngang của ma trận.",
+              "dung": [
+                "C1"
+              ]
+            },
+            {
+              "buoc": "Đếm số cột: cột 1 là $(1, 4)^\\mathsf{T}$, cột 2 là $(2, 5)^\\mathsf{T}$, cột 3 là $(3, 6)^\\mathsf{T}$, nên $n = 3$.",
+              "lyDo": "Theo Định nghĩa 1.1, chỉ số $n$ là số cột dọc của ma trận.",
+              "dung": [
+                "C1"
+              ]
+            },
+            {
+              "buoc": "Kết luận: $A$ là ma trận cấp $2 \\times 3$, tức $A \\in \\mathcal{M}_{2 \\times 3}(\\mathbb{R})$.",
+              "lyDo": "Viết cấp ma trận theo thứ tự số hàng $\\times$ số cột.",
+              "dung": [
+                "C1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.2",
+          "de": "Cho $A = \\begin{pmatrix} 2 & 3 & -1 & 4 \\\\ 5 & 1 & 3 & -2 \\end{pmatrix}$ và $B = \\begin{pmatrix} 1 & -3 & 2 & -2 \\\\ -1 & 4 & 1 & 3 \\end{pmatrix}$. Tính $A + B$.",
+          "loiGiai": [
+            {
+              "buoc": "Kiểm tra cấp: $A$ và $B$ đều là ma trận cấp $2 \\times 4$ nên thực hiện được phép cộng $A + B$.",
+              "lyDo": "Chỉ cộng được hai ma trận có cùng số hàng và cùng số cột.",
+              "dung": [
+                "C1"
+              ]
+            },
+            {
+              "buoc": "Cộng từng phần tử ở hàng 1: $2+1=3$, $3+(-3)=0$, $(-1)+2=1$, $4+(-2)=2$. Cộng từng phần tử ở hàng 2: $5+(-1)=4$, $1+4=5$, $3+1=4$, $(-2)+3=1$.",
+              "lyDo": "Áp dụng định nghĩa phép cộng $A + B = (a_{ij} + b_{ij})_{m \\times n}$.",
+              "dung": [
+                "C1"
+              ]
+            },
+            {
+              "buoc": "Kết luận: $A + B = \\begin{pmatrix} 3 & 0 & 1 & 2 \\\\ 4 & 5 & 4 & 1 \\end{pmatrix}$.",
+              "lyDo": "Ghi ma trận kết quả cấp $2 \\times 4$ từ các phần tử vừa tính.",
+              "dung": [
+                "C1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.3",
+          "de": "Với ma trận $A = \\begin{pmatrix} 2 & 3 & -1 & 4 \\\\ 5 & 1 & 3 & -2 \\end{pmatrix}$ ở Ví dụ 1.2, tính $2 \\cdot A$.",
+          "loiGiai": [
+            {
+              "buoc": "Nhân số $2$ vào từng phần tử hàng 1: $2\\cdot 2 = 4$, $2\\cdot 3 = 6$, $2\\cdot(-1) = -2$, $2\\cdot 4 = 8$.",
+              "lyDo": "Áp dụng định nghĩa phép nhân số thực với ma trận $k \\cdot A = (k a_{ij})_{m \\times n}$.",
+              "dung": [
+                "C1"
+              ]
+            },
+            {
+              "buoc": "Nhân số $2$ vào từng phần tử hàng 2: $2\\cdot 5 = 10$, $2\\cdot 1 = 2$, $2\\cdot 3 = 6$, $2\\cdot(-2) = -4$.",
+              "lyDo": "Tiếp tục nhân số thực $k = 2$ với toàn bộ các phần tử còn lại của $A$.",
+              "dung": [
+                "C1"
+              ]
+            },
+            {
+              "buoc": "Kết luận: $2 \\cdot A = \\begin{pmatrix} 4 & 6 & -2 & 8 \\\\ 10 & 2 & 6 & -4 \\end{pmatrix}$.",
+              "lyDo": "Ma trận kết quả giữ nguyên cấp $2 \\times 4$ của $A$.",
+              "dung": [
+                "C1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.4a",
+          "de": "Cho $A = \\begin{pmatrix} 2 & -1 & 1 \\\\ -3 & 2 & 0 \\end{pmatrix}$ và $B = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & -1 & 1 \\\\ 3 & 0 & 2 \\end{pmatrix}$. Tính $A \\cdot B$.",
+          "loiGiai": [
+            {
+              "buoc": "Ma trận $A$ cấp $2 \\times 3$, ma trận $B$ cấp $3 \\times 3$. Số cột của $A$ bằng số hàng của $B$ (cùng bằng $3$), nên tích $C = A \\cdot B$ tồn tại và có cấp $2 \\times 3$.",
+              "lyDo": "Kiểm tra điều kiện nhân hai ma trận theo Định nghĩa 1.2.",
+              "dung": [
+                "C1-1"
+              ]
+            },
+            {
+              "buoc": "Tính hàng 1 của $C$: $c_{11} = 2\\cdot 1 + (-1)\\cdot 2 + 1\\cdot 3 = 3$; $c_{12} = 2\\cdot 2 + (-1)\\cdot(-1) + 1\\cdot 0 = 5$; $c_{13} = 2\\cdot 3 + (-1)\\cdot 1 + 1\\cdot 2 = 7$.",
+              "lyDo": "Áp dụng công thức $c_{1j} = \\sum_{t=1}^{3} a_{1t}b_{tj}$ lấy hàng 1 của $A$ nhân lần lượt với cột 1, 2, 3 của $B$.",
+              "dung": [
+                "C1-1"
+              ]
+            },
+            {
+              "buoc": "Tính hàng 2 của $C$: $c_{21} = (-3)\\cdot 1 + 2\\cdot 2 + 0\\cdot 3 = 1$; $c_{22} = (-3)\\cdot 2 + 2\\cdot(-1) + 0\\cdot 0 = -8$; $c_{23} = (-3)\\cdot 3 + 2\\cdot 1 + 0\\cdot 2 = -7$.",
+              "lyDo": "Áp dụng công thức $c_{2j} = \\sum_{t=1}^{3} a_{2t}b_{tj}$ lấy hàng 2 của $A$ nhân lần lượt với cột 1, 2, 3 của $B$.",
+              "dung": [
+                "C1-1"
+              ]
+            },
+            {
+              "buoc": "Kết luận: $A \\cdot B = \\begin{pmatrix} 3 & 5 & 7 \\\\ 1 & -8 & -7 \\end{pmatrix}$.",
+              "lyDo": "Ghi ma trận kết quả cấp $2 \\times 3$ từ các phần tử $c_{ij}$ đã tính.",
+              "dung": [
+                "C1-1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.4b",
+          "de": "Cho $A = \\begin{pmatrix} 1 & 2 \\\\ -1 & 3 \\end{pmatrix}$ và $B = \\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}$. Tính $A \\cdot B$ và $B \\cdot A$ để thấy phép nhân ma trận không giao hoán.",
+          "loiGiai": [
+            {
+              "buoc": "Tính $A \\cdot B$: $c_{11} = 1\\cdot 2 + 2\\cdot 0 = 2$; $c_{12} = 1\\cdot 1 + 2\\cdot 1 = 3$; $c_{21} = (-1)\\cdot 2 + 3\\cdot 0 = -2$; $c_{22} = (-1)\\cdot 1 + 3\\cdot 1 = 2$. Suy ra $A \\cdot B = \\begin{pmatrix} 2 & 3 \\\\ -2 & 2 \\end{pmatrix}$.",
+              "lyDo": "Cả $A$ và $B$ đều là ma trận vuông cấp $2$, áp dụng công thức nhân ma trận.",
+              "dung": [
+                "C1-1"
+              ]
+            },
+            {
+              "buoc": "Tính $B \\cdot A$: $d_{11} = 2\\cdot 1 + 1\\cdot(-1) = 1$; $d_{12} = 2\\cdot 2 + 1\\cdot 3 = 7$; $d_{21} = 0\\cdot 1 + 1\\cdot(-1) = -1$; $d_{22} = 0\\cdot 2 + 1\\cdot 3 = 3$. Suy ra $B \\cdot A = \\begin{pmatrix} 1 & 7 \\\\ -1 & 3 \\end{pmatrix}$.",
+              "lyDo": "Áp dụng công thức nhân ma trận theo thứ tự $B$ trước, $A$ sau.",
+              "dung": [
+                "C1-1"
+              ]
+            },
+            {
+              "buoc": "So sánh các phần tử tương ứng: $2 \\ne 1$, $3 \\ne 7$, $-2 \\ne -1$, $2 \\ne 3$, nên $A \\cdot B \\ne B \\cdot A$.",
+              "lyDo": "Hai ma trận chỉ bằng nhau khi mọi cặp phần tử tương ứng bằng nhau; điều này minh họa tính không giao hoán của phép nhân ma trận.",
+              "dung": [
+                "C1-1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.4c",
+          "de": "Cho $A = \\begin{pmatrix} 1 & x & 3 \\\\ 2 & -1 & 1 \\end{pmatrix}$ và $B = \\begin{pmatrix} 2 \\\\ 4 \\\\ y \\end{pmatrix}$. Nếu $A \\cdot B = \\begin{pmatrix} 12 \\\\ 6 \\end{pmatrix}$, hãy tìm $x$ và $y$.",
+          "loiGiai": [
+            {
+              "buoc": "Tính tích $A \\cdot B$ (cấp $2 \\times 1$): phần tử hàng 1 là $1\\cdot 2 + x\\cdot 4 + 3\\cdot y = 2 + 4x + 3y$; phần tử hàng 2 là $2\\cdot 2 + (-1)\\cdot 4 + 1\\cdot y = y$. Vậy $A \\cdot B = \\begin{pmatrix} 2 + 4x + 3y \\\\ y \\end{pmatrix}$.",
+              "lyDo": "$A$ cấp $2 \\times 3$, $B$ cấp $3 \\times 1$ nên tích tồn tại và có cấp $2 \\times 1$ theo Định nghĩa 1.2.",
+              "dung": [
+                "C1-1"
+              ]
+            },
+            {
+              "buoc": "Cho hai ma trận bằng nhau: $\\begin{pmatrix} 2 + 4x + 3y \\\\ y \\end{pmatrix} = \\begin{pmatrix} 12 \\\\ 6 \\end{pmatrix}$, suy ra hệ $\\begin{cases} 2 + 4x + 3y = 12 \\\\ y = 6. \\end{cases}$",
+              "lyDo": "Hai ma trận cùng cấp bằng nhau khi và chỉ khi các phần tử tương ứng bằng nhau.",
+              "dung": [
+                "C1"
+              ]
+            },
+            {
+              "buoc": "Thay $y = 6$ vào phương trình thứ nhất: $2 + 4x + 18 = 12 \\iff 4x = -8 \\iff x = -2$. Vậy $x = -2$ và $y = 6$.",
+              "lyDo": "Giải phương trình bậc nhất một ẩn để tìm $x$ và kiểm tra lại: $2 + 4(-2) + 3(6) = 12$, $y = 6$.",
+              "dung": [
+                "N-DS"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "I-1.a",
+        "I-1.b"
+      ]
+    },
+    {
+      "ma": "1.2",
+      "ten": "Định thức",
+      "nen": [
+        "N-DS",
+        "N-LG"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 1.3",
+          "tieuDe": "Định thức cấp 2",
+          "noiDung": "<p>Cho $A = (a_{ij})_{2 \\times 2} \\in \\mathcal{M}_2(\\mathbb{R})$. Định thức cấp 2 của ma trận $A$ ký hiệu là $\\det A$ hay $|A|$, được tính:</p>$$\\det A = |A| = \\begin{vmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{vmatrix} = a_{11}a_{22} - a_{21}a_{12}.$$"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 1.4",
+          "tieuDe": "Định thức cấp 3 và quy tắc Sarrus",
+          "noiDung": "<p>Cho $A = (a_{ij})_{3 \\times 3} \\in \\mathcal{M}_3(\\mathbb{R})$. Định thức cấp 3 của ma trận $A$ được tính:</p>$$\\det A = \\begin{vmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{vmatrix} = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{21}a_{32}a_{13} - a_{13}a_{22}a_{31} - a_{12}a_{21}a_{33} - a_{23}a_{32}a_{11}.$$<p><strong>Quy tắc Sarrus:</strong> Viết thêm cột thứ nhất và cột thứ hai vào bên phải định thức. Ba tích phần tử trên các đường song song với đường chéo chính mang dấu $+$; ba tích phần tử trên các đường song song với đường chéo phụ mang dấu $-$.</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.3.1",
+          "tieuDe": "Định thức cấp $n$, định thức con và phần bù đại số",
+          "noiDung": "<p>Với ma trận vuông $A = (a_{ij})_n$, định thức cấp $n$ là một số thực ký hiệu $\\det A = |A| = |(a_{ij})_n|$.</p><ul><li><strong>Định thức con cấp $p$:</strong> Lấy giao của $p$ hàng bất kỳ và $p$ cột bất kỳ ($0 < p < n$) của $A$ lập thành ma trận vuông cấp $p$. Định thức của ma trận đó gọi là định thức con cấp $p$ của $A$.</li><li><strong>Định thức bù $M_{ij}$:</strong> Là định thức con cấp $n - 1$ thu được từ $|A|$ bằng cách bỏ đi hàng thứ $i$ và cột thứ $j$.</li><li><strong>Phần bù đại số $A_{ij}$:</strong> Số thực $A_{ij} = (-1)^{i+j} \\cdot M_{ij}$ gọi là phần bù đại số của phần tử $a_{ij}$.</li></ul>"
+        },
+        {
+          "loai": "dinhLy",
+          "soHieu": "Định lý 1.1",
+          "tieuDe": "Định lý Laplace (khai triển định thức)",
+          "noiDung": "<p>Cho $A = (a_{ij})_n$ là ma trận vuông cấp $n$. Khi đó:</p><ul><li>Nếu khai triển định thức $A$ theo hàng thứ $i$: $$\\det A = \\sum_{j=1}^{n} a_{ij} A_{ij}.$$</li><li>Nếu khai triển định thức $A$ theo cột thứ $j$: $$\\det A = \\sum_{i=1}^{n} a_{ij} A_{ij}.$$</li></ul><p>Nhờ định lý Laplace, ta đưa việc tính định thức cấp $n$ về các định thức cấp $n-1, n-2$, rồi cuối cùng về định thức cấp 2 hoặc cấp 3.</p>"
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Định thức của ma trận tam giác",
+          "noiDung": "<p>Định thức của ma trận tam giác (tam giác trên hoặc tam giác dưới) bằng tích các phần tử trên đường chéo chính. Nếu $A = (a_{ij})_n$ có $a_{ij} = 0$ với mọi $i > j$ (hoặc với mọi $i < j$) thì:</p>$$\\det(A) = \\prod_{i=1}^{n} a_{ii}.$$"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.3.2b",
+          "tieuDe": "Năm tính chất biến đổi sơ cấp của định thức",
+          "noiDung": "<ul><li>Định thức bằng $0$ nếu có một hàng (cột) bằng $0$.</li><li>Định thức bằng $0$ nếu có hai hàng (cột) tỉ lệ.</li><li>Định thức đổi dấu nếu ta đổi chỗ hai hàng (cột).</li><li>Định thức không đổi nếu ta cộng vào một hàng (cột) một hàng (cột) khác đã nhân với một hằng số, hoặc cộng vào một hàng (cột) một tổ hợp tuyến tính của các hàng (cột) khác.</li><li>Nếu các phần tử trên một hàng (hay một cột) có nhân tử chung thì có thể đưa nhân tử đó ra ngoài dấu định thức.</li></ul><p><strong>Chú ý thực hành:</strong> Ta thường kết hợp biến đổi sơ cấp để tạo nhiều phần tử bằng $0$ trên một hàng hoặc một cột, sau đó khai triển Laplace theo hàng hoặc cột đó.</p>"
+        }
+      ],
+      "congThuc": [
+        "C1-2",
+        "C1-3",
+        "C1-4",
+        "C1-5",
+        "C1-8"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 1.5",
+          "de": "Cho $A = \\begin{pmatrix} 1 & 2 \\\\ -3 & 1 \\end{pmatrix}$. Tính $\\det A$.",
+          "loiGiai": [
+            {
+              "buoc": "$\\det A = \\begin{vmatrix} 1 & 2 \\\\ -3 & 1 \\end{vmatrix} = 1 \\cdot 1 - 2 \\cdot (-3) = 1 + 6 = 7$.",
+              "lyDo": "Áp dụng Định nghĩa 1.3 cho định thức cấp 2: tích chéo chính trừ tích chéo phụ.",
+              "dung": [
+                "C1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.6",
+          "de": "Tính định thức $D = \\begin{vmatrix} 2 & -1 & 3 \\\\ -3 & 1 & 5 \\\\ -1 & 1 & 2 \\end{vmatrix}$.",
+          "loiGiai": [
+            {
+              "buoc": "Tính tổng 3 tích mang dấu $+$ (song song đường chéo chính): $2 \\cdot 1 \\cdot 2 + (-1) \\cdot 5 \\cdot (-1) + 3 \\cdot (-3) \\cdot 1 = 4 + 5 - 9 = 0$.",
+              "lyDo": "Áp dụng quy tắc Sarrus (Định nghĩa 1.4): viết thêm cột 1 và cột 2 vào bên phải định thức.",
+              "dung": [
+                "C1-3"
+              ]
+            },
+            {
+              "buoc": "Tính tổng 3 tích mang dấu $-$ (song song đường chéo phụ): $-\\bigl((-1) \\cdot 1 \\cdot 3 + (-3) \\cdot (-1) \\cdot 2 + 2 \\cdot 1 \\cdot 5\\bigr) = 3 - 6 - 10 = -13$.",
+              "lyDo": "Áp dụng phần mang dấu $-$ của quy tắc Sarrus.",
+              "dung": [
+                "C1-3"
+              ]
+            },
+            {
+              "buoc": "Cộng hai kết quả: $D = 0 + (-13) = -13$.",
+              "lyDo": "Hoàn tất phép tính định thức cấp 3 theo quy tắc Sarrus.",
+              "dung": [
+                "C1-3"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.7",
+          "de": "Cho định thức $D_4 = \\begin{vmatrix} 3 & 1 & 2 & 0 \\\\ 0 & 2 & 1 & 1 \\\\ 1 & 3 & 4 & 2 \\\\ 3 & 1 & 4 & 3 \\end{vmatrix}$. Tính các phần bù đại số $A_{11}$ và $A_{12}$.",
+          "loiGiai": [
+            {
+              "buoc": "Bỏ hàng 1, cột 1 để lập $M_{11} = \\begin{vmatrix} 2 & 1 & 1 \\\\ 3 & 4 & 2 \\\\ 1 & 4 & 3 \\end{vmatrix}$. Dùng Sarrus: $M_{11} = 2\\cdot 4\\cdot 3 + 1\\cdot 2\\cdot 1 + 1\\cdot 3\\cdot 4 - 1\\cdot 4\\cdot 1 - 1\\cdot 3\\cdot 3 - 2\\cdot 2\\cdot 4 = 24 + 2 + 12 - 4 - 9 - 16 = 9$.",
+              "lyDo": "Tính định thức bù $M_{11}$ bằng quy tắc Sarrus.",
+              "dung": [
+                "C1-3",
+                "C1-4"
+              ]
+            },
+            {
+              "buoc": "$A_{11} = (-1)^{1+1} M_{11} = 1 \\cdot 9 = 9$.",
+              "lyDo": "Áp dụng công thức phần bù đại số $A_{ij} = (-1)^{i+j} M_{ij}$ với $i=1, j=1$.",
+              "dung": [
+                "C1-4"
+              ]
+            },
+            {
+              "buoc": "Bỏ hàng 1, cột 2 để lập $M_{12} = \\begin{vmatrix} 0 & 1 & 1 \\\\ 1 & 4 & 2 \\\\ 3 & 4 & 3 \\end{vmatrix}$. Dùng Sarrus: $M_{12} = 0\\cdot 4\\cdot 3 + 1\\cdot 2\\cdot 3 + 1\\cdot 1\\cdot 4 - 1\\cdot 4\\cdot 3 - 1\\cdot 1\\cdot 3 - 0\\cdot 2\\cdot 4 = 0 + 6 + 4 - 12 - 3 - 0 = -5$.",
+              "lyDo": "Tính định thức bù $M_{12}$ bằng quy tắc Sarrus.",
+              "dung": [
+                "C1-3",
+                "C1-4"
+              ]
+            },
+            {
+              "buoc": "$A_{12} = (-1)^{1+2} M_{12} = (-1) \\cdot (-5) = 5$.",
+              "lyDo": "Áp dụng công thức phần bù đại số $A_{ij} = (-1)^{i+j} M_{ij}$ với $i=1, j=2$.",
+              "dung": [
+                "C1-4"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.8",
+          "de": "Tính định thức $A = \\begin{vmatrix} 0 & 3 & 0 & 5 \\\\ 2 & 3 & 1 & 1 \\\\ 1 & 1 & 3 & 0 \\\\ 0 & 4 & 0 & 5 \\end{vmatrix}$.",
+          "loiGiai": [
+            {
+              "buoc": "Khai triển Laplace theo hàng 1 (có hai số $0$): $A = (-1)^{1+2} \\cdot 3 \\cdot \\begin{vmatrix} 2 & 1 & 1 \\\\ 1 & 3 & 0 \\\\ 0 & 0 & 5 \\end{vmatrix} + (-1)^{1+4} \\cdot 5 \\cdot \\begin{vmatrix} 2 & 3 & 1 \\\\ 1 & 1 & 3 \\\\ 0 & 4 & 0 \\end{vmatrix}$.",
+              "lyDo": "Áp dụng Định lý 1.1 (Laplace) chọn hàng 1 vì có nhiều phần tử bằng $0$ nhất.",
+              "dung": [
+                "C1-4",
+                "C1-5"
+              ]
+            },
+            {
+              "buoc": "Khai triển từng định thức cấp 3 theo hàng 3: định thức thứ nhất bằng $(-1)^{3+3}\\cdot 5 \\cdot \\begin{vmatrix} 2 & 1 \\\\ 1 & 3 \\end{vmatrix} = 5(6 - 1) = 25$; định thức thứ hai bằng $(-1)^{3+2}\\cdot 4 \\cdot \\begin{vmatrix} 2 & 1 \\\\ 1 & 3 \\end{vmatrix} = (-4)(6 - 1) = -20$.",
+              "lyDo": "Áp dụng tiếp Định lý 1.1 (Laplace) và công thức định thức cấp 2.",
+              "dung": [
+                "C1-2",
+                "C1-4",
+                "C1-5"
+              ]
+            },
+            {
+              "buoc": "Thay vào: $A = (-3) \\cdot 25 + (-5) \\cdot (-20) = -75 + 100 = 25$.",
+              "lyDo": "Thực hiện phép nhân và cộng số nguyên.",
+              "dung": [
+                "C1-5"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.9",
+          "de": "Chứng minh $\\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 2 & 6 \\\\ 9 & 8 & 6 \\end{vmatrix} = 2 \\cdot \\begin{vmatrix} 1 & 2 & 3 \\\\ 2 & 1 & 3 \\\\ 9 & 8 & 6 \\end{vmatrix}$ và tính giá trị của định thức.",
+          "loiGiai": [
+            {
+              "buoc": "Xét hàng 2 là $(4, 2, 6) = 2 \\cdot (2, 1, 3)$. Đưa nhân tử chung $2$ ra ngoài dấu định thức: $\\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 2 & 6 \\\\ 9 & 8 & 6 \\end{vmatrix} = 2 \\cdot \\begin{vmatrix} 1 & 2 & 3 \\\\ 2 & 1 & 3 \\\\ 9 & 8 & 6 \\end{vmatrix}$.",
+              "lyDo": "Nếu mọi phần tử trên một hàng có nhân tử chung $k$, ta được phép đưa $k$ ra ngoài dấu định thức.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Tính định thức bên phải bằng Sarrus: $1\\cdot 1\\cdot 6 + 2\\cdot 3\\cdot 9 + 3\\cdot 2\\cdot 8 - 3\\cdot 1\\cdot 9 - 2\\cdot 2\\cdot 6 - 1\\cdot 3\\cdot 8 = 6 + 54 + 48 - 27 - 24 - 24 = 33$. Suy ra giá trị định thức ban đầu là $2 \\cdot 33 = 66$.",
+              "lyDo": "Áp dụng quy tắc Sarrus cho định thức cấp 3 sau khi rút nhân tử chung.",
+              "dung": [
+                "C1-3"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.10a",
+          "de": "Cho $A = \\begin{pmatrix} 1 & 2 & 5 \\\\ 1 & 1 & 2 \\\\ -1 & 2 & 1 \\end{pmatrix}$. Tính $\\det A$ bằng phương pháp biến đổi về dạng tam giác.",
+          "loiGiai": [
+            {
+              "buoc": "Biến đổi $h_2 \\to h_2 - h_1$ và $h_3 \\to h_3 + h_1$: $\\det A = \\begin{vmatrix} 1 & 2 & 5 \\\\ 0 & -1 & -3 \\\\ 0 & 4 & 6 \\end{vmatrix}$.",
+              "lyDo": "Cộng bội của hàng này vào hàng khác không làm đổi định thức; tạo các số $0$ dưới phần tử $a_{11} = 1$.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Biến đổi $h_3 \\to h_3 + 4h_2$: $\\det A = \\begin{vmatrix} 1 & 2 & 5 \\\\ 0 & -1 & -3 \\\\ 0 & 0 & -6 \\end{vmatrix}$.",
+              "lyDo": "Tiếp tục khử phần tử dưới đường chéo chính để đưa về ma trận tam giác trên.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Tính tích các phần tử trên đường chéo chính: $\\det A = 1 \\cdot (-1) \\cdot (-6) = 6$.",
+              "lyDo": "Định thức của ma trận tam giác trên bằng tích các phần tử trên đường chéo chính.",
+              "dung": [
+                "C1-5"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.10b",
+          "de": "Tính định thức $B = D_4 = \\begin{vmatrix} 3 & 1 & 2 & 0 \\\\ 0 & 2 & 1 & 1 \\\\ 1 & 3 & 4 & 2 \\\\ 3 & 1 & 4 & 3 \\end{vmatrix}$ bằng phương pháp biến đổi về dạng tam giác.",
+          "loiGiai": [
+            {
+              "buoc": "Đổi chỗ $h_1 \\leftrightarrow h_3$: $B = -\\begin{vmatrix} 1 & 3 & 4 & 2 \\\\ 0 & 2 & 1 & 1 \\\\ 3 & 1 & 2 & 0 \\\\ 3 & 1 & 4 & 3 \\end{vmatrix}$.",
+              "lyDo": "Đổi chỗ hai hàng làm định thức đổi dấu; đưa phần tử $1$ lên vị trí $(1,1)$ để tránh phân số ở bước khử đầu tiên.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_3 \\to h_3 - 3h_1$ và $h_4 \\to h_4 - 3h_1$: $B = -\\begin{vmatrix} 1 & 3 & 4 & 2 \\\\ 0 & 2 & 1 & 1 \\\\ 0 & -8 & -10 & -6 \\\\ 0 & -8 & -8 & -3 \\end{vmatrix}$.",
+              "lyDo": "Cộng bội của hàng 1 vào hàng 3 và hàng 4 không làm đổi giá trị định thức.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_3 \\to h_3 + 4h_2$ và $h_4 \\to h_4 + 4h_2$: $B = -\\begin{vmatrix} 1 & 3 & 4 & 2 \\\\ 0 & 2 & 1 & 1 \\\\ 0 & 0 & -6 & -2 \\\\ 0 & 0 & -4 & 1 \\end{vmatrix}$.",
+              "lyDo": "Khử các phần tử dưới $a_{22} = 2$ ở cột 2.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_4 \\to h_4 - \\frac{2}{3}h_3$: $B = -\\begin{vmatrix} 1 & 3 & 4 & 2 \\\\ 0 & 2 & 1 & 1 \\\\ 0 & 0 & -6 & -2 \\\\ 0 & 0 & 0 & \\frac{7}{3} \\end{vmatrix}$.",
+              "lyDo": "Khử phần tử $-4$ ở hàng 4, cột 3 (vì $-4 - \\frac{2}{3}(-6) = 0$ và $1 - \\frac{2}{3}(-2) = \\frac{7}{3}$) để thu được ma trận tam giác trên.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Kết luận: $B = -(1) \\cdot 2 \\cdot (-6) \\cdot \\frac{7}{3} = 28$.",
+              "lyDo": "Định thức của ma trận tam giác trên bằng tích các phần tử trên đường chéo chính, nhân với dấu $-$ từ bước đổi chỗ hàng.",
+              "dung": [
+                "C1-5"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.11",
+          "de": "Tính định thức $D = \\begin{vmatrix} 1 & 2 & -3 & 4 \\\\ 2 & 3 & 5 & -1 \\\\ 3 & 1 & 0 & 2 \\\\ -2 & 0 & 3 & 1 \\end{vmatrix}$.",
+          "loiGiai": [
+            {
+              "buoc": "Thực hiện $h_2 \\to h_2 - 2h_1$, $h_3 \\to h_3 - 3h_1$, $h_4 \\to h_4 + 2h_1$: $D = \\begin{vmatrix} 1 & 2 & -3 & 4 \\\\ 0 & -1 & 11 & -9 \\\\ 0 & -5 & 9 & -10 \\\\ 0 & 4 & -3 & 9 \\end{vmatrix}$.",
+              "lyDo": "Cộng bội của hàng 1 vào các hàng còn lại không làm đổi định thức; tạo các số $0$ ở cột 1.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_3 \\to h_3 - 5h_2$ và $h_4 \\to h_4 + 4h_2$: $D = \\begin{vmatrix} 1 & 2 & -3 & 4 \\\\ 0 & -1 & 11 & -9 \\\\ 0 & 0 & -46 & 35 \\\\ 0 & 0 & 41 & -27 \\end{vmatrix}$.",
+              "lyDo": "Tiếp tục tạo các số $0$ ở cột 2 dưới phần tử $-1$.",
+              "dung": [
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Khai triển Laplace liên tiếp theo cột 1: $D = 1 \\cdot \\begin{vmatrix} -1 & 11 & -9 \\\\ 0 & -46 & 35 \\\\ 0 & 41 & -27 \\end{vmatrix} = 1 \\cdot (-1) \\cdot \\begin{vmatrix} -46 & 35 \\\\ 41 & -27 \\end{vmatrix}$.",
+              "lyDo": "Áp dụng Định lý 1.1 (Laplace) theo cột chỉ có một phần tử khác $0$.",
+              "dung": [
+                "C1-4",
+                "C1-5"
+              ]
+            },
+            {
+              "buoc": "Tính định thức cấp 2: $D = (-1) \\cdot \\bigl((-46)(-27) - 35 \\cdot 41\\bigr) = (-1)(1242 - 1435) = (-1)(-193) = 193$.",
+              "lyDo": "Áp dụng Định nghĩa 1.3 cho định thức cấp 2.",
+              "dung": [
+                "C1-2"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "I-2.a",
+        "I-2.b",
+        "I-2.c",
+        "I-2.d",
+        "I-3",
+        "I-4.a",
+        "I-4.b",
+        "I-5"
+      ]
+    },
+    {
+      "ma": "1.3",
+      "ten": "Ma trận nghịch đảo",
+      "nen": [
+        "N-DS"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 1.5",
+          "tieuDe": "Ma trận nghịch đảo",
+          "noiDung": "<p>Cho ma trận $A \\in \\mathcal{M}_n(\\mathbb{R})$. Ta nói ma trận $B$ là <strong>ma trận nghịch đảo</strong> của $A$ nếu $AB = BA = I$. Ký hiệu $B = A^{-1}$.</p>"
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Điều kiện tồn tại ma trận nghịch đảo",
+          "noiDung": "<p>Ma trận $A$ có ma trận nghịch đảo khi và chỉ khi $A$ là ma trận vuông và $\\det A \\ne 0$. Khi đó ta còn gọi $A$ là <strong>ma trận không suy biến</strong>.</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục III.2",
+          "tieuDe": "Bốn tính chất của ma trận nghịch đảo",
+          "noiDung": "<p>Nếu $A, B \\in \\mathcal{M}_n(\\mathbb{R})$ là hai ma trận không suy biến thì:</p><ol><li>$(A^{-1})^{-1} = A$;</li><li>$(AB)^{-1} = B^{-1}A^{-1}$;</li><li>$(A^\\mathsf{T})^{-1} = (A^{-1})^\\mathsf{T}$;</li><li>$\\det(A^{-1}) = (\\det A)^{-1}$.</li></ol>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục III.3",
+          "tieuDe": "Hai phương pháp tìm ma trận nghịch đảo $A^{-1}$",
+          "noiDung": "<ul><li><strong>Phương pháp 1 (dùng định thức / ma trận phụ hợp):</strong> Với $\\det A \\ne 0$, $$A^{-1} = \\frac{1}{\\det(A)}(A_{ij})^\\mathsf{T} = \\frac{1}{\\det(A)} \\begin{pmatrix} A_{11} & A_{21} & \\dots & A_{n1} \\\\ A_{12} & A_{22} & \\dots & A_{n2} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ A_{1n} & A_{2n} & \\dots & A_{nn} \\end{pmatrix},$$ trong đó $A_{ij} = (-1)^{i+j} M_{ij}$ là phần bù đại số của $a_{ij}$.</li><li><strong>Phương pháp 2 (Gauss–Jordan):</strong> Lập ma trận mở rộng $(A \\mid I)$ rồi dùng các phép biến đổi sơ cấp theo hàng để biến khối trái $A$ thành ma trận đơn vị $I$. Khi đó khối phải $I$ biến thành $A^{-1}$: $(A \\mid I) \\to (I \\mid A^{-1})$.</li></ul>"
+        }
+      ],
+      "congThuc": [
+        "C1-6"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 1.12",
+          "de": "Tìm ma trận nghịch đảo của ma trận $A = \\begin{pmatrix} 1 & 3 & 2 \\\\ 1 & 4 & 2 \\\\ 1 & 3 & 3 \\end{pmatrix}$ bằng cả hai cách (ma trận phụ hợp và Gauss–Jordan).",
+          "loiGiai": [
+            {
+              "buoc": "Cách 1 — Tính $\\det A$ theo quy tắc Sarrus: $\\det A = 1\\cdot 4\\cdot 3 + 3\\cdot 2\\cdot 1 + 2\\cdot 1\\cdot 3 - 2\\cdot 4\\cdot 1 - 3\\cdot 1\\cdot 3 - 1\\cdot 2\\cdot 3 = 12 + 6 + 6 - 8 - 9 - 6 = 1 \\ne 0$.",
+              "lyDo": "Kiểm tra điều kiện khả nghịch $\\det A \\ne 0$ trước khi lập ma trận phụ hợp.",
+              "dung": [
+                "C1-3",
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Cách 1 — Tính 9 phần bù đại số: $A_{11} = (+1)\\begin{vmatrix} 4 & 2 \\\\ 3 & 3 \\end{vmatrix} = 6$; $A_{12} = (-1)\\begin{vmatrix} 1 & 2 \\\\ 1 & 3 \\end{vmatrix} = -1$; $A_{13} = (+1)\\begin{vmatrix} 1 & 4 \\\\ 1 & 3 \\end{vmatrix} = -1$; $A_{21} = (-1)\\begin{vmatrix} 3 & 2 \\\\ 3 & 3 \\end{vmatrix} = -3$; $A_{22} = (+1)\\begin{vmatrix} 1 & 2 \\\\ 1 & 3 \\end{vmatrix} = 1$; $A_{23} = (-1)\\begin{vmatrix} 1 & 3 \\\\ 1 & 3 \\end{vmatrix} = 0$; $A_{31} = (+1)\\begin{vmatrix} 3 & 2 \\\\ 4 & 2 \\end{vmatrix} = -2$; $A_{32} = (-1)\\begin{vmatrix} 1 & 2 \\\\ 1 & 2 \\end{vmatrix} = 0$; $A_{33} = (+1)\\begin{vmatrix} 1 & 3 \\\\ 1 & 4 \\end{vmatrix} = 1$.",
+              "lyDo": "Áp dụng công thức $A_{ij} = (-1)^{i+j} M_{ij}$ và định thức cấp 2 cho từng phần tử $a_{ij}$.",
+              "dung": [
+                "C1-2",
+                "C1-4"
+              ]
+            },
+            {
+              "buoc": "Cách 1 — Chuyển vị ma trận phần bù đại số và chia cho $\\det A = 1$: $A^{-1} = \\frac{1}{1}\\begin{pmatrix} 6 & -3 & -2 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 6 & -3 & -2 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{pmatrix}$.",
+              "lyDo": "Áp dụng công thức $A^{-1} = \\frac{1}{\\det A}(A_{ij})^\\mathsf{T}$.",
+              "dung": [
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Cách 2 — Gauss–Jordan: lập $(A \\mid I) = \\left(\\begin{array}{ccc|ccc} 1 & 3 & 2 & 1 & 0 & 0 \\\\ 1 & 4 & 2 & 0 & 1 & 0 \\\\ 1 & 3 & 3 & 0 & 0 & 1 \\end{array}\\right)$. Thực hiện $h_2 \\to h_2 - h_1$ và $h_3 \\to h_3 - h_1$ được $\\left(\\begin{array}{ccc|ccc} 1 & 3 & 2 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & -1 & 1 & 0 \\\\ 0 & 0 & 1 & -1 & 0 & 1 \\end{array}\\right)$.",
+              "lyDo": "Biến đổi sơ cấp theo hàng để đưa phần bên trái về dạng tam giác trên.",
+              "dung": [
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Cách 2 — Thực hiện $h_1 \\to h_1 - 2h_3$ được $\\left(\\begin{array}{ccc|ccc} 1 & 3 & 0 & 3 & 0 & -2 \\\\ 0 & 1 & 0 & -1 & 1 & 0 \\\\ 0 & 0 & 1 & -1 & 0 & 1 \\end{array}\\right)$, tiếp tục $h_1 \\to h_1 - 3h_2$ được $\\left(\\begin{array}{ccc|ccc} 1 & 0 & 0 & 6 & -3 & -2 \\\\ 0 & 1 & 0 & -1 & 1 & 0 \\\\ 0 & 0 & 1 & -1 & 0 & 1 \\end{array}\\right)$.",
+              "lyDo": "Khử các phần tử phía trên đường chéo chính để đưa khối trái về ma trận đơn vị $I$.",
+              "dung": [
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Kết luận (trùng khớp cả hai cách): $A^{-1} = \\begin{pmatrix} 6 & -3 & -2 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{pmatrix}$. Kiểm tra: $A \\cdot A^{-1} = I$.",
+              "lyDo": "Trong $(A \\mid I) \\to (I \\mid A^{-1})$, khối phải chính là ma trận nghịch đảo của $A$.",
+              "dung": [
+                "C1-1",
+                "C1-6"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.13",
+          "de": "Cho $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 5 & 3 \\\\ 1 & 0 & 8 \\end{pmatrix}$. Tìm ma trận nghịch đảo $A^{-1}$.",
+          "loiGiai": [
+            {
+              "buoc": "Tính $\\det A$ theo quy tắc Sarrus: $\\det A = 1\\cdot 5\\cdot 8 + 2\\cdot 3\\cdot 1 + 3\\cdot 2\\cdot 0 - 3\\cdot 5\\cdot 1 - 2\\cdot 2\\cdot 8 - 1\\cdot 3\\cdot 0 = 40 + 6 + 0 - 15 - 32 - 0 = -1 \\ne 0$.",
+              "lyDo": "Vì $\\det A = -1 \\ne 0$ nên $A$ không suy biến và tồn tại $A^{-1}$.",
+              "dung": [
+                "C1-3",
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Tính các phần bù đại số hàng 1: $A_{11} = (+1)\\begin{vmatrix} 5 & 3 \\\\ 0 & 8 \\end{vmatrix} = 40$; $A_{12} = (-1)\\begin{vmatrix} 2 & 3 \\\\ 1 & 8 \\end{vmatrix} = -(16 - 3) = -13$; $A_{13} = (+1)\\begin{vmatrix} 2 & 5 \\\\ 1 & 0 \\end{vmatrix} = 0 - 5 = -5$.",
+              "lyDo": "Áp dụng công thức $A_{ij} = (-1)^{i+j} M_{ij}$ và định thức cấp 2 cho $i = 1$.",
+              "dung": [
+                "C1-2",
+                "C1-4"
+              ]
+            },
+            {
+              "buoc": "Tính các phần bù đại số hàng 2: $A_{21} = (-1)\\begin{vmatrix} 2 & 3 \\\\ 0 & 8 \\end{vmatrix} = -16$; $A_{22} = (+1)\\begin{vmatrix} 1 & 3 \\\\ 1 & 8 \\end{vmatrix} = 8 - 3 = 5$; $A_{23} = (-1)\\begin{vmatrix} 1 & 2 \\\\ 1 & 0 \\end{vmatrix} = -(0 - 2) = 2$.",
+              "lyDo": "Áp dụng công thức $A_{ij} = (-1)^{i+j} M_{ij}$ và định thức cấp 2 cho $i = 2$.",
+              "dung": [
+                "C1-2",
+                "C1-4"
+              ]
+            },
+            {
+              "buoc": "Tính các phần bù đại số hàng 3: $A_{31} = (+1)\\begin{vmatrix} 2 & 3 \\\\ 5 & 3 \\end{vmatrix} = 6 - 15 = -9$; $A_{32} = (-1)\\begin{vmatrix} 1 & 3 \\\\ 2 & 3 \\end{vmatrix} = -(3 - 6) = 3$; $A_{33} = (+1)\\begin{vmatrix} 1 & 2 \\\\ 2 & 5 \\end{vmatrix} = 5 - 4 = 1$.",
+              "lyDo": "Áp dụng công thức $A_{ij} = (-1)^{i+j} M_{ij}$ và định thức cấp 2 cho $i = 3$.",
+              "dung": [
+                "C1-2",
+                "C1-4"
+              ]
+            },
+            {
+              "buoc": "Lập ma trận nghịch đảo: $A^{-1} = \\frac{1}{-1}\\begin{pmatrix} 40 & -16 & -9 \\\\ -13 & 5 & 3 \\\\ -5 & 2 & 1 \\end{pmatrix} = \\begin{pmatrix} -40 & 16 & 9 \\\\ 13 & -5 & -3 \\\\ 5 & -2 & -1 \\end{pmatrix}$.",
+              "lyDo": "Áp dụng công thức $A^{-1} = \\frac{1}{\\det A}(A_{ij})^\\mathsf{T}$, lưu ý chuyển vị ma trận $(A_{ij})$ trước khi nhân với $-1$.",
+              "dung": [
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Kiểm tra lại bằng phép nhân: hàng 1 của $A A^{-1}$ là $(1(-40)+2(13)+3(5),\\; 1(16)+2(-5)+3(-2),\\; 1(9)+2(-3)+3(-1)) = (1, 0, 0)$; hàng 2 là $(0, 1, 0)$; hàng 3 là $(0, 0, 1)$. Vậy $A A^{-1} = I$.",
+              "lyDo": "Đối chiếu kết quả với Định nghĩa 1.5 để bảo đảm không sai dấu hay nhầm chuyển vị.",
+              "dung": [
+                "C1-1"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": []
+    },
+    {
+      "ma": "1.4",
+      "ten": "Hạng của ma trận",
+      "nen": [
+        "N-DS"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Định nghĩa 1.6",
+          "tieuDe": "Hạng của ma trận",
+          "noiDung": "<p><strong>Hạng của ma trận $A$</strong> là cấp cao nhất của các định thức con khác $0$ của $A$. Ký hiệu: $\\rho(A)$ hay $R(A)$. Quy ước hạng của ma trận không bằng $0$.</p>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục IV.2.1",
+          "tieuDe": "Phương pháp bổ sung (định thức bao quanh)",
+          "noiDung": "<ul><li>Tìm một định thức con $B$ cấp $r$ khác $0$ của $A$.</li><li>Xét tất cả các định thức con cấp $r + 1$ của $A$ chứa $B$: nếu mọi định thức con cấp $r + 1$ chứa $B$ đều bằng $0$ thì $\\rho(A) = r$; nếu có một định thức con cấp $r + 1$ chứa $B$ khác $0$ là $C$ thì tiếp tục xét các định thức con cấp $r + 2$ chứa $C$.</li></ul>"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục IV.2.2",
+          "tieuDe": "Phương pháp biến đổi sơ cấp đưa về dạng bậc thang",
+          "noiDung": "<p>Các phép biến đổi sơ cấp theo hàng không làm thay đổi hạng của ma trận:</p><ol><li>Đổi chỗ hai hàng;</li><li>Nhân một hàng với một số khác $0$;</li><li>Cộng vào một hàng một tổ hợp tuyến tính của các hàng khác.</li></ol><p>Dùng các phép biến đổi trên đưa ma trận về <strong>dạng bậc thang</strong>: (1) các hàng khác $0$ nằm trên các hàng bằng $0$ (nếu có); (2) phần tử khác $0$ đầu tiên của hàng dưới nằm bên phải cột chứa phần tử khác $0$ đầu tiên của hàng trên. Khi đó $\\rho(A)$ bằng <strong>số hàng khác $0$</strong> của ma trận bậc thang thu được.</p>"
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Hạng của ma trận chuyển vị",
+          "noiDung": "<p>Vì $\\rho(A) = \\rho(A^\\mathsf{T})$ nên có thể dùng các phép biến đổi sơ cấp theo cột; khi đó hạng của $A$ bằng số cột khác $0$ của ma trận bậc thang theo cột thu được.</p>"
+        }
+      ],
+      "congThuc": [
+        "C1-7"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 1.14",
+          "de": "Tìm hạng của ma trận $A = \\begin{pmatrix} 1 & 0 & -1 & 1 & 2 \\\\ 0 & 1 & 0 & -1 & 2 \\\\ 1 & 1 & -1 & -2 & 2 \\\\ 1 & 0 & 0 & 1 & 0 \\end{pmatrix}$ bằng phương pháp bổ sung.",
+          "loiGiai": [
+            {
+              "buoc": "Chọn định thức con cấp 2 từ hàng 1, 2 và cột 1, 2: $B = \\begin{vmatrix} 1 & 0 \\\\ 0 & 1 \\end{vmatrix} = 1 \\cdot 1 - 0 \\cdot 0 = 1 \\ne 0$.",
+              "lyDo": "Bắt đầu phương pháp bổ sung bằng một định thức con cấp 2 khác $0$, suy ra $\\rho(A) \\ge 2$.",
+              "dung": [
+                "C1-2"
+              ]
+            },
+            {
+              "buoc": "Xét định thức con cấp 3 bao quanh $B$ lấy từ hàng 1, 2, 4 và cột 1, 2, 3: $C = \\begin{vmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\end{vmatrix}$. Khai triển theo hàng 3: $C = (-1)^{3+1} \\cdot 1 \\cdot \\begin{vmatrix} 0 & -1 \\\\ 1 & 0 \\end{vmatrix} = 1 \\cdot (0 - (-1)) = 1 \\ne 0$.",
+              "lyDo": "Tồn tại định thức con cấp 3 khác $0$ chứa $B$, suy ra $\\rho(A) \\ge 3$.",
+              "dung": [
+                "C1-2",
+                "C1-5"
+              ]
+            },
+            {
+              "buoc": "Xét định thức con cấp 4 bao quanh $C$ lấy từ cột 1, 2, 3, 5: $D = \\begin{vmatrix} 1 & 0 & -1 & 2 \\\\ 0 & 1 & 0 & 2 \\\\ 1 & 1 & -1 & 2 \\\\ 1 & 0 & 0 & 0 \\end{vmatrix}$. Khai triển theo hàng 4: $D = (-1)^{4+1} \\cdot 1 \\cdot \\begin{vmatrix} 0 & -1 & 2 \\\\ 1 & 0 & 2 \\\\ 1 & -1 & 2 \\end{vmatrix}$. Thực hiện $h_3 \\to h_3 - h_2$ được $-\\begin{vmatrix} 0 & -1 & 2 \\\\ 1 & 0 & 2 \\\\ 0 & -1 & 0 \\end{vmatrix}$.",
+              "lyDo": "Áp dụng Định lý 1.1 (Laplace) theo hàng 4 chỉ có phần tử $a_{41} = 1$ khác $0$, rồi khử phần tử $1$ ở hàng 3, cột 1.",
+              "dung": [
+                "C1-4",
+                "C1-5",
+                "C1-8"
+              ]
+            },
+            {
+              "buoc": "Khai triển theo cột 1: $D = -\\bigl((-1)^{2+1} \\cdot 1 \\cdot \\begin{vmatrix} -1 & 2 \\\\ -1 & 0 \\end{vmatrix}\\bigr) = \\begin{vmatrix} -1 & 2 \\\\ -1 & 0 \\end{vmatrix} = 0 - (-2) = 2 \\ne 0$.",
+              "lyDo": "Tính định thức cấp 2; vì $D \\ne 0$ và $A$ chỉ có $4$ hàng nên không tồn tại định thức con cấp $5$.",
+              "dung": [
+                "C1-2",
+                "C1-5"
+              ]
+            },
+            {
+              "buoc": "Kết luận: $\\rho(A) = 4$.",
+              "lyDo": "Theo Định nghĩa 1.6, cấp cao nhất của các định thức con khác $0$ của $A$ là $4$.",
+              "dung": [
+                "C1-7"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.15a",
+          "de": "Tìm hạng của ma trận $A = \\begin{pmatrix} 1 & 2 & -3 & 4 \\\\ 2 & 4 & 1 & 10 \\\\ 3 & 6 & -1 & 15 \\end{pmatrix}$.",
+          "loiGiai": [
+            {
+              "buoc": "Thực hiện $d_2 \\to d_2 - 2d_1$ và $d_3 \\to d_3 - 3d_1$: $A \\to \\begin{pmatrix} 1 & 2 & -3 & 4 \\\\ 0 & 0 & 7 & 2 \\\\ 0 & 0 & 8 & 3 \\end{pmatrix}$.",
+              "lyDo": "Các phép biến đổi sơ cấp theo hàng giữ nguyên hạng; khử cột 1 dưới phần tử $1$.",
+              "dung": [
+                "C1-7"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $d_3 \\to d_3 - \\frac{8}{7}d_2$: thu được $B = \\begin{pmatrix} 1 & 2 & -3 & 4 \\\\ 0 & 0 & 7 & 2 \\\\ 0 & 0 & 0 & \\frac{5}{7} \\end{pmatrix}$.",
+              "lyDo": "Tính $3 - \\frac{8}{7}\\cdot 2 = \\frac{21 - 16}{7} = \\frac{5}{7}$; $B$ đã ở dạng bậc thang với các phần tử cơ sở nằm ở cột 1, cột 3, cột 4.",
+              "dung": [
+                "C1-7"
+              ]
+            },
+            {
+              "buoc": "Kết luận: ma trận bậc thang $B$ có $3$ hàng khác $0$, nên $\\rho(A) = 3$.",
+              "lyDo": "Hạng của ma trận bằng số hàng khác $0$ của ma trận bậc thang thu được.",
+              "dung": [
+                "C1-7"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 1.15b",
+          "de": "Tìm hạng của ma trận $A = \\begin{pmatrix} 1 & 1 & 2 & 0 & -1 \\\\ 1 & 2 & 0 & 1 & 1 \\\\ 0 & 1 & -1 & -2 & 2 \\\\ 1 & 1 & 0 & 6 & -1 \\end{pmatrix}$.",
+          "loiGiai": [
+            {
+              "buoc": "Thực hiện $d_2 \\to d_2 - d_1$ và $d_4 \\to d_4 - d_1$: $A \\to \\begin{pmatrix} 1 & 1 & 2 & 0 & -1 \\\\ 0 & 1 & -2 & 1 & 2 \\\\ 0 & 1 & -1 & -2 & 2 \\\\ 0 & 0 & -2 & 6 & 0 \\end{pmatrix}$.",
+              "lyDo": "Khử các phần tử khác $0$ dưới phần tử $1$ ở cột 1 bằng biến đổi sơ cấp theo hàng.",
+              "dung": [
+                "C1-7"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $d_3 \\to d_3 - d_2$: thu được $\\begin{pmatrix} 1 & 1 & 2 & 0 & -1 \\\\ 0 & 1 & -2 & 1 & 2 \\\\ 0 & 0 & 1 & -3 & 0 \\\\ 0 & 0 & -2 & 6 & 0 \\end{pmatrix}$.",
+              "lyDo": "Khử phần tử $1$ ở hàng 3, cột 2 để đưa cột 2 về dưới phần tử cơ sở.",
+              "dung": [
+                "C1-7"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $d_4 \\to d_4 + 2d_3$: thu được $\\begin{pmatrix} 1 & 1 & 2 & 0 & -1 \\\\ 0 & 1 & -2 & 1 & 2 \\\\ 0 & 0 & 1 & -3 & 0 \\\\ 0 & 0 & 0 & 0 & 0 \\end{pmatrix}$.",
+              "lyDo": "Khử phần tử $-2$ ở hàng 4, cột 3; hàng 4 bằng $0$ toàn bộ nên ma trận đã ở dạng bậc thang.",
+              "dung": [
+                "C1-7"
+              ]
+            },
+            {
+              "buoc": "Kết luận: ma trận bậc thang có $3$ hàng khác $0$, nên $\\rho(A) = 3$.",
+              "lyDo": "Hạng của ma trận bằng số hàng khác $0$ của ma trận bậc thang thu được.",
+              "dung": [
+                "C1-7"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "I-6.a",
+        "I-6.b",
+        "I-6.c",
+        "I-7.a",
+        "I-7.b",
+        "I-7.c"
+      ]
+    }
+  ],
+  "baiTap": [
+    {
+      "ma": "I-1.a",
+      "baiHoc": "1.1",
+      "de": "Cho hai ma trận $A = \\begin{bmatrix} 1 & 2 & 3 \\\\ -5 & 4 & -1 \\end{bmatrix}$ và $B = \\begin{bmatrix} -1 & 0 & 1 \\\\ 2 & -1 & 1 \\end{bmatrix}$. Tính $C = A + 3B$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-1"
+      ],
+      "goiY": "Nhân số $3$ vào mọi phần tử của ma trận $B$ để được $3B$, sau đó cộng từng phần tử tương ứng với ma trận $A$.",
+      "dapSo": "$C = \\begin{bmatrix} -2 & 2 & 6 \\\\ 1 & 1 & 2 \\end{bmatrix}$",
+      "loiGiai": [
+        {
+          "buoc": "Tính $3B = 3\\begin{bmatrix} -1 & 0 & 1 \\\\ 2 & -1 & 1 \\end{bmatrix} = \\begin{bmatrix} -3 & 0 & 3 \\\\ 6 & -3 & 3 \\end{bmatrix}$.",
+          "lyDo": "Áp dụng phép nhân số thực $k = 3$ với ma trận: nhân $3$ vào từng phần tử của $B$.",
+          "dung": [
+            "C1"
+          ]
+        },
+        {
+          "buoc": "Cộng $A$ và $3B$ theo từng vị trí hàng 1: $1+(-3)=-2$, $2+0=2$, $3+3=6$; hàng 2: $-5+6=1$, $4+(-3)=1$, $-1+3=2$.",
+          "lyDo": "$A$ và $3B$ đều có cấp $2 \\times 3$, áp dụng phép cộng hai ma trận cùng cấp.",
+          "dung": [
+            "C1"
+          ]
+        },
+        {
+          "buoc": "Kết luận: $C = A + 3B = \\begin{bmatrix} -2 & 2 & 6 \\\\ 1 & 1 & 2 \\end{bmatrix}$.",
+          "lyDo": "Ghi ma trận tổng cấp $2 \\times 3$ thu được từ các phần tử vừa tính.",
+          "dung": [
+            "C1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-1.b",
+      "baiHoc": "1.1",
+      "de": "Cho hai ma trận $A = \\begin{bmatrix} 1 & 2 & 3 \\\\ -5 & 4 & -1 \\end{bmatrix}$ và $B = \\begin{bmatrix} -1 & 0 & 1 \\\\ 2 & -1 & 1 \\end{bmatrix}$. Tính $D = A \\cdot B^\\mathsf{T}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-1"
+      ],
+      "goiY": "Tìm ma trận chuyển vị $B^\\mathsf{T}$ (cấp $3 \\times 2$) rồi nhân $A$ (cấp $2 \\times 3$) với $B^\\mathsf{T}$ để thu được ma trận cấp $2 \\times 2$.",
+      "dapSo": "$D = \\begin{bmatrix} 2 & 3 \\\\ 4 & -15 \\end{bmatrix}$",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận chuyển vị của $B$: $B^\\mathsf{T} = \\begin{bmatrix} -1 & 2 \\\\ 0 & -1 \\\\ 1 & 1 \\end{bmatrix}$ (cấp $3 \\times 2$).",
+          "lyDo": "Đổi hai hàng của ma trận $B$ thành hai cột tương ứng để được $B^\\mathsf{T}$.",
+          "dung": [
+            "C1"
+          ]
+        },
+        {
+          "buoc": "Kiểm tra điều kiện nhân: $A$ cấp $2 \\times 3$, $B^\\mathsf{T}$ cấp $3 \\times 2$ nên $D = A \\cdot B^\\mathsf{T}$ tồn tại và có cấp $2 \\times 2$.",
+          "lyDo": "Số cột của $A$ bằng số hàng của $B^\\mathsf{T}$ (cùng bằng $3$).",
+          "dung": [
+            "C1-1"
+          ]
+        },
+        {
+          "buoc": "Tính hàng 1 của $D$: $d_{11} = 1\\cdot(-1) + 2\\cdot 0 + 3\\cdot 1 = -1 + 0 + 3 = 2$; $d_{12} = 1\\cdot 2 + 2\\cdot(-1) + 3\\cdot 1 = 2 - 2 + 3 = 3$.",
+          "lyDo": "Áp dụng công thức $d_{1j} = \\sum_{t=1}^{3} a_{1t}(B^\\mathsf{T})_{tj}$.",
+          "dung": [
+            "C1-1"
+          ]
+        },
+        {
+          "buoc": "Tính hàng 2 của $D$: $d_{21} = (-5)\\cdot(-1) + 4\\cdot 0 + (-1)\\cdot 1 = 5 + 0 - 1 = 4$; $d_{22} = (-5)\\cdot 2 + 4\\cdot(-1) + (-1)\\cdot 1 = -10 - 4 - 1 = -15$.",
+          "lyDo": "Áp dụng công thức $d_{2j} = \\sum_{t=1}^{3} a_{2t}(B^\\mathsf{T})_{tj}$.",
+          "dung": [
+            "C1-1"
+          ]
+        },
+        {
+          "buoc": "Kết luận: $D = \\begin{bmatrix} 2 & 3 \\\\ 4 & -15 \\end{bmatrix}$.",
+          "lyDo": "Ghi ma trận tích cấp $2 \\times 2$ thu được.",
+          "dung": [
+            "C1-1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-2.a",
+      "baiHoc": "1.2",
+      "de": "Tính định thức $D = \\begin{vmatrix} 1 & 3 & 1 & 1 \\\\ 2 & 1 & 5 & 2 \\\\ 1 & -1 & 2 & 3 \\\\ 4 & 1 & -3 & 7 \\end{vmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-4",
+        "C1-5",
+        "C1-8"
+      ],
+      "goiY": "Dùng hàng 1 để khử toàn bộ các phần tử dưới $a_{11} = 1$ về $0$, sau đó khai triển Laplace theo cột 1 rồi tính định thức cấp 3 bằng quy tắc Sarrus.",
+      "dapSo": "$-115$",
+      "loiGiai": [
+        {
+          "buoc": "Thực hiện $h_2 \\to h_2 - 2h_1$, $h_3 \\to h_3 - h_1$, $h_4 \\to h_4 - 4h_1$: $D = \\begin{vmatrix} 1 & 3 & 1 & 1 \\\\ 0 & -5 & 3 & 0 \\\\ 0 & -4 & 1 & 2 \\\\ 0 & -11 & -7 & 3 \\end{vmatrix}$.",
+          "lyDo": "Cộng bội của hàng 1 vào các hàng 2, 3, 4 không làm đổi định thức và tạo ba số $0$ ở cột 1.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Khai triển Laplace theo cột 1: $D = (-1)^{1+1} \\cdot 1 \\cdot \\begin{vmatrix} -5 & 3 & 0 \\\\ -4 & 1 & 2 \\\\ -11 & -7 & 3 \\end{vmatrix}$.",
+          "lyDo": "Áp dụng Định lý 1.1 (Laplace) theo cột 1 chỉ có phần tử $a_{11} = 1$ khác $0$.",
+          "dung": [
+            "C1-4",
+            "C1-5"
+          ]
+        },
+        {
+          "buoc": "Tính định thức cấp 3 bằng quy tắc Sarrus: $(-5)(1)(3) + (3)(2)(-11) + (0)(-4)(-7) - (0)(1)(-11) - (3)(-4)(3) - (-5)(2)(-7) = -15 - 66 + 0 - 0 + 36 - 70 = -115$.",
+          "lyDo": "Áp dụng quy tắc Sarrus (Định nghĩa 1.4): ba tích song song chéo chính mang dấu $+$, ba tích song song chéo phụ mang dấu $-$.",
+          "dung": [
+            "C1-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-2.b",
+      "baiHoc": "1.2",
+      "de": "Tính định thức $D = \\begin{vmatrix} -1 & 1 & 2 & 0 \\\\ 0 & 3 & 2 & 1 \\\\ 0 & 4 & 1 & 2 \\\\ 3 & 1 & 5 & 7 \\end{vmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-4",
+        "C1-5",
+        "C1-8"
+      ],
+      "goiY": "Cột 1 đã có hai số $0$; thực hiện $h_4 \\to h_4 + 3h_1$ để khử số $3$ ở hàng 4, cột 1 rồi khai triển Laplace theo cột 1.",
+      "dapSo": "$45$",
+      "loiGiai": [
+        {
+          "buoc": "Thực hiện $h_4 \\to h_4 + 3h_1$: $D = \\begin{vmatrix} -1 & 1 & 2 & 0 \\\\ 0 & 3 & 2 & 1 \\\\ 0 & 4 & 1 & 2 \\\\ 0 & 4 & 11 & 7 \\end{vmatrix}$.",
+          "lyDo": "Cộng $3$ lần hàng 1 vào hàng 4 không làm đổi định thức và đưa phần tử $(4,1)$ về $0$.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Khai triển Laplace theo cột 1: $D = (-1)^{1+1} \\cdot (-1) \\cdot \\begin{vmatrix} 3 & 2 & 1 \\\\ 4 & 1 & 2 \\\\ 4 & 11 & 7 \\end{vmatrix} = -\\begin{vmatrix} 3 & 2 & 1 \\\\ 4 & 1 & 2 \\\\ 4 & 11 & 7 \\end{vmatrix}$.",
+          "lyDo": "Áp dụng Định lý 1.1 (Laplace) theo cột 1 chỉ có phần tử $a_{11} = -1$ khác $0$.",
+          "dung": [
+            "C1-4",
+            "C1-5"
+          ]
+        },
+        {
+          "buoc": "Tính định thức cấp 3 bằng quy tắc Sarrus: $3\\cdot 1\\cdot 7 + 2\\cdot 2\\cdot 4 + 1\\cdot 4\\cdot 11 - 1\\cdot 1\\cdot 4 - 2\\cdot 4\\cdot 7 - 3\\cdot 2\\cdot 11 = 21 + 16 + 44 - 4 - 56 - 66 = -45$.",
+          "lyDo": "Áp dụng quy tắc Sarrus cho định thức cấp 3.",
+          "dung": [
+            "C1-3"
+          ]
+        },
+        {
+          "buoc": "Nhân thêm dấu $-$ bên ngoài: $D = -(-45) = 45$.",
+          "lyDo": "Kết hợp hệ số $a_{11} = -1$ với giá trị định thức bù $M_{11} = -45$.",
+          "dung": [
+            "C1-4"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-2.c",
+      "baiHoc": "1.2",
+      "de": "Tính định thức $D = \\begin{vmatrix} 0 & 1 & 1 & 1 \\\\ 1 & 0 & a & b \\\\ 1 & a & 0 & c \\\\ 1 & b & c & 0 \\end{vmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-4",
+        "C1-5",
+        "C1-8"
+      ],
+      "goiY": "Đổi chỗ hàng 1 và hàng 2 (đổi dấu định thức), khử cột 1 về $(1, 0, 0, 0)^\\mathsf{T}$, khai triển Laplace theo cột 1 rồi tiếp tục khử để đưa về định thức cấp 2.",
+      "dapSo": "$a^2 + b^2 + c^2 - 2ab - 2bc - 2ca$",
+      "loiGiai": [
+        {
+          "buoc": "Đổi chỗ $h_1 \\leftrightarrow h_2$: $D = -\\begin{vmatrix} 1 & 0 & a & b \\\\ 0 & 1 & 1 & 1 \\\\ 1 & a & 0 & c \\\\ 1 & b & c & 0 \\end{vmatrix}$.",
+          "lyDo": "Đổi chỗ hai hàng làm định thức đổi dấu; đưa phần tử $1$ lên vị trí $(1,1)$.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to h_3 - h_1$ và $h_4 \\to h_4 - h_1$: $D = -\\begin{vmatrix} 1 & 0 & a & b \\\\ 0 & 1 & 1 & 1 \\\\ 0 & a & -a & c - b \\\\ 0 & b & c - a & -b \\end{vmatrix}$.",
+          "lyDo": "Cộng bội của hàng 1 vào hàng 3 và hàng 4 không làm đổi định thức.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Khai triển Laplace theo cột 1: $D = -\\begin{vmatrix} 1 & 1 & 1 \\\\ a & -a & c - b \\\\ b & c - a & -b \\end{vmatrix}$.",
+          "lyDo": "Cột 1 chỉ còn phần tử $a_{11} = 1$ khác $0$, áp dụng Định lý 1.1.",
+          "dung": [
+            "C1-4",
+            "C1-5"
+          ]
+        },
+        {
+          "buoc": "Trong định thức cấp 3, thực hiện $h_2 \\to h_2 - ah_1$ và $h_3 \\to h_3 - bh_1$: $D = -\\begin{vmatrix} 1 & 1 & 1 \\\\ 0 & -2a & c - a - b \\\\ 0 & c - a - b & -2b \\end{vmatrix}$.",
+          "lyDo": "Tạo hai số $0$ ở cột 1 của định thức cấp 3 mà không làm đổi giá trị định thức.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Khai triển Laplace theo cột 1: $D = -\\begin{vmatrix} -2a & c - a - b \\\\ c - a - b & -2b \\end{vmatrix} = -\\bigl(4ab - (c - a - b)^2\\bigr) = (c - a - b)^2 - 4ab$.",
+          "lyDo": "Áp dụng Định lý 1.1 (Laplace) và công thức định thức cấp 2.",
+          "dung": [
+            "C1-2",
+            "C1-5"
+          ]
+        },
+        {
+          "buoc": "Khai triển $(c - a - b)^2 = a^2 + b^2 + c^2 + 2ab - 2ac - 2bc$, suy ra $D = a^2 + b^2 + c^2 + 2ab - 2ac - 2bc - 4ab = a^2 + b^2 + c^2 - 2ab - 2bc - 2ca$.",
+          "lyDo": "Áp dụng hằng đẳng thức bình phương của tổng ba số hạng và rút gọn các hạng tử đồng dạng.",
+          "dung": [
+            "N-DS-1"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-2.d",
+      "baiHoc": "1.2",
+      "de": "Tính định thức $D = \\begin{vmatrix} 1 & x & x - 1 & x + 2 \\\\ 0 & 0 & x^2 - 1 & 0 \\\\ x & 1 & x & x - 2 \\\\ 0 & 0 & x^5 + 1 & x^{100} \\end{vmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-4",
+        "C1-5"
+      ],
+      "goiY": "Khai triển Laplace theo hàng 2 (có ba phần tử bằng $0$), sau đó khai triển định thức cấp 3 thu được theo hàng 3 (có hai phần tử bằng $0$).",
+      "dapSo": "$x^{100}(x^2 - 1)^2$",
+      "loiGiai": [
+        {
+          "buoc": "Khai triển Laplace theo hàng 2: $D = (-1)^{2+3} \\cdot (x^2 - 1) \\cdot \\begin{vmatrix} 1 & x & x + 2 \\\\ x & 1 & x - 2 \\\\ 0 & 0 & x^{100} \\end{vmatrix} = -(x^2 - 1) \\begin{vmatrix} 1 & x & x + 2 \\\\ x & 1 & x - 2 \\\\ 0 & 0 & x^{100} \\end{vmatrix}$.",
+          "lyDo": "Hàng 2 chỉ có phần tử $a_{23} = x^2 - 1$ khác $0$ nên khai triển Laplace theo hàng 2 là ngắn gọn nhất.",
+          "dung": [
+            "C1-4",
+            "C1-5"
+          ]
+        },
+        {
+          "buoc": "Khai triển định thức cấp 3 theo hàng 3: $\\begin{vmatrix} 1 & x & x + 2 \\\\ x & 1 & x - 2 \\\\ 0 & 0 & x^{100} \\end{vmatrix} = (-1)^{3+3} \\cdot x^{100} \\cdot \\begin{vmatrix} 1 & x \\\\ x & 1 \\end{vmatrix} = x^{100}(1 - x^2)$.",
+          "lyDo": "Hàng 3 chỉ có phần tử tại vị trí $(3,3)$ khác $0$; áp dụng Định lý 1.1 và định thức cấp 2.",
+          "dung": [
+            "C1-2",
+            "C1-4",
+            "C1-5"
+          ]
+        },
+        {
+          "buoc": "Thay lại vào $D$: $D = -(x^2 - 1) \\cdot x^{100}(1 - x^2) = x^{100}(x^2 - 1)(x^2 - 1) = x^{100}(x^2 - 1)^2$.",
+          "lyDo": "Chú ý dấu: $-(1 - x^2) = x^2 - 1$.",
+          "dung": [
+            "N-DS"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-3",
+      "baiHoc": "1.2",
+      "de": "Cho $a_1, a_2, a_3 \\in \\mathbb{R}$. Chứng minh định thức Vandermonde cấp 3: $\\begin{vmatrix} 1 & a_1 & a_1^2 \\\\ 1 & a_2 & a_2^2 \\\\ 1 & a_3 & a_3^2 \\end{vmatrix} = (a_3 - a_2)(a_3 - a_1)(a_2 - a_1)$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-5",
+        "C1-8"
+      ],
+      "goiY": "Trừ hàng 1 cho hàng 2 và hàng 3 để tạo hai số $0$ ở cột 1, khai triển Laplace theo cột 1, sau đó đặt nhân tử chung $(a_2 - a_1)$ và $(a_3 - a_1)$.",
+      "dapSo": "$\\mathrm{VT} = (a_3 - a_2)(a_3 - a_1)(a_2 - a_1) = \\mathrm{VP}$ (điều phải chứng minh).",
+      "loiGiai": [
+        {
+          "buoc": "Đặt $V = \\begin{vmatrix} 1 & a_1 & a_1^2 \\\\ 1 & a_2 & a_2^2 \\\\ 1 & a_3 & a_3^2 \\end{vmatrix}$. Thực hiện $h_2 \\to h_2 - h_1$ và $h_3 \\to h_3 - h_1$: $V = \\begin{vmatrix} 1 & a_1 & a_1^2 \\\\ 0 & a_2 - a_1 & a_2^2 - a_1^2 \\\\ 0 & a_3 - a_1 & a_3^2 - a_1^2 \\end{vmatrix}$.",
+          "lyDo": "Cộng bội của hàng 1 vào hàng 2 và hàng 3 không làm đổi giá trị định thức; tạo hai số $0$ ở cột 1.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Khai triển Laplace theo cột 1: $V = (-1)^{1+1} \\cdot 1 \\cdot \\begin{vmatrix} a_2 - a_1 & a_2^2 - a_1^2 \\\\ a_3 - a_1 & a_3^2 - a_1^2 \\end{vmatrix} = \\begin{vmatrix} a_2 - a_1 & (a_2 - a_1)(a_2 + a_1) \\\\ a_3 - a_1 & (a_3 - a_1)(a_3 + a_1) \\end{vmatrix}$.",
+          "lyDo": "Áp dụng Định lý 1.1 (Laplace) theo cột 1 và hằng đẳng thức hiệu hai bình phương $a^2 - b^2 = (a - b)(a + b)$.",
+          "dung": [
+            "C1-4",
+            "C1-5",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Đưa nhân tử chung $(a_2 - a_1)$ của hàng 1 và $(a_3 - a_1)$ của hàng 2 ra ngoài dấu định thức: $V = (a_2 - a_1)(a_3 - a_1)\\begin{vmatrix} 1 & a_2 + a_1 \\\\ 1 & a_3 + a_1 \\end{vmatrix}$.",
+          "lyDo": "Sử dụng tính chất đưa nhân tử chung của một hàng ra ngoài dấu định thức.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Tính định thức cấp 2 còn lại: $\\begin{vmatrix} 1 & a_2 + a_1 \\\\ 1 & a_3 + a_1 \\end{vmatrix} = (a_3 + a_1) - (a_2 + a_1) = a_3 - a_2$.",
+          "lyDo": "Áp dụng Định nghĩa 1.3 cho định thức cấp 2.",
+          "dung": [
+            "C1-2"
+          ]
+        },
+        {
+          "buoc": "Vậy $V = (a_3 - a_2)(a_3 - a_1)(a_2 - a_1)$, điều phải chứng minh.",
+          "lyDo": "Gộp các nhân tử vừa thu được và đối chiếu với vế phải cần chứng minh.",
+          "dung": [
+            "C1-5"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-4.a",
+      "baiHoc": "1.2",
+      "de": "Không khai triển định thức, hãy tính $D = \\begin{vmatrix} \\cos^2 x & 1 & \\sin^2 x \\\\ \\cos^2 y & 1 & \\sin^2 y \\\\ \\cos^2 z & 1 & \\sin^2 z \\end{vmatrix}$.",
+      "nen": [
+        "N-LG"
+      ],
+      "congThuc": [
+        "C1-8"
+      ],
+      "goiY": "Cộng cột 3 vào cột 1 và sử dụng hệ thức lượng giác cơ bản $\\cos^2 t + \\sin^2 t = 1$.",
+      "dapSo": "$0$",
+      "loiGiai": [
+        {
+          "buoc": "Thực hiện phép biến đổi cột $c_1 \\to c_1 + c_3$: $D = \\begin{vmatrix} \\cos^2 x + \\sin^2 x & 1 & \\sin^2 x \\\\ \\cos^2 y + \\sin^2 y & 1 & \\sin^2 y \\\\ \\cos^2 z + \\sin^2 z & 1 & \\sin^2 z \\end{vmatrix}$.",
+          "lyDo": "Cộng một cột vào một cột khác không làm thay đổi giá trị định thức.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Áp dụng hệ thức lượng giác cơ bản cho cả ba hàng: $\\cos^2 x + \\sin^2 x = 1$, $\\cos^2 y + \\sin^2 y = 1$, $\\cos^2 z + \\sin^2 z = 1$. Suy ra $D = \\begin{vmatrix} 1 & 1 & \\sin^2 x \\\\ 1 & 1 & \\sin^2 y \\\\ 1 & 1 & \\sin^2 z \\end{vmatrix}$.",
+          "lyDo": "Sử dụng công thức lượng giác cơ bản $\\sin^2 t + \\cos^2 t = 1$ với mọi $t \\in \\mathbb{R}$.",
+          "dung": [
+            "N-LG-1"
+          ]
+        },
+        {
+          "buoc": "Kết luận: $D = 0$.",
+          "lyDo": "Định thức có hai cột giống nhau (cột 1 và cột 2 đều bằng $(1, 1, 1)^\\mathsf{T}$, tức tỉ lệ với hệ số $1$) nên bằng $0$.",
+          "dung": [
+            "C1-8"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-4.b",
+      "baiHoc": "1.2",
+      "de": "Không khai triển định thức, hãy tính $D = \\begin{vmatrix} a + b & c & 1 \\\\ b + c & a & 1 \\\\ c + a & b & 1 \\end{vmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-8"
+      ],
+      "goiY": "Cộng cột 2 vào cột 1 để tạo một cột có các phần tử cùng bằng $a + b + c$, sau đó so sánh với cột 3.",
+      "dapSo": "$0$",
+      "loiGiai": [
+        {
+          "buoc": "Thực hiện phép biến đổi cột $c_1 \\to c_1 + c_2$: $D = \\begin{vmatrix} a + b + c & c & 1 \\\\ a + b + c & a & 1 \\\\ a + b + c & b & 1 \\end{vmatrix}$.",
+          "lyDo": "Cộng cột 2 vào cột 1 không làm thay đổi giá trị định thức.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Đưa nhân tử chung $(a + b + c)$ của cột 1 ra ngoài dấu định thức: $D = (a + b + c)\\begin{vmatrix} 1 & c & 1 \\\\ 1 & a & 1 \\\\ 1 & b & 1 \\end{vmatrix}$.",
+          "lyDo": "Nếu các phần tử trên một cột có nhân tử chung thì có thể đưa nhân tử đó ra ngoài.",
+          "dung": [
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Kết luận: $D = (a + b + c) \\cdot 0 = 0$.",
+          "lyDo": "Định thức có cột 1 và cột 3 bằng nhau (tức hai cột tỉ lệ) nên bằng $0$ với mọi $a, b, c \\in \\mathbb{R}$.",
+          "dung": [
+            "C1-8"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-5",
+      "baiHoc": "1.2",
+      "de": "Chứng minh $\\begin{vmatrix} 1 & a & bc \\\\ 1 & b & ac \\\\ 1 & c & ab \\end{vmatrix} = \\begin{vmatrix} 1 & a & a^2 \\\\ 1 & b & b^2 \\\\ 1 & c & c^2 \\end{vmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-3",
+        "C1-8"
+      ],
+      "goiY": "Tính trực tiếp cả hai vế bằng quy tắc Sarrus (hoặc biến đổi sơ cấp theo hàng) rồi cùng phân tích thành $(c - b)(c - a)(b - a)$.",
+      "dapSo": "Cả hai vế đều bằng $(c - b)(c - a)(b - a)$.",
+      "loiGiai": [
+        {
+          "buoc": "Tính vế trái $\\mathrm{VT} = \\begin{vmatrix} 1 & a & bc \\\\ 1 & b & ac \\\\ 1 & c & ab \\end{vmatrix}$ theo quy tắc Sarrus: $\\mathrm{VT} = (ab^2 + a^2c + bc^2) - (b^2c + a^2b + ac^2)$.",
+          "lyDo": "Áp dụng Định nghĩa 1.4 (quy tắc Sarrus): ba tích song song chéo chính là $1\\cdot b\\cdot ab = ab^2$, $a\\cdot ac\\cdot 1 = a^2c$, $bc\\cdot 1\\cdot c = bc^2$; ba tích song song chéo phụ là $bc\\cdot b\\cdot 1 = b^2c$, $a\\cdot 1\\cdot ab = a^2b$, $1\\cdot ac\\cdot c = ac^2$.",
+          "dung": [
+            "C1-3"
+          ]
+        },
+        {
+          "buoc": "Phân tích $\\mathrm{VT}$ thành nhân tử: nhóm theo $c^2, c, 1$: $\\mathrm{VT} = c^2(b - a) - c(b^2 - a^2) + ab(b - a) = (b - a)\\bigl(c^2 - c(a + b) + ab\\bigr) = (b - a)(c - a)(c - b)$.",
+          "lyDo": "Dùng hằng đẳng thức hiệu hai bình phương $b^2 - a^2 = (b - a)(b + a)$ và phân tích tam thức bậc hai $c^2 - (a+b)c + ab = (c - a)(c - b)$.",
+          "dung": [
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "Tính vế phải $\\mathrm{VP} = \\begin{vmatrix} 1 & a & a^2 \\\\ 1 & b & b^2 \\\\ 1 & c & c^2 \\end{vmatrix}$ theo quy tắc Sarrus: $\\mathrm{VP} = (bc^2 + a^2c + ab^2) - (a^2b + ac^2 + b^2c)$.",
+          "lyDo": "Áp dụng Định nghĩa 1.4 (quy tắc Sarrus): ba tích song song chéo chính là $1\\cdot b\\cdot c^2 = bc^2$, $a\\cdot b^2\\cdot 1 = ab^2$, $a^2\\cdot 1\\cdot c = a^2c$; ba tích song song chéo phụ là $a^2\\cdot b\\cdot 1 = a^2b$, $a\\cdot 1\\cdot c^2 = ac^2$, $1\\cdot b^2\\cdot c = b^2c$.",
+          "dung": [
+            "C1-3"
+          ]
+        },
+        {
+          "buoc": "So sánh hai biểu thức khai triển: $\\mathrm{VT} = \\mathrm{VP} = (c - b)(c - a)(b - a)$, điều phải chứng minh.",
+          "lyDo": "Sáu hạng tử của $\\mathrm{VT}$ và $\\mathrm{VP}$ trùng khớp hoàn toàn cả phần biến lẫn dấu.",
+          "dung": [
+            "C1-3"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-6.a",
+      "baiHoc": "1.4",
+      "de": "Tìm hạng của ma trận $A = \\begin{pmatrix} 2 & -1 & 3 & -2 & 4 \\\\ 4 & -2 & 5 & 1 & 7 \\\\ 2 & -1 & 1 & 8 & 2 \\end{pmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-7"
+      ],
+      "goiY": "Dùng phép biến đổi sơ cấp theo hàng khử cột 1 dưới phần tử $2$, sau đó khử tiếp cột 3.",
+      "dapSo": "$\\rho(A) = 2$",
+      "loiGiai": [
+        {
+          "buoc": "Thực hiện $h_2 \\to h_2 - 2h_1$ và $h_3 \\to h_3 - h_1$: $A \\to \\begin{pmatrix} 2 & -1 & 3 & -2 & 4 \\\\ 0 & 0 & -1 & 5 & -1 \\\\ 0 & 0 & -2 & 10 & -2 \\end{pmatrix}$.",
+          "lyDo": "Cộng bội của hàng 1 vào hàng 2 và hàng 3 không làm thay đổi hạng của ma trận.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to h_3 - 2h_2$: thu được $\\begin{pmatrix} 2 & -1 & 3 & -2 & 4 \\\\ 0 & 0 & -1 & 5 & -1 \\\\ 0 & 0 & 0 & 0 & 0 \\end{pmatrix}$.",
+          "lyDo": "Hàng 3 bằng đúng $2$ lần hàng 2 nên khử toàn bộ về hàng $0$; ma trận thu được đã ở dạng bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Kết luận: ma trận bậc thang có $2$ hàng khác $0$, nên $\\rho(A) = 2$.",
+          "lyDo": "Hạng của ma trận bằng số hàng khác $0$ của ma trận bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-6.b",
+      "baiHoc": "1.4",
+      "de": "Tìm hạng của ma trận $B = \\begin{pmatrix} 1 & 3 & 5 & -1 \\\\ 2 & -1 & -3 & 4 \\\\ 5 & 1 & -1 & 7 \\\\ 7 & 7 & 9 & 1 \\end{pmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-7"
+      ],
+      "goiY": "Dùng hàng 1 khử toàn bộ các phần tử dưới $1$ ở cột 1, rồi dùng hàng 2 khử tiếp cột 2; đừng quên đổi chỗ hàng nếu xuất hiện hàng toàn $0$ ở trên hàng khác $0$.",
+      "dapSo": "$\\rho(B) = 3$",
+      "loiGiai": [
+        {
+          "buoc": "Thực hiện $h_2 \\to h_2 - 2h_1$, $h_3 \\to h_3 - 5h_1$, $h_4 \\to h_4 - 7h_1$: $B \\to \\begin{pmatrix} 1 & 3 & 5 & -1 \\\\ 0 & -7 & -13 & 6 \\\\ 0 & -14 & -26 & 12 \\\\ 0 & -14 & -26 & 8 \\end{pmatrix}$.",
+          "lyDo": "Cộng bội của hàng 1 vào các hàng 2, 3, 4 không làm thay đổi hạng của ma trận.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to h_3 - 2h_2$ và $h_4 \\to h_4 - 2h_2$: thu được $\\begin{pmatrix} 1 & 3 & 5 & -1 \\\\ 0 & -7 & -13 & 6 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & -4 \\end{pmatrix}$.",
+          "lyDo": "Khử các phần tử dưới $-7$ ở cột 2 bằng phép biến đổi sơ cấp theo hàng.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Đổi chỗ $h_3 \\leftrightarrow h_4$: thu được $\\begin{pmatrix} 1 & 3 & 5 & -1 \\\\ 0 & -7 & -13 & 6 \\\\ 0 & 0 & 0 & -4 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$.",
+          "lyDo": "Đổi chỗ hai hàng không làm thay đổi hạng và đưa hàng $0$ xuống dưới cùng để đúng dạng bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Kết luận: ma trận bậc thang có $3$ hàng khác $0$, nên $\\rho(B) = 3$.",
+          "lyDo": "Hạng của ma trận bằng số hàng khác $0$ của ma trận bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-6.c",
+      "baiHoc": "1.4",
+      "de": "Tìm hạng của ma trận $C = \\begin{pmatrix} 0 & 1 & 3 & 4 & 6 \\\\ 1 & -3 & 4 & 5 & 2 \\\\ -3 & 5 & -2 & -3 & -4 \\\\ -2 & 3 & 5 & 6 & 4 \\end{pmatrix}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-7"
+      ],
+      "goiY": "Đổi chỗ hàng 1 và hàng 2 để đưa phần tử $1$ lên vị trí $(1,1)$, rồi khử lần lượt cột 1 và cột 2.",
+      "dapSo": "$\\rho(C) = 3$",
+      "loiGiai": [
+        {
+          "buoc": "Đổi chỗ $h_1 \\leftrightarrow h_2$: $C \\to \\begin{pmatrix} 1 & -3 & 4 & 5 & 2 \\\\ 0 & 1 & 3 & 4 & 6 \\\\ -3 & 5 & -2 & -3 & -4 \\\\ -2 & 3 & 5 & 6 & 4 \\end{pmatrix}$.",
+          "lyDo": "Đổi chỗ hai hàng không làm thay đổi hạng và giúp chọn phần tử cơ sở $1$ ở hàng 1, cột 1.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to h_3 + 3h_1$ và $h_4 \\to h_4 + 2h_1$: thu được $\\begin{pmatrix} 1 & -3 & 4 & 5 & 2 \\\\ 0 & 1 & 3 & 4 & 6 \\\\ 0 & -4 & 10 & 12 & 2 \\\\ 0 & -3 & 13 & 16 & 8 \\end{pmatrix}$.",
+          "lyDo": "Khử các phần tử khác $0$ dưới phần tử $1$ ở cột 1.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to h_3 + 4h_2$ và $h_4 \\to h_4 + 3h_2$: thu được $\\begin{pmatrix} 1 & -3 & 4 & 5 & 2 \\\\ 0 & 1 & 3 & 4 & 6 \\\\ 0 & 0 & 22 & 28 & 26 \\\\ 0 & 0 & 22 & 28 & 26 \\end{pmatrix}$.",
+          "lyDo": "Khử các phần tử dưới phần tử $1$ ở cột 2 bằng phép biến đổi sơ cấp theo hàng.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_4 \\to h_4 - h_3$: thu được $\\begin{pmatrix} 1 & -3 & 4 & 5 & 2 \\\\ 0 & 1 & 3 & 4 & 6 \\\\ 0 & 0 & 22 & 28 & 26 \\\\ 0 & 0 & 0 & 0 & 0 \\end{pmatrix}$.",
+          "lyDo": "Hàng 3 và hàng 4 giống nhau nên hiệu bằng $0$; ma trận đã ở dạng bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Kết luận: ma trận bậc thang có $3$ hàng khác $0$, nên $\\rho(C) = 3$.",
+          "lyDo": "Hạng của ma trận bằng số hàng khác $0$ của ma trận bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-7.a",
+      "baiHoc": "1.4",
+      "de": "Xác định hạng của ma trận $A = \\begin{pmatrix} a & 1 & 1 \\\\ 1 & a & 1 \\\\ 1 & 1 & a \\end{pmatrix}$ theo tham số $a \\in \\mathbb{R}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-3",
+        "C1-7"
+      ],
+      "goiY": "Tính $\\det A$ theo $a$, phân tích thành nhân tử để tìm các giá trị làm $\\det A = 0$, sau đó xét riêng từng giá trị đó.",
+      "dapSo": "$\\rho(A) = 1$ nếu $a = 1$; $\\rho(A) = 2$ nếu $a = -2$; $\\rho(A) = 3$ nếu $a \\ne 1$ và $a \\ne -2$.",
+      "loiGiai": [
+        {
+          "buoc": "Tính định thức cấp 3 của $A$ bằng quy tắc Sarrus: $\\det A = a^3 + 1 + 1 - a - a - a = a^3 - 3a + 2$.",
+          "lyDo": "Vì $A$ là ma trận vuông cấp $3$ nên $\\rho(A) = 3 \\iff \\det A \\ne 0$.",
+          "dung": [
+            "C1-3"
+          ]
+        },
+        {
+          "buoc": "Phân tích đa thức thành nhân tử: $a^3 - 3a + 2 = (a - 1)(a^2 + a - 2) = (a - 1)^2(a + 2)$. Vậy $\\det A = 0 \\iff a = 1$ hoặc $a = -2$.",
+          "lyDo": "Nhận thấy $a = 1$ là nghiệm nên chia cho $(a - 1)$ rồi phân tích tam thức bậc hai $a^2 + a - 2 = (a - 1)(a + 2)$.",
+          "dung": [
+            "N-DS-3"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 1: $a \\ne 1$ và $a \\ne -2$. Khi đó $\\det A \\ne 0$, nên tồn tại định thức con cấp $3$ khác $0$, suy ra $\\rho(A) = 3$.",
+          "lyDo": "Theo Định nghĩa 1.6, cấp cao nhất của định thức con khác $0$ của ma trận cấp $3 \\times 3$ là $3$.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 2: $a = 1$. Khi đó $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{pmatrix}$. Thực hiện $h_2 \\to h_2 - h_1$ và $h_3 \\to h_3 - h_1$ được $\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$, có $1$ hàng khác $0$, suy ra $\\rho(A) = 1$.",
+          "lyDo": "Đưa ma trận cụ thể khi $a = 1$ về dạng bậc thang và đếm số hàng khác $0$.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 3: $a = -2$. Khi đó $A = \\begin{pmatrix} -2 & 1 & 1 \\\\ 1 & -2 & 1 \\\\ 1 & 1 & -2 \\end{pmatrix}$. Đổi chỗ $h_1 \\leftrightarrow h_2$ được $\\begin{pmatrix} 1 & -2 & 1 \\\\ -2 & 1 & 1 \\\\ 1 & 1 & -2 \\end{pmatrix}$. Thực hiện $h_2 \\to h_2 + 2h_1$ và $h_3 \\to h_3 - h_1$ được $\\begin{pmatrix} 1 & -2 & 1 \\\\ 0 & -3 & 3 \\\\ 0 & 3 & -3 \\end{pmatrix}$. Thực hiện $h_3 \\to h_3 + h_2$ được $\\begin{pmatrix} 1 & -2 & 1 \\\\ 0 & -3 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}$, có $2$ hàng khác $0$, suy ra $\\rho(A) = 2$.",
+          "lyDo": "Đưa ma trận cụ thể khi $a = -2$ về dạng bậc thang và đếm số hàng khác $0$.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Kết luận: $\\rho(A) = 1$ nếu $a = 1$; $\\rho(A) = 2$ nếu $a = -2$; $\\rho(A) = 3$ nếu $a \\ne 1$ và $a \\ne -2$.",
+          "lyDo": "Tổng hợp đầy đủ cả ba trường hợp rời nhau của tham số $a \\in \\mathbb{R}$.",
+          "dung": [
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-7.b",
+      "baiHoc": "1.4",
+      "de": "Xác định hạng của ma trận $B = \\begin{pmatrix} -1 & 2 & 1 & -1 & 1 \\\\ a & -1 & 1 & -1 & -1 \\\\ 1 & a & 0 & 1 & 1 \\\\ 1 & 2 & 2 & -1 & 1 \\end{pmatrix}$ theo tham số $a \\in \\mathbb{R}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-4",
+        "C1-5",
+        "C1-7",
+        "C1-8"
+      ],
+      "goiY": "Xét cả 5 định thức con cấp $4 \\times 4$ của $B$ (bỏ lần lượt từng cột 1, 2, 3, 4, 5) dưới dạng đa thức theo $a$ để tìm mọi giá trị làm cả 5 định thức đồng thời bằng $0$, sau đó kiểm tra hạng bằng biến đổi sơ cấp.",
+      "dapSo": "$\\rho(B) = 3$ nếu $a = 1$; $\\rho(B) = 4$ nếu $a \\ne 1$.",
+      "loiGiai": [
+        {
+          "buoc": "Vì $B$ có cấp $4 \\times 5$ nên $\\rho(B) \\le 4$, và $\\rho(B) < 4$ khi và chỉ khi cả 5 định thức con cấp $4 \\times 4$ (ký hiệu $D_k$ là định thức thu được khi bỏ cột $k$, với $k = 1, 2, 3, 4, 5$) đồng thời bằng $0$.",
+          "lyDo": "Áp dụng Định nghĩa 1.6 về hạng ma trận cho ma trận cấp $4 \\times 5$.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Tính $D_1$ (bỏ cột 1, gồm cột 2, 3, 4, 5): $D_1 = \\begin{vmatrix} 2 & 1 & -1 & 1 \\\\ -1 & 1 & -1 & -1 \\\\ a & 0 & 1 & 1 \\\\ 2 & 2 & -1 & 1 \\end{vmatrix}$. Thực hiện $c_3 \\to c_3 + c_4$ được $\\begin{vmatrix} 2 & 1 & 0 & 1 \\\\ -1 & 1 & -2 & -1 \\\\ a & 0 & 2 & 1 \\\\ 2 & 2 & 0 & 1 \\end{vmatrix}$. Thực hiện $h_4 \\to h_4 - h_1$ và $h_3 \\to h_3 + h_2$ được $\\begin{vmatrix} 2 & 1 & 0 & 1 \\\\ -1 & 1 & -2 & -1 \\\\ a-1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\end{vmatrix}$. Khai triển theo cột 3 được $2\\begin{vmatrix} 2 & 1 & 1 \\\\ a-1 & 1 & 0 \\\\ 0 & 1 & 0 \\end{vmatrix}$, tiếp tục khai triển theo hàng 3 được $2(-1)^{3+2}(1)\\begin{vmatrix} 2 & 1 \\\\ a-1 & 0 \\end{vmatrix} = -2\\bigl(0 - (a - 1)\\bigr) = 2(a - 1) = 2a - 2$.",
+          "lyDo": "Dùng phép biến đổi sơ cấp tạo nhiều số $0$ ở cột 3 và hàng 4, sau đó khai triển Laplace liên tiếp; kiểm tra tại $a=1$ cho $D_1=0$, tại $a=0$ cho $D_1=-2$.",
+          "dung": [
+            "C1-2",
+            "C1-4",
+            "C1-5",
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Tính $D_2$ (bỏ cột 2, gồm cột 1, 3, 4, 5): $D_2 = \\begin{vmatrix} -1 & 1 & -1 & 1 \\\\ a & 1 & -1 & -1 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 2 & -1 & 1 \\end{vmatrix}$. Thực hiện $c_3 \\to c_3 + c_4$ được $\\begin{vmatrix} -1 & 1 & 0 & 1 \\\\ a & 1 & -2 & -1 \\\\ 1 & 0 & 2 & 1 \\\\ 1 & 2 & 0 & 1 \\end{vmatrix}$. Thực hiện $h_4 \\to h_4 - h_1$ và $h_3 \\to h_3 + h_2$ được $\\begin{vmatrix} -1 & 1 & 0 & 1 \\\\ a & 1 & -2 & -1 \\\\ a+1 & 1 & 0 & 0 \\\\ 2 & 1 & 0 & 0 \\end{vmatrix}$. Khai triển theo cột 3: $D_2 = 2\\begin{vmatrix} -1 & 1 & 1 \\\\ a+1 & 1 & 0 \\\\ 2 & 1 & 0 \\end{vmatrix} = 2(1)\\bigl((a+1)\\cdot 1 - 2\\cdot 1\\bigr) = 2(a - 1) = 2a - 2$.",
+          "lyDo": "Cộng cột 4 vào cột 3 không đổi định thức, sau đó khử hàng 3 và hàng 4 rồi khai triển Laplace theo cột 3 và cột 3 của định thức cấp 3.",
+          "dung": [
+            "C1-2",
+            "C1-4",
+            "C1-5",
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Tính $D_3$ (bỏ cột 3, gồm cột 1, 2, 4, 5): $D_3 = \\begin{vmatrix} -1 & 2 & -1 & 1 \\\\ a & -1 & -1 & -1 \\\\ 1 & a & 1 & 1 \\\\ 1 & 2 & -1 & 1 \\end{vmatrix}$. Thực hiện $c_3 \\to c_3 + c_4$ được $\\begin{vmatrix} -1 & 2 & 0 & 1 \\\\ a & -1 & -2 & -1 \\\\ 1 & a & 2 & 1 \\\\ 1 & 2 & 0 & 1 \\end{vmatrix}$. Thực hiện $h_4 \\to h_4 - h_1$ và $h_3 \\to h_3 + h_2$ được $\\begin{vmatrix} -1 & 2 & 0 & 1 \\\\ a & -1 & -2 & -1 \\\\ a+1 & a-1 & 0 & 0 \\\\ 2 & 0 & 0 & 0 \\end{vmatrix}$. Khai triển theo cột 3 được $2\\begin{vmatrix} -1 & 2 & 1 \\\\ a+1 & a-1 & 0 \\\\ 2 & 0 & 0 \\end{vmatrix}$, tiếp tục khai triển theo cột 3 của định thức cấp 3 được $2(-1)^{1+3}(1)\\begin{vmatrix} a+1 & a-1 \\\\ 2 & 0 \\end{vmatrix} = 2\\bigl(0 - 2(a - 1)\\bigr) = -4(a - 1) = -4a + 4$.",
+          "lyDo": "Thực hiện biến đổi sơ cấp theo cột và hàng để tạo hai số $0$ ở cột 3, sau đó khai triển Laplace liên tiếp; kiểm tra tại $a = 1$ cho $D_3 = 0$, tại $a = 0$ cho $D_3 = 4$.",
+          "dung": [
+            "C1-2",
+            "C1-4",
+            "C1-5",
+            "C1-8"
+          ]
+        },
+        {
+          "buoc": "Tính $D_4$ (bỏ cột 4, gồm cột 1, 2, 3, 5): $D_4 = \\begin{vmatrix} -1 & 2 & 1 & 1 \\\\ a & -1 & 1 & -1 \\\\ 1 & a & 0 & 1 \\\\ 1 & 2 & 2 & 1 \\end{vmatrix}$. Thực hiện $h_4 \\to h_4 - h_1$ được $\\begin{vmatrix} -1 & 2 & 1 & 1 \\\\ a & -1 & 1 & -1 \\\\ 1 & a & 0 & 1 \\\\ 2 & 0 & 1 & 0 \\end{vmatrix}$, rồi $h_2 \\to h_2 + h_1$, $h_3 \\to h_3 - h_1$ được $\\begin{vmatrix} -1 & 2 & 1 & 1 \\\\ a-1 & 1 & 2 & 0 \\\\ 2 & a-2 & -1 & 0 \\\\ 2 & 0 & 1 & 0 \\end{vmatrix}$. Khai triển theo cột 4: $D_4 = (-1)^{1+4}(1)\\begin{vmatrix} a-1 & 1 & 2 \\\\ 2 & a-2 & -1 \\\\ 2 & 0 & 1 \\end{vmatrix} = -\\bigl((a-1)(a-2) - 2 - 4(a-2) - 2\\bigr) = -(a^2 - 7a + 6) = -a^2 + 7a - 6 = -(a - 1)(a - 6)$.",
+          "lyDo": "Khử cột 4 về $(1, 0, 0, 0)^\\mathsf{T}$ rồi khai triển Laplace theo cột 4 và tính định thức cấp 3 bằng quy tắc Sarrus.",
+          "dung": [
+            "C1-3",
+            "C1-4",
+            "C1-5",
+            "C1-8",
+            "N-DS-3"
+          ]
+        },
+        {
+          "buoc": "Tính $D_5$ (bỏ cột 5, gồm cột 1, 2, 3, 4): $D_5 = \\begin{vmatrix} -1 & 2 & 1 & -1 \\\\ a & -1 & 1 & -1 \\\\ 1 & a & 0 & 1 \\\\ 1 & 2 & 2 & -1 \\end{vmatrix}$. Thực hiện $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 + h_1$, $h_4 \\to h_4 - h_1$ được $\\begin{vmatrix} -1 & 2 & 1 & -1 \\\\ a+1 & -3 & 0 & 0 \\\\ 0 & a+2 & 1 & 0 \\\\ 2 & 0 & 1 & 0 \\end{vmatrix}$. Khai triển theo cột 4: $D_5 = (-1)^{1+4}(-1)\\begin{vmatrix} a+1 & -3 & 0 \\\\ 0 & a+2 & 1 \\\\ 2 & 0 & 1 \\end{vmatrix} = (a+1)(a+2) - 6 = a^2 + 3a - 4 = (a - 1)(a + 4)$.",
+          "lyDo": "Khử cột 4 về $(-1, 0, 0, 0)^\\mathsf{T}$ rồi khai triển Laplace theo cột 4 và tính định thức cấp 3 bằng quy tắc Sarrus: $(a+1)(a+2)(1) + (-3)(1)(2) + 0 - 0 - 0 - 0 = a^2 + 3a - 4$.",
+          "dung": [
+            "C1-3",
+            "C1-4",
+            "C1-5",
+            "C1-8",
+            "N-DS-3"
+          ]
+        },
+        {
+          "buoc": "Tổng hợp cả 5 định thức con cấp 4: $D_1 = 2(a - 1)$, $D_2 = 2(a - 1)$, $D_3 = -4(a - 1)$, $D_4 = -(a - 1)(a - 6)$, $D_5 = (a - 1)(a + 4)$. Cả 5 định thức con cấp 4 đồng thời bằng $0 \\iff a = 1$.",
+          "lyDo": "Nếu $a \\ne 1$ thì $D_1 = 2(a - 1) \\ne 0$ (cũng như $D_2 \\ne 0$ và $D_3 \\ne 0$), nên chắc chắn tồn tại định thức con cấp $4$ khác $0$, suy ra $\\rho(B) = 4$.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Xét riêng $a = 1$: khi đó $B = \\begin{pmatrix} -1 & 2 & 1 & -1 & 1 \\\\ 1 & -1 & 1 & -1 & -1 \\\\ 1 & 1 & 0 & 1 & 1 \\\\ 1 & 2 & 2 & -1 & 1 \\end{pmatrix}$. Thực hiện $h_2 \\to h_2 + h_1$, $h_3 \\to h_3 + h_1$, $h_4 \\to h_4 + h_1$ được $\\begin{pmatrix} -1 & 2 & 1 & -1 & 1 \\\\ 0 & 1 & 2 & -2 & 0 \\\\ 0 & 3 & 1 & 0 & 2 \\\\ 0 & 4 & 3 & -2 & 2 \\end{pmatrix}$. Tiếp theo $h_3 \\to h_3 - 3h_2$, $h_4 \\to h_4 - 4h_2$ được $\\begin{pmatrix} -1 & 2 & 1 & -1 & 1 \\\\ 0 & 1 & 2 & -2 & 0 \\\\ 0 & 0 & -5 & 6 & 2 \\\\ 0 & 0 & -5 & 6 & 2 \\end{pmatrix}$. Cuối cùng $h_4 \\to h_4 - h_3$ được $\\begin{pmatrix} -1 & 2 & 1 & -1 & 1 \\\\ 0 & 1 & 2 & -2 & 0 \\\\ 0 & 0 & -5 & 6 & 2 \\\\ 0 & 0 & 0 & 0 & 0 \\end{pmatrix}$, có đúng $3$ hàng khác $0$, nên $\\rho(B) = 3$.",
+          "lyDo": "Khi $a = 1$, cả 5 định thức con cấp $4$ đều bằng $0$ nên $\\rho(B) \\le 3$; biến đổi sơ cấp theo hàng đưa về dạng bậc thang xác nhận đúng $3$ hàng khác $0$.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Kết luận: $\\rho(B) = 3$ nếu $a = 1$; $\\rho(B) = 4$ nếu $a \\ne 1$.",
+          "lyDo": "Hoàn tất biện luận hạng của $B$ với mọi giá trị thực của tham số $a$.",
+          "dung": [
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "I-7.c",
+      "baiHoc": "1.4",
+      "de": "Xác định hạng của ma trận $C = \\begin{pmatrix} 1 & 3 & 4 \\\\ 2 & 6 & m \\\\ 3 & 9 & 12 \\end{pmatrix}$ theo tham số $m \\in \\mathbb{R}$.",
+      "nen": [
+        "N-DS"
+      ],
+      "congThuc": [
+        "C1-7"
+      ],
+      "goiY": "Dùng hàng 1 khử hàng 2 và hàng 3 về dạng bậc thang theo tham số $m$, sau đó biện luận trường hợp $m - 8 = 0$ và $m - 8 \\ne 0$.",
+      "dapSo": "$\\rho(C) = 1$ nếu $m = 8$; $\\rho(C) = 2$ nếu $m \\ne 8$.",
+      "loiGiai": [
+        {
+          "buoc": "Thực hiện $h_2 \\to h_2 - 2h_1$ và $h_3 \\to h_3 - 3h_1$: $C \\to \\begin{pmatrix} 1 & 3 & 4 \\\\ 0 & 0 & m - 8 \\\\ 0 & 0 & 0 \\end{pmatrix}$.",
+          "lyDo": "Các phép biến đổi sơ cấp theo hàng giữ nguyên hạng của ma trận; ma trận thu được đã ở dạng bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 1: $m - 8 = 0 \\iff m = 8$. Ma trận bậc thang là $\\begin{pmatrix} 1 & 3 & 4 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$, chỉ có $1$ hàng khác $0$, nên $\\rho(C) = 1$.",
+          "lyDo": "Hạng của ma trận bằng số hàng khác $0$ của ma trận bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Trường hợp 2: $m - 8 \\ne 0 \\iff m \\ne 8$. Khi đó hàng 2 khác $0$, ma trận bậc thang có đúng $2$ hàng khác $0$, nên $\\rho(C) = 2$.",
+          "lyDo": "Hạng của ma trận bằng số hàng khác $0$ của ma trận bậc thang.",
+          "dung": [
+            "C1-7"
+          ]
+        },
+        {
+          "buoc": "Kết luận: $\\rho(C) = 1$ nếu $m = 8$; $\\rho(C) = 2$ nếu $m \\ne 8$.",
+          "lyDo": "Tổng hợp đầy đủ cả hai trường hợp rời nhau của tham số $m \\in \\mathbb{R}$.",
+          "dung": [
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    }
+  ]
+}

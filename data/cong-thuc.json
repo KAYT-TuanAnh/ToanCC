@@ -1,0 +1,1193 @@
+{
+  "nhom": [
+    {
+      "ma": "N-DS",
+      "ten": "Đại số",
+      "loai": "nen"
+    },
+    {
+      "ma": "N-ML",
+      "ten": "Mũ, logarit",
+      "loai": "nen"
+    },
+    {
+      "ma": "N-LG",
+      "ten": "Lượng giác",
+      "loai": "nen"
+    },
+    {
+      "ma": "N-GH",
+      "ten": "Giới hạn",
+      "loai": "nen"
+    },
+    {
+      "ma": "N-DH",
+      "ten": "Đạo hàm",
+      "loai": "nen"
+    },
+    {
+      "ma": "N-NH",
+      "ten": "Nguyên hàm",
+      "loai": "nen"
+    },
+    {
+      "ma": "N-HH",
+      "ten": "Tọa độ phẳng",
+      "loai": "nen"
+    },
+    {
+      "ma": "C1",
+      "ten": "Chương I. Ma trận – Định thức",
+      "loai": "chuong"
+    },
+    {
+      "ma": "C2",
+      "ten": "Chương II. Hệ phương trình tuyến tính",
+      "loai": "chuong"
+    },
+    {
+      "ma": "C3",
+      "ten": "Chương III. Hàm số và phép tính vi phân",
+      "loai": "chuong"
+    },
+    {
+      "ma": "C4",
+      "ten": "Chương IV. Phép tính tích phân",
+      "loai": "chuong"
+    },
+    {
+      "ma": "C5",
+      "ten": "Chương V. Phương trình vi phân",
+      "loai": "chuong"
+    }
+  ],
+  "congThuc": [
+    {
+      "ma": "N-DS-1",
+      "nhom": "N-DS",
+      "ten": "Bình phương của tổng, hiệu và hiệu hai bình phương",
+      "bieuThuc": "\\begin{aligned} (a \\pm b)^2 &= a^2 \\pm 2ab + b^2 \\\\ a^2 - b^2 &= (a - b)(a + b) \\end{aligned}",
+      "ghiChu": "Dùng để khai triển, rút gọn và phân tích nhân tử biểu thức đại số.",
+      "tuKhoa": [
+        "hằng đẳng thức",
+        "bình phương",
+        "hiệu hai bình phương",
+        "phân tích nhân tử",
+        "đại số",
+        "N-DS"
+      ]
+    },
+    {
+      "ma": "N-DS-2",
+      "nhom": "N-DS",
+      "ten": "Lập phương của tổng, hiệu và tổng, hiệu hai lập phương",
+      "bieuThuc": "\\begin{aligned} (a \\pm b)^3 &= a^3 \\pm 3a^2b + 3ab^2 \\pm b^3 \\\\ a^3 \\pm b^3 &= (a \\pm b)(a^2 \\mp ab + b^2) \\end{aligned}",
+      "ghiChu": "Chú ý dấu đối nhau ở hạng tử $ab$ trong nhân tử bậc hai của $a^3 \\pm b^3$.",
+      "tuKhoa": [
+        "hằng đẳng thức",
+        "lập phương",
+        "tổng hai lập phương",
+        "hiệu hai lập phương",
+        "phân tích nhân tử",
+        "đại số",
+        "N-DS"
+      ]
+    },
+    {
+      "ma": "N-DS-3",
+      "nhom": "N-DS",
+      "ten": "Công thức nghiệm phương trình bậc hai",
+      "bieuThuc": "\\begin{aligned} &ax^2 + bx + c = 0 \\quad (a \\ne 0), \\quad \\Delta = b^2 - 4ac \\\\ &x_{1,2} = \\frac{-b \\pm \\sqrt{\\Delta}}{2a} \\quad (\\Delta \\ge 0) \\end{aligned}",
+      "ghiChu": "Nếu $\\Delta > 0$: 2 nghiệm thực phân biệt; $\\Delta = 0$: nghiệm kép $x = -\\frac{b}{2a}$; $\\Delta < 0$: vô nghiệm thực (có 2 nghiệm phức liên hợp $x = \\frac{-b \\pm i\\sqrt{|\\Delta|}}{2a}$).",
+      "tuKhoa": [
+        "phương trình bậc hai",
+        "biệt thức",
+        "delta",
+        "nghiệm",
+        "số phức",
+        "đại số",
+        "N-DS"
+      ]
+    },
+    {
+      "ma": "N-DS-4",
+      "nhom": "N-DS",
+      "ten": "Định lý Vi-ét",
+      "bieuThuc": "x_1 + x_2 = -\\frac{b}{a}, \\qquad x_1 x_2 = \\frac{c}{a}",
+      "ghiChu": "Áp dụng cho hai nghiệm $x_1, x_2$ của $ax^2 + bx + c = 0$ ($a \\ne 0$, $\\Delta \\ge 0$).",
+      "tuKhoa": [
+        "vi-ét",
+        "viet",
+        "tổng nghiệm",
+        "tích nghiệm",
+        "phương trình bậc hai",
+        "đại số",
+        "N-DS"
+      ]
+    },
+    {
+      "ma": "N-DS-5",
+      "nhom": "N-DS",
+      "ten": "Xét dấu tam thức bậc hai",
+      "bieuThuc": "f(x) = ax^2 + bx + c \\quad (a \\ne 0), \\quad \\Delta = b^2 - 4ac",
+      "ghiChu": "$\\Delta < 0$: $f(x)$ luôn cùng dấu với $a$ với mọi $x \\in \\mathbb{R}$. $\\Delta = 0$: $f(x)$ cùng dấu với $a$ với mọi $x \\ne -\\frac{b}{2a}$. $\\Delta > 0$: $f(x)$ trái dấu với $a$ khi $x \\in (x_1, x_2)$ và cùng dấu với $a$ khi $x \\notin [x_1, x_2]$ (với $x_1 < x_2$).",
+      "tuKhoa": [
+        "tam thức bậc hai",
+        "xét dấu",
+        "trong trái ngoài cùng",
+        "bất phương trình",
+        "đại số",
+        "N-DS"
+      ]
+    },
+    {
+      "ma": "N-DS-6",
+      "nhom": "N-DS",
+      "ten": "Tổ hợp chập k của n",
+      "bieuThuc": "C_n^k = \\binom{n}{k} = \\frac{n!}{k!(n-k)!} \\quad (0 \\le k \\le n)",
+      "ghiChu": "Quy ước $0! = 1$. Thường dùng trong công thức Leibniz tính đạo hàm cấp cao.",
+      "tuKhoa": [
+        "tổ hợp",
+        "giai thừa",
+        "nhị thức newton",
+        "leibniz",
+        "đại số",
+        "N-DS"
+      ]
+    },
+    {
+      "ma": "N-DS-7",
+      "nhom": "N-DS",
+      "ten": "Điều kiện xác định thường gặp",
+      "bieuThuc": "\\begin{aligned} &\\sqrt{A} \\Rightarrow A \\ge 0; \\qquad \\frac{1}{A} \\Rightarrow A \\ne 0 \\\\ &\\ln A \\Rightarrow A > 0; \\qquad \\arcsin A,\\, \\arccos A \\Rightarrow -1 \\le A \\le 1 \\end{aligned}",
+      "ghiChu": "Kết hợp đồng thời tất cả điều kiện có mặt trong biểu thức để tìm tập xác định $D$.",
+      "tuKhoa": [
+        "điều kiện xác định",
+        "tập xác định",
+        "căn bậc chẵn",
+        "mẫu số",
+        "logarit",
+        "arcsin",
+        "arccos",
+        "đại số",
+        "N-DS"
+      ]
+    },
+    {
+      "ma": "N-ML-1",
+      "nhom": "N-ML",
+      "ten": "Quy tắc lũy thừa",
+      "bieuThuc": "a^m \\cdot a^n = a^{m+n}; \\quad \\frac{a^m}{a^n} = a^{m-n}; \\quad (a^m)^n = a^{mn}",
+      "ghiChu": "Áp dụng với cơ số $a > 0$ (hoặc $a \\ne 0$ khi số mũ nguyên). Lưu ý $a^0 = 1$ và $a^{-n} = \\frac{1}{a^n}$.",
+      "tuKhoa": [
+        "lũy thừa",
+        "hàm mũ",
+        "số mũ",
+        "rút gọn",
+        "N-ML"
+      ]
+    },
+    {
+      "ma": "N-ML-2",
+      "nhom": "N-ML",
+      "ten": "Quy tắc logarit tự nhiên",
+      "bieuThuc": "\\begin{aligned} \\ln(ab) &= \\ln a + \\ln b \\\\ \\ln\\left(\\frac{a}{b}\\right) &= \\ln a - \\ln b; \\qquad \\ln(a^n) = n\\ln a \\end{aligned}",
+      "ghiChu": "Điều kiện: $a > 0$, $b > 0$. Nhớ thêm $\\ln 1 = 0$, $\\ln e = 1$.",
+      "tuKhoa": [
+        "logarit",
+        "ln",
+        "logarit tự nhiên",
+        "mũ logarit",
+        "N-ML"
+      ]
+    },
+    {
+      "ma": "N-ML-3",
+      "nhom": "N-ML",
+      "ten": "Đổi cơ số logarit và đồng nhất thức mũ – logarit",
+      "bieuThuc": "\\log_a b = \\frac{\\ln b}{\\ln a}; \\qquad e^{\\ln x} = x \\quad (x > 0)",
+      "ghiChu": "Điều kiện đổi cơ số: $a > 0, a \\ne 1, b > 0$. Ngoài ra $\\ln(e^x) = x$ với mọi $x \\in \\mathbb{R}$.",
+      "tuKhoa": [
+        "đổi cơ số",
+        "logarit",
+        "mũ",
+        "e^ln",
+        "log_a b",
+        "N-ML"
+      ]
+    },
+    {
+      "ma": "N-LG-1",
+      "nhom": "N-LG",
+      "ten": "Hệ thức lượng giác cơ bản",
+      "bieuThuc": "\\begin{aligned} &\\sin^2 x + \\cos^2 x = 1 \\\\ &1 + \\tan^2 x = \\frac{1}{\\cos^2 x}; \\qquad 1 + \\cot^2 x = \\frac{1}{\\sin^2 x} \\end{aligned}",
+      "ghiChu": "Công thức $\\tan x$ cần $\\cos x \\ne 0$; công thức $\\cot x$ cần $\\sin x \\ne 0$.",
+      "tuKhoa": [
+        "lượng giác",
+        "hệ thức cơ bản",
+        "sin^2 + cos^2",
+        "tan",
+        "cot",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-2",
+      "nhom": "N-LG",
+      "ten": "Công thức cộng lượng giác",
+      "bieuThuc": "\\begin{aligned} \\sin(a \\pm b) &= \\sin a \\cos b \\pm \\cos a \\sin b \\\\ \\cos(a \\pm b) &= \\cos a \\cos b \\mp \\sin a \\sin b \\end{aligned}",
+      "ghiChu": "Lưu ý dấu trong công thức $\\cos(a \\pm b)$ bị đảo ngược so với vế trái.",
+      "tuKhoa": [
+        "lượng giác",
+        "công thức cộng",
+        "sin(a+b)",
+        "cos(a+b)",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-3",
+      "nhom": "N-LG",
+      "ten": "Công thức nhân đôi",
+      "bieuThuc": "\\begin{aligned} \\sin 2a &= 2\\sin a \\cos a \\\\ \\cos 2a &= \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a \\end{aligned}",
+      "ghiChu": "Dùng linh hoạt 3 dạng của $\\cos 2a$ tùy biểu thức cần khử $\\sin^2$ hay $\\cos^2$.",
+      "tuKhoa": [
+        "lượng giác",
+        "nhân đôi",
+        "sin 2a",
+        "cos 2a",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-4",
+      "nhom": "N-LG",
+      "ten": "Công thức hạ bậc",
+      "bieuThuc": "\\sin^2 a = \\frac{1 - \\cos 2a}{2}; \\qquad \\cos^2 a = \\frac{1 + \\cos 2a}{2}",
+      "ghiChu": "Rất thường dùng khi tính tích phân chứa $\\sin^2 x$, $\\cos^2 x$ hoặc lũy thừa chẵn.",
+      "tuKhoa": [
+        "lượng giác",
+        "hạ bậc",
+        "sin^2",
+        "cos^2",
+        "tích phân lượng giác",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-5",
+      "nhom": "N-LG",
+      "ten": "Biến đổi tích thành tổng (sin nhân cos)",
+      "bieuThuc": "\\sin a \\cos b = \\frac{1}{2}\\left[\\sin(a+b) + \\sin(a-b)\\right]",
+      "ghiChu": "Hữu ích khi lấy nguyên hàm tích $\\sin(mx)\\cos(nx)$.",
+      "tuKhoa": [
+        "lượng giác",
+        "tích thành tổng",
+        "sin a cos b",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-6",
+      "nhom": "N-LG",
+      "ten": "Biến đổi tích thành tổng (cos nhân cos, sin nhân sin)",
+      "bieuThuc": "\\begin{aligned} \\cos a \\cos b &= \\frac{1}{2}\\left[\\cos(a-b) + \\cos(a+b)\\right] \\\\ \\sin a \\sin b &= \\frac{1}{2}\\left[\\cos(a-b) - \\cos(a+b)\\right] \\end{aligned}",
+      "ghiChu": "Hữu ích khi lấy nguyên hàm tích $\\cos(mx)\\cos(nx)$ hoặc $\\sin(mx)\\sin(nx)$.",
+      "tuKhoa": [
+        "lượng giác",
+        "tích thành tổng",
+        "cos a cos b",
+        "sin a sin b",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-7",
+      "nhom": "N-LG",
+      "ten": "Biến đổi tổng thành tích",
+      "bieuThuc": "\\begin{aligned} \\sin a + \\sin b &= 2\\sin\\frac{a+b}{2}\\cos\\frac{a-b}{2} \\\\ \\cos a + \\cos b &= 2\\cos\\frac{a+b}{2}\\cos\\frac{a-b}{2} \\end{aligned}",
+      "ghiChu": "Áp dụng tương ứng cho hiệu bằng cách thay $b$ bởi $-b$ (với $\\sin$) hoặc dùng $\\cos a - \\cos b = -2\\sin\\frac{a+b}{2}\\sin\\frac{a-b}{2}$.",
+      "tuKhoa": [
+        "lượng giác",
+        "tổng thành tích",
+        "sin + sin",
+        "cos + cos",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-8",
+      "nhom": "N-LG",
+      "ten": "Phương trình lượng giác cơ bản",
+      "bieuThuc": "\\begin{aligned} \\sin x = \\sin\\alpha &\\Leftrightarrow x = \\alpha + k2\\pi \\text{ hoặc } x = \\pi - \\alpha + k2\\pi \\\\ \\cos x = \\cos\\alpha &\\Leftrightarrow x = \\pm\\alpha + k2\\pi \\\\ \\tan x = \\tan\\alpha &\\Leftrightarrow x = \\alpha + k\\pi \\quad (k \\in \\mathbb{Z}) \\end{aligned}",
+      "ghiChu": "Với phương trình $\\cot x = \\cot\\alpha$: $x = \\alpha + k\\pi$ ($k \\in \\mathbb{Z}$).",
+      "tuKhoa": [
+        "lượng giác",
+        "phương trình lượng giác",
+        "sin x",
+        "cos x",
+        "tan x",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-LG-9",
+      "nhom": "N-LG",
+      "ten": "Giá trị lượng giác của các góc đặc biệt",
+      "bieuThuc": "\\begin{array}{c|ccccc} x & 0 & \\frac{\\pi}{6} & \\frac{\\pi}{4} & \\frac{\\pi}{3} & \\frac{\\pi}{2} \\\\ \\hline \\sin x & 0 & \\frac{1}{2} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{2} & 1 \\\\ \\cos x & 1 & \\frac{\\sqrt{3}}{2} & \\frac{\\sqrt{2}}{2} & \\frac{1}{2} & 0 \\end{array}",
+      "ghiChu": "Tương ứng góc độ: $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$. Với $\\tan x = \\frac{\\sin x}{\\cos x}$: $0, \\frac{\\sqrt{3}}{3}, 1, \\sqrt{3}$, không xác định.",
+      "tuKhoa": [
+        "lượng giác",
+        "góc đặc biệt",
+        "bảng giá trị",
+        "pi/6",
+        "pi/4",
+        "pi/3",
+        "pi/2",
+        "N-LG"
+      ]
+    },
+    {
+      "ma": "N-GH-1",
+      "nhom": "N-GH",
+      "ten": "Giới hạn cơ bản khi x → 0",
+      "bieuThuc": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1; \\quad \\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1; \\quad \\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1",
+      "ghiChu": "Dạng vô định $\\frac{0}{0}$; suy ra các vô cùng bé tương đương khi $x \\to 0$: $\\sin x \\sim x$, $e^x - 1 \\sim x$, $\\ln(1+x) \\sim x$.",
+      "tuKhoa": [
+        "giới hạn",
+        "lim",
+        "sin x / x",
+        "vô cùng bé tương đương",
+        "0/0",
+        "N-GH"
+      ]
+    },
+    {
+      "ma": "N-GH-2",
+      "nhom": "N-GH",
+      "ten": "Giới hạn cơ bản định nghĩa số e",
+      "bieuThuc": "\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x = e",
+      "ghiChu": "Dạng vô định $1^\\infty$. Dạng tương đương khi $t \\to 0$: $\\lim_{t \\to 0} (1+t)^{1/t} = e$.",
+      "tuKhoa": [
+        "giới hạn",
+        "lim",
+        "số e",
+        "1 mũ vô cùng",
+        "N-GH"
+      ]
+    },
+    {
+      "ma": "N-DH-1",
+      "nhom": "N-DH",
+      "ten": "Quy tắc tính đạo hàm và đạo hàm hàm hợp",
+      "bieuThuc": "\\begin{aligned} (u \\pm v)' &= u' \\pm v'; \\qquad (uv)' = u'v + uv' \\\\ \\left(\\frac{u}{v}\\right)' &= \\frac{u'v - uv'}{v^2}; \\qquad y'_x = y'_u \\cdot u'_x \\end{aligned}",
+      "ghiChu": "Trong đó $u = u(x)$, $v = v(x)$ là các hàm khả vi; công thức thương cần $v(x) \\ne 0$.",
+      "tuKhoa": [
+        "đạo hàm",
+        "quy tắc đạo hàm",
+        "đạo hàm tích",
+        "đạo hàm thương",
+        "hàm hợp",
+        "N-DH"
+      ]
+    },
+    {
+      "ma": "N-DH-2",
+      "nhom": "N-DH",
+      "ten": "Đạo hàm hàm lũy thừa và căn thức",
+      "bieuThuc": "(u^\\alpha)' = \\alpha u^{\\alpha - 1} u'; \\qquad (\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}",
+      "ghiChu": "Với $u = u(x)$ và $\\alpha \\in \\mathbb{R}$. Đặc biệt: $(c)' = 0$, $(x)' = 1$, $\\left(\\frac{1}{u}\\right)' = -\\frac{u'}{u^2}$.",
+      "tuKhoa": [
+        "đạo hàm",
+        "lũy thừa",
+        "căn thức",
+        "u^alpha",
+        "căn u",
+        "N-DH"
+      ]
+    },
+    {
+      "ma": "N-DH-3",
+      "nhom": "N-DH",
+      "ten": "Đạo hàm hàm mũ và hàm logarit",
+      "bieuThuc": "\\begin{aligned} (e^u)' &= u' e^u; & (a^u)' &= u' a^u \\ln a \\\\ (\\ln|u|)' &= \\frac{u'}{u}; & (\\log_a u)' &= \\frac{u'}{u \\ln a} \\end{aligned}",
+      "ghiChu": "Điều kiện: $a > 0, a \\ne 1$; với $\\ln|u|$ cần $u \\ne 0$, với $\\log_a u$ cần $u > 0$.",
+      "tuKhoa": [
+        "đạo hàm",
+        "hàm mũ",
+        "logarit",
+        "e^u",
+        "a^u",
+        "ln u",
+        "log_a u",
+        "N-DH"
+      ]
+    },
+    {
+      "ma": "N-DH-4",
+      "nhom": "N-DH",
+      "ten": "Đạo hàm hàm lượng giác",
+      "bieuThuc": "\\begin{aligned} (\\sin u)' &= u' \\cos u; & (\\cos u)' &= -u' \\sin u \\\\ (\\tan u)' &= \\frac{u'}{\\cos^2 u}; & (\\cot u)' &= -\\frac{u'}{\\sin^2 u} \\end{aligned}",
+      "ghiChu": "Với $u = u(x)$ khả vi; công thức $\\tan u$ cần $\\cos u \\ne 0$, $\\cot u$ cần $\\sin u \\ne 0$.",
+      "tuKhoa": [
+        "đạo hàm",
+        "lượng giác",
+        "sin",
+        "cos",
+        "tan",
+        "cot",
+        "N-DH"
+      ]
+    },
+    {
+      "ma": "N-DH-5",
+      "nhom": "N-DH",
+      "ten": "Đạo hàm hàm lượng giác ngược",
+      "bieuThuc": "\\begin{aligned} (\\arcsin u)' &= \\frac{u'}{\\sqrt{1 - u^2}}; & (\\arccos u)' &= -\\frac{u'}{\\sqrt{1 - u^2}} \\\\ (\\arctan u)' &= \\frac{u'}{1 + u^2}; & (\\operatorname{arccot} u)' &= -\\frac{u'}{1 + u^2} \\end{aligned}",
+      "ghiChu": "Công thức $\\arcsin u, \\arccos u$ áp dụng khi $|u| < 1$.",
+      "tuKhoa": [
+        "đạo hàm",
+        "lượng giác ngược",
+        "arcsin",
+        "arccos",
+        "arctan",
+        "arccot",
+        "N-DH"
+      ]
+    },
+    {
+      "ma": "N-NH-1",
+      "nhom": "N-NH",
+      "ten": "Nguyên hàm hàm lũy thừa và phân thức 1/x",
+      "bieuThuc": "\\int x^\\alpha\\,\\mathrm{d}x = \\frac{x^{\\alpha+1}}{\\alpha+1} + C \\; (\\alpha \\ne -1); \\qquad \\int \\frac{\\mathrm{d}x}{x} = \\ln|x| + C",
+      "ghiChu": "Nhớ luôn cộng hằng số tích phân $C$ cho mọi nguyên hàm (tích phân bất định).",
+      "tuKhoa": [
+        "nguyên hàm",
+        "tích phân bất định",
+        "lũy thừa",
+        "1/x",
+        "ln|x|",
+        "N-NH"
+      ]
+    },
+    {
+      "ma": "N-NH-2",
+      "nhom": "N-NH",
+      "ten": "Nguyên hàm hàm mũ",
+      "bieuThuc": "\\int e^x\\,\\mathrm{d}x = e^x + C; \\qquad \\int a^x\\,\\mathrm{d}x = \\frac{a^x}{\\ln a} + C",
+      "ghiChu": "Điều kiện: $a > 0$, $a \\ne 1$.",
+      "tuKhoa": [
+        "nguyên hàm",
+        "tích phân",
+        "hàm mũ",
+        "e^x",
+        "a^x",
+        "N-NH"
+      ]
+    },
+    {
+      "ma": "N-NH-3",
+      "nhom": "N-NH",
+      "ten": "Nguyên hàm hàm lượng giác cơ bản",
+      "bieuThuc": "\\begin{aligned} \\int \\sin x\\,\\mathrm{d}x &= -\\cos x + C; & \\int \\cos x\\,\\mathrm{d}x &= \\sin x + C \\\\ \\int \\frac{\\mathrm{d}x}{\\cos^2 x} &= \\tan x + C; & \\int \\frac{\\mathrm{d}x}{\\sin^2 x} &= -\\cot x + C \\end{aligned}",
+      "ghiChu": "Kiểm tra nhanh bằng cách lấy đạo hàm vế phải để đối chiếu hàm dưới dấu tích phân.",
+      "tuKhoa": [
+        "nguyên hàm",
+        "tích phân",
+        "lượng giác",
+        "sin",
+        "cos",
+        "tan",
+        "cot",
+        "N-NH"
+      ]
+    },
+    {
+      "ma": "N-NH-4",
+      "nhom": "N-NH",
+      "ten": "Nguyên hàm của tan x và cot x",
+      "bieuThuc": "\\int \\tan x\\,\\mathrm{d}x = -\\ln|\\cos x| + C; \\qquad \\int \\cot x\\,\\mathrm{d}x = \\ln|\\sin x| + C",
+      "ghiChu": "Suy ra bằng cách viết $\\tan x = \\frac{\\sin x}{\\cos x}$ và $\\cot x = \\frac{\\cos x}{\\sin x}$ rồi đưa vào vi phân.",
+      "tuKhoa": [
+        "nguyên hàm",
+        "tích phân",
+        "tan x",
+        "cot x",
+        "N-NH"
+      ]
+    },
+    {
+      "ma": "N-NH-5",
+      "nhom": "N-NH",
+      "ten": "Nguyên hàm của hàm hợp tuyến tính f(ax + b)",
+      "bieuThuc": "\\int f(ax + b)\\,\\mathrm{d}x = \\frac{1}{a} F(ax + b) + C \\quad (a \\ne 0)",
+      "ghiChu": "Trong đó $F$ là một nguyên hàm của $f$, tức $F'(u) = f(u)$.",
+      "tuKhoa": [
+        "nguyên hàm",
+        "tích phân",
+        "hàm hợp bậc nhất",
+        "ax+b",
+        "N-NH"
+      ]
+    },
+    {
+      "ma": "N-NH-6",
+      "nhom": "N-NH",
+      "ten": "Nguyên hàm mở rộng dạng phân thức bậc hai",
+      "bieuThuc": "\\begin{aligned} \\int \\frac{\\mathrm{d}x}{x^2 + a^2} &= \\frac{1}{a}\\arctan\\frac{x}{a} + C \\quad (a > 0) \\\\ \\int \\frac{\\mathrm{d}x}{x^2 - a^2} &= \\frac{1}{2a}\\ln\\left|\\frac{x - a}{x + a}\\right| + C \\quad (a \\ne 0) \\end{aligned}",
+      "ghiChu": "Đặc biệt với $a = 1$: $\\int \\frac{\\mathrm{d}x}{1 + x^2} = \\arctan x + C$.",
+      "tuKhoa": [
+        "nguyên hàm",
+        "tích phân mở rộng",
+        "arctan",
+        "hữu tỉ",
+        "x^2+a^2",
+        "x^2-a^2",
+        "N-NH"
+      ]
+    },
+    {
+      "ma": "N-NH-7",
+      "nhom": "N-NH",
+      "ten": "Nguyên hàm mở rộng dạng căn thức bậc hai",
+      "bieuThuc": "\\begin{aligned} \\int \\frac{\\mathrm{d}x}{\\sqrt{a^2 - x^2}} &= \\arcsin\\frac{x}{a} + C \\quad (a > 0) \\\\ \\int \\frac{\\mathrm{d}x}{\\sqrt{x^2 + k}} &= \\ln\\left|x + \\sqrt{x^2 + k}\\right| + C \\quad (k \\ne 0) \\end{aligned}",
+      "ghiChu": "Với $k = \\pm a^2$ ($a > 0$), công thức thứ hai cho cả hai trường hợp $\\sqrt{x^2 + a^2}$ và $\\sqrt{x^2 - a^2}$.",
+      "tuKhoa": [
+        "nguyên hàm",
+        "tích phân mở rộng",
+        "arcsin",
+        "vô tỉ",
+        "căn thức",
+        "N-NH"
+      ]
+    },
+    {
+      "ma": "N-HH-1",
+      "nhom": "N-HH",
+      "ten": "Phương trình đường thẳng trong mặt phẳng",
+      "bieuThuc": "ax + by + c = 0 \\quad (a^2 + b^2 > 0)",
+      "ghiChu": "Vectơ pháp tuyến $\\vec{n} = (a, b)$. Dạng hệ số góc (khi $b \\ne 0$): $y = kx + m$.",
+      "tuKhoa": [
+        "tọa độ phẳng",
+        "đường thẳng",
+        "biên miền",
+        "hình học",
+        "N-HH"
+      ]
+    },
+    {
+      "ma": "N-HH-2",
+      "nhom": "N-HH",
+      "ten": "Phương trình đường tròn",
+      "bieuThuc": "(x - a)^2 + (y - b)^2 = R^2 \\quad (R > 0)",
+      "ghiChu": "Tâm $I(a, b)$, bán kính $R$. Dạng bất đẳng thức $\\le R^2$ biểu diễn hình tròn đóng; $< R^2$ là hình tròn mở.",
+      "tuKhoa": [
+        "tọa độ phẳng",
+        "đường tròn",
+        "hình tròn",
+        "tập xác định hàm hai biến",
+        "N-HH"
+      ]
+    },
+    {
+      "ma": "N-HH-3",
+      "nhom": "N-HH",
+      "ten": "Phương trình parabol và hoành độ đỉnh",
+      "bieuThuc": "y = ax^2 + bx + c \\quad (a \\ne 0), \\qquad x_I = -\\frac{b}{2a}",
+      "ghiChu": "Nếu $a > 0$ bề lõm hướng lên trên; nếu $a < 0$ bề lõm hướng xuống dưới. Parabol nằm ngang có dạng $x = ay^2 + by + c$.",
+      "tuKhoa": [
+        "tọa độ phẳng",
+        "parabol",
+        "đỉnh parabol",
+        "miền xác định",
+        "N-HH"
+      ]
+    },
+    {
+      "ma": "C1-1",
+      "nhom": "C1",
+      "ten": "Phép nhân hai ma trận",
+      "bieuThuc": "(AB)_{ij} = \\sum_{k=1}^{n} a_{ik} b_{kj}",
+      "ghiChu": "Chỉ xác định khi số cột của $A$ bằng số hàng của $B$: $A_{m \\times n} \\cdot B_{n \\times p} = (AB)_{m \\times p}$. Nói chung $AB \\ne BA$.",
+      "tuKhoa": [
+        "ma trận",
+        "nhân hai ma trận",
+        "tích ma trận",
+        "chuyển vị",
+        "A^T",
+        "C1-1"
+      ]
+    },
+    {
+      "ma": "C1-2",
+      "nhom": "C1",
+      "ten": "Định thức cấp 2",
+      "bieuThuc": "\\det A = \\begin{vmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}",
+      "ghiChu": "Tích đường chéo chính trừ tích đường chéo phụ (Định nghĩa 1.3).",
+      "tuKhoa": [
+        "định thức",
+        "định thức cấp 2",
+        "det A",
+        "đường chéo chính",
+        "C1-2"
+      ]
+    },
+    {
+      "ma": "C1-3",
+      "nhom": "C1",
+      "ten": "Định thức cấp 3 và quy tắc Sarrus",
+      "bieuThuc": "\\begin{aligned} \\begin{vmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{vmatrix} &= (a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}) \\\\ &\\quad - (a_{13}a_{22}a_{31} + a_{11}a_{23}a_{32} + a_{12}a_{21}a_{33}) \\end{aligned}",
+      "ghiChu": "Quy tắc Sarrus (Định nghĩa 1.4) chỉ áp dụng cho định thức cấp 3, không dùng cho cấp $\\ge 4$.",
+      "tuKhoa": [
+        "Sarrus",
+        "quy tắc Sarrus",
+        "định thức cấp 3",
+        "định thức",
+        "det A",
+        "C1-3"
+      ]
+    },
+    {
+      "ma": "C1-4",
+      "nhom": "C1",
+      "ten": "Phần bù đại số",
+      "bieuThuc": "A_{ij} = (-1)^{i+j} M_{ij}",
+      "ghiChu": "$M_{ij}$ là định thức bù (định thức con cấp $n-1$) thu được khi bỏ hàng $i$ và cột $j$ của ma trận vuông $A$.",
+      "tuKhoa": [
+        "phần bù đại số",
+        "định thức bù",
+        "định thức con",
+        "A_ij",
+        "M_ij",
+        "C1-4"
+      ]
+    },
+    {
+      "ma": "C1-5",
+      "nhom": "C1",
+      "ten": "Khai triển Laplace (Định lý 1.1)",
+      "bieuThuc": "\\det A = \\sum_{j=1}^{n} a_{ij} A_{ij} = \\sum_{i=1}^{n} a_{ij} A_{ij}",
+      "ghiChu": "Có thể khai triển theo bất kỳ hàng $i$ hoặc cột $j$ nào; ưu tiên hàng/cột có nhiều số $0$ nhất.",
+      "tuKhoa": [
+        "Laplace",
+        "khai triển Laplace",
+        "định thức cấp n",
+        "định thức cấp 4",
+        "Vandermonde",
+        "C1-5"
+      ]
+    },
+    {
+      "ma": "C1-6",
+      "nhom": "C1",
+      "ten": "Ma trận nghịch đảo qua ma trận phụ hợp",
+      "bieuThuc": "A^{-1} = \\frac{1}{\\det A} \\left(A_{ij}\\right)^\\mathsf{T} \\qquad (\\det A \\ne 0)",
+      "ghiChu": "Ma trận vuông $A$ khả nghịch (không suy biến) khi và chỉ khi $\\det A \\ne 0$. Cách khác: Gauss–Jordan $(A \\mid I) \\to (I \\mid A^{-1})$.",
+      "tuKhoa": [
+        "ma trận nghịch đảo",
+        "ma trận phụ hợp",
+        "Gauss-Jordan",
+        "khả nghịch",
+        "A^-1",
+        "C1-6"
+      ]
+    },
+    {
+      "ma": "C1-7",
+      "nhom": "C1",
+      "ten": "Hạng của ma trận qua dạng bậc thang",
+      "bieuThuc": "\\rho(A) = \\text{số hàng khác } 0 \\text{ của ma trận bậc thang tương đương với } A",
+      "ghiChu": "Các phép biến đổi sơ cấp trên hàng không làm thay đổi hạng của ma trận. Ngoài ra $\\rho(A) = \\rho(A^\\mathsf{T})$.",
+      "tuKhoa": [
+        "hạng ma trận",
+        "bậc thang",
+        "rho(A)",
+        "rank",
+        "biến đổi sơ cấp",
+        "C1-7"
+      ]
+    },
+    {
+      "ma": "C1-8",
+      "nhom": "C1",
+      "ten": "Tính chất và biến đổi sơ cấp đối với định thức",
+      "bieuThuc": "\\begin{aligned} h_i \\leftrightarrow h_j &\\Rightarrow \\det A \\text{ đổi dấu} \\\\ h_i \\to h_i + k h_j &\\Rightarrow \\det A \\text{ không đổi} \\\\ h_i = k h_j &\\Rightarrow \\det A = 0 \\end{aligned}",
+      "ghiChu": "Các tính chất trên cũng đúng với phép biến đổi trên cột. Nếu nhân một hàng (hoặc cột) với $k$ thì định thức được nhân với $k$; ngoài ra $\\det(A^\\mathsf{T}) = \\det A$.",
+      "tuKhoa": [
+        "tính chất định thức",
+        "biến đổi sơ cấp",
+        "không khai triển",
+        "tỉ lệ",
+        "đổi dấu",
+        "C1-8"
+      ]
+    },
+    {
+      "ma": "C2-1",
+      "nhom": "C2",
+      "ten": "Định lý Kronecker – Capelli (Định lý 2.1)",
+      "bieuThuc": "\\text{Hệ } AX = B \\text{ có nghiệm} \\iff \\rho(A) = \\rho(A \\mid B)",
+      "ghiChu": "$A$ là ma trận hệ số, $(A \\mid B)$ là ma trận mở rộng. Hệ thuần nhất $AX = 0$ luôn có nghiệm vì $\\rho(A) = \\rho(A \\mid 0)$.",
+      "tuKhoa": [
+        "Kronecker",
+        "Capelli",
+        "điều kiện có nghiệm",
+        "ma trận mở rộng",
+        "hệ phương trình tuyến tính",
+        "C2-1"
+      ]
+    },
+    {
+      "ma": "C2-2",
+      "nhom": "C2",
+      "ten": "Phân loại số nghiệm theo hạng",
+      "bieuThuc": "\\begin{aligned} &\\rho(A) < \\rho(A \\mid B): \\text{ vô nghiệm} \\\\ &\\rho(A) = \\rho(A \\mid B) = n: \\text{ nghiệm duy nhất} \\\\ &\\rho(A) = \\rho(A \\mid B) = r < n: \\text{ vô số nghiệm } (n - r \\text{ tham số}) \\end{aligned}",
+      "ghiChu": "Trong đó $n$ là số ẩn của hệ phương trình tuyến tính.",
+      "tuKhoa": [
+        "biện luận nghiệm",
+        "vô số nghiệm",
+        "nghiệm duy nhất",
+        "vô nghiệm",
+        "tham số tự do",
+        "Kronecker-Capelli",
+        "C2-2"
+      ]
+    },
+    {
+      "ma": "C2-3",
+      "nhom": "C2",
+      "ten": "Quy tắc Cramer (Định lý 2.2)",
+      "bieuThuc": "x_j = \\frac{D_j}{D} \\qquad (D = \\det A \\ne 0,\\; j = 1, \\dots, n)",
+      "ghiChu": "$D_j$ là định thức nhận được từ $D$ bằng cách thay cột thứ $j$ bởi cột hệ số tự do $B$. Chỉ áp dụng cho hệ vuông $n$ phương trình, $n$ ẩn.",
+      "tuKhoa": [
+        "Cramer",
+        "hệ Cramer",
+        "định thức",
+        "nghiệm duy nhất",
+        "D_j/D",
+        "C2-3"
+      ]
+    },
+    {
+      "ma": "C2-4",
+      "nhom": "C2",
+      "ten": "Giải hệ bằng ma trận nghịch đảo",
+      "bieuThuc": "AX = B \\iff X = A^{-1} B \\qquad (\\det A \\ne 0)",
+      "ghiChu": "Chú ý thứ tự nhân ma trận: $A^{-1}$ nằm bên trái $B$.",
+      "tuKhoa": [
+        "ma trận nghịch đảo",
+        "AX=B",
+        "hệ phương trình tuyến tính",
+        "C2-4"
+      ]
+    },
+    {
+      "ma": "C2-5",
+      "nhom": "C2",
+      "ten": "Ba phép biến đổi sơ cấp trên hàng (phương pháp Gauss)",
+      "bieuThuc": "\\begin{aligned} &\\text{(1) } h_i \\leftrightarrow h_j \\quad (\\text{đổi chỗ hai hàng}) \\\\ &\\text{(2) } h_i \\to \\alpha h_i \\quad (\\alpha \\ne 0) \\\\ &\\text{(3) } h_i \\to h_i + k h_j \\quad (i \\ne j,\\; k \\in \\mathbb{R}) \\end{aligned}",
+      "ghiChu": "Áp dụng lên ma trận mở rộng $(A \\mid B)$ để đưa về dạng bậc thang mà không làm thay đổi tập nghiệm của hệ.",
+      "tuKhoa": [
+        "Gauss",
+        "khử Gauss",
+        "biến đổi sơ cấp",
+        "ma trận bậc thang",
+        "hệ phương trình tuyến tính",
+        "C2-5"
+      ]
+    },
+    {
+      "ma": "C3-1",
+      "nhom": "C3",
+      "ten": "Đạo hàm tại một điểm (Định nghĩa 3.14)",
+      "bieuThuc": "f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x}",
+      "ghiChu": "Có thể viết tương đương $f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$.",
+      "tuKhoa": [
+        "đạo hàm bằng định nghĩa",
+        "giới hạn",
+        "số gia",
+        "C3-1"
+      ]
+    },
+    {
+      "ma": "C3-2",
+      "nhom": "C3",
+      "ten": "Vi phân hàm một biến (Định nghĩa 3.15)",
+      "bieuThuc": "\\mathrm{d}y = f'(x)\\,\\mathrm{d}x",
+      "ghiChu": "Vi phân cấp 1 có tính bất biến dạng: ngay cả khi $u = u(x)$ thì $\\mathrm{d}y = f'(u)\\,\\mathrm{d}u$.",
+      "tuKhoa": [
+        "vi phân",
+        "vi phân cấp 1",
+        "dy",
+        "C3-2"
+      ]
+    },
+    {
+      "ma": "C3-3",
+      "nhom": "C3",
+      "ten": "Công thức tính gần đúng tuyến tính",
+      "bieuThuc": "f(x_0 + \\Delta x) \\approx f(x_0) + f'(x_0)\\,\\Delta x",
+      "ghiChu": "Áp dụng khi $|\\Delta x|$ đủ nhỏ (xấp xỉ $\\Delta y \\approx \\mathrm{d}y$). Đối với hàm hai biến: $f(x_0 + \\Delta x, y_0 + \\Delta y) \\approx f(x_0, y_0) + f'_x(x_0, y_0)\\Delta x + f'_y(x_0, y_0)\\Delta y$.",
+      "tuKhoa": [
+        "tính gần đúng",
+        "xấp xỉ tuyến tính",
+        "vi phân",
+        "C3-3"
+      ]
+    },
+    {
+      "ma": "C3-4",
+      "nhom": "C3",
+      "ten": "Công thức Leibniz (đạo hàm cấp cao của tích)",
+      "bieuThuc": "(uv)^{(n)} = \\sum_{k=0}^{n} C_n^k\\, u^{(k)}\\, v^{(n-k)}",
+      "ghiChu": "Quy ước $u^{(0)} = u$, $v^{(0)} = v$. Thường chọn $u$ là đa thức để các đạo hàm bậc cao bằng $0$.",
+      "tuKhoa": [
+        "Leibniz",
+        "đạo hàm cấp cao",
+        "đạo hàm cấp n",
+        "tích",
+        "C3-4"
+      ]
+    },
+    {
+      "ma": "C3-5",
+      "nhom": "C3",
+      "ten": "Vi phân toàn phần hàm hai biến (Định nghĩa 3.18)",
+      "bieuThuc": "\\mathrm{d}z = f'_x\\,\\mathrm{d}x + f'_y\\,\\mathrm{d}y",
+      "ghiChu": "Viết cách khác: $\\mathrm{d}z = \\frac{\\partial z}{\\partial x}\\mathrm{d}x + \\frac{\\partial z}{\\partial y}\\mathrm{d}y$.",
+      "tuKhoa": [
+        "vi phân toàn phần",
+        "đạo hàm riêng",
+        "dz",
+        "hàm hai biến",
+        "C3-5"
+      ]
+    },
+    {
+      "ma": "C3-6",
+      "nhom": "C3",
+      "ten": "Đạo hàm của hàm hợp hai biến (Định lý 3.3)",
+      "bieuThuc": "\\frac{\\mathrm{d}z}{\\mathrm{d}t} = f'_x \\cdot x'(t) + f'_y \\cdot y'(t)",
+      "ghiChu": "Nếu $x = x(u,v)$, $y = y(u,v)$ thì $z'_u = f'_x x'_u + f'_y y'_u$ và $z'_v = f'_x x'_v + f'_y y'_v$.",
+      "tuKhoa": [
+        "đạo hàm hàm hợp",
+        "hàm hai biến",
+        "quy tắc dây chuyền",
+        "Jacobi",
+        "C3-6"
+      ]
+    },
+    {
+      "ma": "C3-7",
+      "nhom": "C3",
+      "ten": "Đạo hàm của hàm ẩn một biến (Định lý 3.4)",
+      "bieuThuc": "F(x, y) = 0 \\implies y' = -\\frac{F'_x}{F'_y} \\qquad (F'_y \\ne 0)",
+      "ghiChu": "Chú ý dấu trừ trước phân số $\\frac{F'_x}{F'_y}$. Với hàm ẩn 2 biến $F(x, y, z) = 0$: $z'_x = -\\frac{F'_x}{F'_z}$, $z'_y = -\\frac{F'_y}{F'_z}$ ($F'_z \\ne 0$).",
+      "tuKhoa": [
+        "hàm ẩn",
+        "đạo hàm hàm ẩn",
+        "C3-7"
+      ]
+    },
+    {
+      "ma": "C3-8",
+      "nhom": "C3",
+      "ten": "Công thức Taylor (Định lý 3.7)",
+      "bieuThuc": "f(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + R_n(x)",
+      "ghiChu": "Phần dư Lagrange: $R_n(x) = \\frac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1}$ với $c$ nằm giữa $x_0$ và $x$. Khi $x_0 = 0$ gọi là công thức Maclaurin.",
+      "tuKhoa": [
+        "Taylor",
+        "Maclaurin",
+        "khai triển Taylor",
+        "phần dư Lagrange",
+        "Lagrange",
+        "C3-8"
+      ]
+    },
+    {
+      "ma": "C3-9",
+      "nhom": "C3",
+      "ten": "Điểm dừng của hàm hai biến (Định lý 3.8)",
+      "bieuThuc": "\\begin{cases} f'_x(x_0, y_0) = 0 \\\\ f'_y(x_0, y_0) = 0 \\end{cases}",
+      "ghiChu": "Điều kiện cần để $M_0(x_0, y_0)$ là điểm cực trị (nếu hàm có các đạo hàm riêng tại $M_0$). Khi tìm GTLN/GTNN trên miền đóng, cần kiểm tra thêm giá trị trên biên miền.",
+      "tuKhoa": [
+        "điểm dừng",
+        "cực trị",
+        "điều kiện cần",
+        "GTLN",
+        "GTNN",
+        "C3-9"
+      ]
+    },
+    {
+      "ma": "C3-10",
+      "nhom": "C3",
+      "ten": "Ma trận Hesse và các định thức D₁, D₂",
+      "bieuThuc": "\\begin{aligned} &D_1 = f''_{x^2}(M_0) \\\\ &D_2 = |Hf(M_0)| = \\begin{vmatrix} f''_{x^2} & f''_{xy} \\\\ f''_{yx} & f''_{y^2} \\end{vmatrix} = f''_{x^2} f''_{y^2} - \\left(f''_{xy}\\right)^2 \\end{aligned}",
+      "ghiChu": "Ký hiệu GT (Định lý 3.9, tr. 48) dùng $D_1, D_2$ của ma trận Hesse $Hf$. Tương đương với ký hiệu cổ điển: $A = f''_{x^2}$, $B = f''_{xy}$, $C = f''_{y^2}$, suy ra $D_1 = A$ và $D_2 = AC - B^2 = \\Delta$.",
+      "tuKhoa": [
+        "Hesse",
+        "ma trận Hesse",
+        "D1",
+        "D2",
+        "delta",
+        "AC - B^2",
+        "cực trị",
+        "đạo hàm riêng cấp 2",
+        "C3-10"
+      ]
+    },
+    {
+      "ma": "C3-11",
+      "nhom": "C3",
+      "ten": "Điều kiện đủ của cực trị hàm hai biến (Định lý 3.9)",
+      "bieuThuc": "\\begin{aligned} &D_2 > 0,\\; D_1 > 0 \\implies \\text{cực tiểu địa phương} \\\\ &D_2 > 0,\\; D_1 < 0 \\implies \\text{cực đại địa phương} \\\\ &D_2 < 0 \\implies \\text{không phải cực trị (điểm yên ngựa)} \\\\ &D_2 = 0 \\implies \\text{chưa kết luận, cần xét thêm} \\end{aligned}",
+      "ghiChu": "Tương đương ký hiệu $A = f''_{x^2} = D_1$, $B = f''_{xy}$, $C = f''_{y^2}$, $\\Delta = AC - B^2 = D_2$: $\\Delta > 0, A > 0$ cực tiểu; $\\Delta > 0, A < 0$ cực đại; $\\Delta < 0$ không cực trị; $\\Delta = 0$ xét thêm. (Đối với cực trị có điều kiện, kết hợp hàm Lagrange ở C3-12.)",
+      "tuKhoa": [
+        "cực trị",
+        "cực đại",
+        "cực tiểu",
+        "điều kiện đủ",
+        "Hesse",
+        "D1",
+        "D2",
+        "AC - B^2",
+        "delta",
+        "yên ngựa",
+        "Lagrange",
+        "C3-11"
+      ]
+    },
+    {
+      "ma": "C3-12",
+      "nhom": "C3",
+      "ten": "Hàm Lagrange (cực trị có điều kiện — Định lý 3.10)",
+      "bieuThuc": "L(x, y, \\lambda) = f(x, y) + \\lambda\\,\\varphi(x, y), \\qquad \\varphi(x, y) = 0",
+      "ghiChu": "Điểm nghi ngờ cực trị thỏa hệ $L'_x = 0$, $L'_y = 0$, $\\varphi(x, y) = 0$. Xét dấu vi phân cấp hai $\\mathrm{d}^2 L = L''_{x^2}\\mathrm{d}x^2 + 2L''_{xy}\\mathrm{d}x\\mathrm{d}y + L''_{y^2}\\mathrm{d}y^2$ với $\\mathrm{d}\\varphi = 0$ (và $(\\mathrm{d}x, \\mathrm{d}y) \\ne (0,0)$).",
+      "tuKhoa": [
+        "Lagrange",
+        "nhân tử Lagrange",
+        "cực trị có điều kiện",
+        "ràng buộc",
+        "C3-12"
+      ]
+    },
+    {
+      "ma": "C4-1",
+      "nhom": "C4",
+      "ten": "Công thức tích phân từng phần",
+      "bieuThuc": "\\int u\\,\\mathrm{d}v = uv - \\int v\\,\\mathrm{d}u",
+      "ghiChu": "Với tích phân xác định trên $[a, b]$: $\\int_a^b u\\,\\mathrm{d}v = \\left.uv\\right|_a^b - \\int_a^b v\\,\\mathrm{d}u$.",
+      "tuKhoa": [
+        "từng phần",
+        "tích phân từng phần",
+        "tung phan",
+        "u dv",
+        "C4-1"
+      ]
+    },
+    {
+      "ma": "C4-2",
+      "nhom": "C4",
+      "ten": "Công thức Newton – Leibniz (Định lý 4.4)",
+      "bieuThuc": "\\int_a^b f(x)\\,\\mathrm{d}x = \\left.F(x)\\right|_a^b = F(b) - F(a)",
+      "ghiChu": "Trong đó $F(x)$ là một nguyên hàm của $f(x)$ liên tục trên $[a, b]$.",
+      "tuKhoa": [
+        "Newton-Leibniz",
+        "Newton",
+        "Leibniz",
+        "tích phân xác định",
+        "C4-2"
+      ]
+    },
+    {
+      "ma": "C4-3",
+      "nhom": "C4",
+      "ten": "Công thức đổi biến số",
+      "bieuThuc": "\\int f(\\varphi(x))\\,\\varphi'(x)\\,\\mathrm{d}x = \\int f(t)\\,\\mathrm{d}t, \\qquad t = \\varphi(x)",
+      "ghiChu": "Đối với tích phân xác định, cần đổi cận tương ứng và đảm bảo phép đổi biến thỏa điều kiện Định lý 4.5 (đơn điệu ngặt khi đặt $t = \\varphi(x)$).",
+      "tuKhoa": [
+        "đổi biến",
+        "đổi biến số",
+        "vi phân",
+        "tích phân",
+        "C4-3"
+      ]
+    },
+    {
+      "ma": "C4-4",
+      "nhom": "C4",
+      "ten": "Phép thế lượng giác tổng quát t = tan(x/2)",
+      "bieuThuc": "\\sin x = \\frac{2t}{1 + t^2}; \\quad \\cos x = \\frac{1 - t^2}{1 + t^2}; \\quad \\mathrm{d}x = \\frac{2\\,\\mathrm{d}t}{1 + t^2}",
+      "ghiChu": "Đặt $t = \\tan\\frac{x}{2}$ ($x \\in (-\\pi, \\pi)$) để hữu tỉ hóa tích phân hàm lượng giác $\\int R(\\sin x, \\cos x)\\,\\mathrm{d}x$.",
+      "tuKhoa": [
+        "tích phân lượng giác",
+        "tan(x/2)",
+        "đổi biến lượng giác",
+        "phép thế vạn năng",
+        "C4-4"
+      ]
+    },
+    {
+      "ma": "C4-5",
+      "nhom": "C4",
+      "ten": "Đổi biến lượng giác cho căn thức bậc hai",
+      "bieuThuc": "\\begin{aligned} \\sqrt{a^2 - x^2} &: x = a\\sin t \\\\ \\sqrt{a^2 + x^2} &: x = a\\tan t \\\\ \\sqrt{x^2 - a^2} &: x = \\frac{a}{\\cos t} \\end{aligned}",
+      "ghiChu": "Giả sử $a > 0$; chọn khoảng biến thiên của $t$ để căn thức không âm (ví dụ $t \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ cho $a\\sin t$, $t \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$ cho $a\\tan t$).",
+      "tuKhoa": [
+        "tích phân vô tỉ",
+        "đổi biến lượng giác",
+        "căn thức",
+        "a sin t",
+        "a tan t",
+        "C4-5"
+      ]
+    },
+    {
+      "ma": "C4-6",
+      "nhom": "C4",
+      "ten": "Tích phân suy rộng loại 1 mẫu",
+      "bieuThuc": "\\int_1^{+\\infty} \\frac{\\mathrm{d}x}{x^\\alpha} \\text{ hội tụ} \\iff \\alpha > 1",
+      "ghiChu": "Phân kỳ khi $\\alpha \\le 1$. Khi $\\alpha > 1$, giá trị tích phân bằng $\\frac{1}{\\alpha - 1}$.",
+      "tuKhoa": [
+        "tích phân suy rộng",
+        "suy rộng loại 1",
+        "cận vô hạn",
+        "hội tụ",
+        "phân kỳ",
+        "C4-6"
+      ]
+    },
+    {
+      "ma": "C4-7",
+      "nhom": "C4",
+      "ten": "Tích phân suy rộng loại 2 mẫu",
+      "bieuThuc": "\\int_0^{1} \\frac{\\mathrm{d}x}{x^\\alpha} \\text{ hội tụ} \\iff \\alpha < 1",
+      "ghiChu": "Điểm kỳ dị tại $x = 0$. Phân kỳ khi $\\alpha \\ge 1$. Khi $\\alpha < 1$, giá trị tích phân bằng $\\frac{1}{1 - \\alpha}$.",
+      "tuKhoa": [
+        "tích phân suy rộng",
+        "suy rộng loại 2",
+        "điểm kỳ dị",
+        "hội tụ",
+        "phân kỳ",
+        "C4-7"
+      ]
+    },
+    {
+      "ma": "C5-1",
+      "nhom": "C5",
+      "ten": "Phương trình vi phân tách biến",
+      "bieuThuc": "M(x)\\,\\mathrm{d}x + N(y)\\,\\mathrm{d}y = 0 \\implies \\int M(x)\\,\\mathrm{d}x + \\int N(y)\\,\\mathrm{d}y = C",
+      "ghiChu": "Khi chia hai vế cho $g(y)$ hoặc $f(x)$ để tách biến, bắt buộc kiểm tra riêng các nghiệm làm $g(y) = 0$ (có thể là nghiệm kỳ dị hoặc nghiệm bị mất).",
+      "tuKhoa": [
+        "tách biến",
+        "phương trình vi phân",
+        "cấp 1",
+        "phân ly biến số",
+        "C5-1"
+      ]
+    },
+    {
+      "ma": "C5-2",
+      "nhom": "C5",
+      "ten": "Phương trình vi phân thuần nhất (đẳng cấp) cấp 1",
+      "bieuThuc": "y' = \\varphi\\!\\left(\\frac{y}{x}\\right) \\implies \\text{đặt } y = ux,\\quad y' = u + xu'",
+      "ghiChu": "Sau phép thế $y = ux$ ($x \\ne 0$), phương trình đưa về dạng tách biến theo $u$ và $x$.",
+      "tuKhoa": [
+        "đẳng cấp",
+        "thuần nhất cấp 1",
+        "y = ux",
+        "phương trình vi phân",
+        "C5-2"
+      ]
+    },
+    {
+      "ma": "C5-3",
+      "nhom": "C5",
+      "ten": "Phương trình vi phân tuyến tính cấp 1",
+      "bieuThuc": "y' + p(x)y = q(x) \\implies y = e^{-\\int p(x)\\,\\mathrm{d}x}\\left[\\int q(x)\\,e^{\\int p(x)\\,\\mathrm{d}x}\\,\\mathrm{d}x + C\\right]",
+      "ghiChu": "Cũng có thể giải trực tiếp bằng phương pháp biến thiên hằng số Lagrange: tìm $y_0 = Ce^{-\\int p(x)\\mathrm{d}x}$ rồi cho $C = C(x)$.",
+      "tuKhoa": [
+        "tuyến tính cấp 1",
+        "biến thiên hằng số",
+        "phương trình vi phân",
+        "C5-3"
+      ]
+    },
+    {
+      "ma": "C5-4",
+      "nhom": "C5",
+      "ten": "Phương trình vi phân Bernoulli",
+      "bieuThuc": "y' + p(x)y = q(x)y^\\alpha \\implies \\text{đặt } z = y^{1-\\alpha} \\quad (\\alpha \\ne 0, 1)",
+      "ghiChu": "Chia hai vế cho $y^\\alpha$ (xét riêng $y = 0$ nếu $\\alpha > 0$) để đưa về phương trình tuyến tính cấp 1: $z' + (1-\\alpha)p(x)z = (1-\\alpha)q(x)$.",
+      "tuKhoa": [
+        "Bernoulli",
+        "phương trình Bernoulli",
+        "cấp 1",
+        "phương trình vi phân",
+        "C5-4"
+      ]
+    },
+    {
+      "ma": "C5-5",
+      "nhom": "C5",
+      "ten": "Phương trình đặc trưng (cấp 2 tuyến tính hệ số hằng)",
+      "bieuThuc": "y'' + py' + qy = 0 \\implies k^2 + pk + q = 0",
+      "ghiChu": "Tìm nghiệm $k_1, k_2$ (thực hoặc phức) của phương trình bậc hai; nếu phương trình khuyết $y'$ ($p = 0$) hoặc khuyết $y$ ($q = 0$), vẫn giải bình thường từ $k^2 + q = 0$ hoặc $k(k+p) = 0$.",
+      "tuKhoa": [
+        "phương trình đặc trưng",
+        "cấp 2",
+        "tuyến tính hệ số hằng",
+        "khuyết",
+        "phương trình vi phân",
+        "C5-5"
+      ]
+    },
+    {
+      "ma": "C5-6",
+      "nhom": "C5",
+      "ten": "Nghiệm tổng quát phương trình tuyến tính cấp 2 thuần nhất",
+      "bieuThuc": "\\begin{aligned} k_1 \\ne k_2 \\in \\mathbb{R} &: y = C_1 e^{k_1 x} + C_2 e^{k_2 x} \\\\ k_1 = k_2 = k &: y = (C_1 + C_2 x)e^{kx} \\\\ k = \\alpha \\pm \\beta i &: y = e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x) \\end{aligned}",
+      "ghiChu": "Áp dụng cho $y'' + py' + qy = 0$ (kể cả các trường hợp khuyết $y'$ khi $\\alpha = 0$ hoặc khuyết $y$ khi $k_1 = 0$).",
+      "tuKhoa": [
+        "nghiệm tổng quát",
+        "thuần nhất cấp 2",
+        "nghiệm kép",
+        "nghiệm phức",
+        "khuyết",
+        "phương trình vi phân",
+        "C5-6"
+      ]
+    },
+    {
+      "ma": "C5-7",
+      "nhom": "C5",
+      "ten": "Nghiệm riêng với vế phải e^(ax) P_n(x)",
+      "bieuThuc": "f(x) = e^{\\alpha x} P_n(x) \\implies Y = x^s e^{\\alpha x} Q_n(x)",
+      "ghiChu": "$Q_n(x)$ là đa thức tổng quát cùng bậc $n$ với $P_n(x)$; $s \\in \\{0, 1, 2\\}$ là số lần $\\alpha$ làm nghiệm của phương trình đặc trưng $k^2 + pk + q = 0$.",
+      "tuKhoa": [
+        "nghiệm riêng",
+        "hệ số bất định",
+        "trường hợp 1",
+        "đa thức",
+        "phương trình vi phân",
+        "C5-7"
+      ]
+    },
+    {
+      "ma": "C5-8",
+      "nhom": "C5",
+      "ten": "Nghiệm riêng với vế phải e^(ax)[P_m cos(bx) + P_n sin(bx)]",
+      "bieuThuc": "\\begin{aligned} f(x) &= e^{\\alpha x}\\left[P_m(x)\\cos\\beta x + P_n(x)\\sin\\beta x\\right] \\\\ Y &= x^s e^{\\alpha x}\\left[Q_k(x)\\cos\\beta x + R_k(x)\\sin\\beta x\\right] \\end{aligned}",
+      "ghiChu": "Trong đó $k = \\max(m, n)$, $Q_k$ và $R_k$ là hai đa thức tổng quát bậc $k$; $s = 1$ nếu $\\alpha \\pm \\beta i$ là nghiệm đặc trưng, ngược lại $s = 0$.",
+      "tuKhoa": [
+        "nghiệm riêng",
+        "hệ số bất định",
+        "trường hợp 2",
+        "lượng giác",
+        "phương trình vi phân",
+        "C5-8"
+      ]
+    }
+  ]
+}

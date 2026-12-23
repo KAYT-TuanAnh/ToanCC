@@ -1,0 +1,1001 @@
+{
+  "so": 2,
+  "ma": "C2",
+  "ten": "Chương II. Hệ phương trình tuyến tính",
+  "moTaNen": "Phương pháp thế và cộng đại số, hằng đẳng thức, phân tích nhân tử, giải phương trình chứa tham số. Cần học Chương I (ma trận, định thức, ma trận nghịch đảo, hạng) trước.",
+  "nen": [
+    "N-DS",
+    "C1"
+  ],
+  "tongKet": [
+    "Dạng ma trận $AX = B$, ma trận mở rộng $(A \\mid B)$, hệ thuần nhất và hệ Cramer.",
+    "Định lý Kronecker–Capelli: so sánh $\\rho(A)$, $\\rho(A \\mid B)$ và số ẩn $n$ để kết luận vô nghiệm, nghiệm duy nhất hay vô số nghiệm.",
+    "Ba phương pháp giải: quy tắc Cramer, khử Gauss và ma trận nghịch đảo $X = A^{-1}B$.",
+    "Giải và biện luận hệ phương trình tuyến tính chứa tham số theo mọi trường hợp riêng."
+  ],
+  "baiHoc": [
+    {
+      "ma": "2.1",
+      "ten": "Khái niệm, hệ thuần nhất, hệ Cramer",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục I.1",
+          "tieuDe": "Hệ phương trình tuyến tính tổng quát",
+          "noiDung": "Một hệ gồm $m$ phương trình tuyến tính $n$ ẩn với hệ số thực, có dạng: $$\\begin{cases} a_{11}x_1 + a_{12}x_2 + \\dots + a_{1n}x_n = b_1 \\\\ a_{21}x_1 + a_{22}x_2 + \\dots + a_{2n}x_n = b_2 \\\\ \\dotfill \\\\ a_{m1}x_1 + a_{m2}x_2 + \\dots + a_{mn}x_n = b_m \\end{cases} \\quad (\\mathrm{I})$$ gọi là <strong>hệ phương trình tuyến tính</strong>. Trong đó: $x_j$ là biến (ẩn); $a_{ij} \\in \\mathbb{R}$ được gọi là hệ số (của ẩn); $b_i \\in \\mathbb{R}$ được gọi là hệ số tự do ($i = \\overline{1, m}$, $j = \\overline{1, n}$)."
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Mục I.1",
+          "tieuDe": "Dạng ma trận và ma trận hệ số mở rộng",
+          "noiDung": "Đặt <strong>ma trận các hệ số</strong> $A$, <strong>ma trận cột của ẩn</strong> $X$ và <strong>ma trận cột của hệ số tự do</strong> $B$ như sau: $$A = \\begin{pmatrix} a_{11} & a_{12} & \\dots & a_{1n} \\\\ a_{21} & a_{22} & \\dots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\dots & a_{mn} \\end{pmatrix}, \\quad X = \\begin{bmatrix} x_1 \\\\ x_2 \\\\ \\vdots \\\\ x_n \\end{bmatrix} = [x_1 \\; x_2 \\; \\dots \\; x_n]^\\mathsf{T}, \\quad B = \\begin{bmatrix} b_1 \\\\ b_2 \\\\ \\vdots \\\\ b_m \\end{bmatrix} = [b_1 \\; b_2 \\; \\dots \\; b_m]^\\mathsf{T}.$$ Hệ phương trình $(\\mathrm{I})$ có thể viết gọn dưới dạng ma trận: $AX = B$. <strong>Ma trận hệ số mở rộng</strong> của hệ là: $$(A \\mid B) = \\left(\\begin{array}{cccc|c} a_{11} & a_{12} & \\dots & a_{1n} & b_1 \\\\ a_{21} & a_{22} & \\dots & a_{2n} & b_2 \\\\ \\vdots & \\vdots & \\ddots & \\vdots & \\vdots \\\\ a_{m1} & a_{m2} & \\dots & a_{mn} & b_m \\end{array}\\right).$$"
+        },
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Mục I.1",
+          "tieuDe": "Hai trường hợp riêng: hệ thuần nhất và hệ Cramer",
+          "noiDung": "1. Nếu $b_i = 0$ với mọi $i = \\overline{1, m}$ thì hệ $(\\mathrm{I})$ gọi là <strong>hệ phương trình tuyến tính thuần nhất</strong> ($AX = 0$).<br>2. Nếu $m = n$ và $D = \\det A \\ne 0$ thì hệ $(\\mathrm{I})$ gọi là <strong>hệ phương trình tuyến tính Cramer</strong>."
+        }
+      ],
+      "congThuc": [
+        "C2-1"
+      ],
+      "viDu": [],
+      "baiTap": []
+    },
+    {
+      "ma": "2.2",
+      "ten": "Định lý Kronecker – Capelli",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Mục I.2",
+          "tieuDe": "Nghiệm của hệ phương trình tuyến tính",
+          "noiDung": "Nghiệm của hệ $(\\mathrm{I})$ là bộ $C = [c_1 \\; c_2 \\; \\dots \\; c_n]^\\mathsf{T}$ sao cho $A \\cdot C = B$. Quá trình đi tìm tập nghiệm của hệ phương trình tuyến tính gọi là <strong>giải hệ phương trình tuyến tính</strong>."
+        },
+        {
+          "loai": "dinhLy",
+          "soHieu": "Định lý 2.1",
+          "tieuDe": "Kronecker – Capelli",
+          "noiDung": "Hệ phương trình tuyến tính $(\\mathrm{I})$ có nghiệm khi và chỉ khi hạng của ma trận $A$ bằng hạng của ma trận hệ số mở rộng, tức là $\\rho(A) = \\rho(A \\mid B)$. Hơn nữa:<br>i) $\\rho(A) = \\rho(A \\mid B) = n$: hệ $(\\mathrm{I})$ có <strong>nghiệm duy nhất</strong>.<br>ii) $\\rho(A) = \\rho(A \\mid B) = r < n$: hệ $(\\mathrm{I})$ có <strong>vô số nghiệm</strong> phụ thuộc $(n - r)$ tham số.<br>iii) $\\rho(A) < \\rho(A \\mid B)$: hệ $(\\mathrm{I})$ <strong>vô nghiệm</strong>."
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Hệ thuần nhất luôn có nghiệm",
+          "noiDung": "Từ Định lý 2.1 ta có: nếu hệ $(\\mathrm{I})$ là hệ phương trình tuyến tính thuần nhất (tức là $B$ là ma trận không), thì ta luôn có $\\rho(A) = \\rho(A \\mid B)$ nên hệ phương trình tuyến tính thuần nhất luôn có nghiệm (ít nhất có nghiệm tầm thường $x_1 = x_2 = \\dots = x_n = 0$)."
+        }
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-2"
+      ],
+      "viDu": [],
+      "baiTap": []
+    },
+    {
+      "ma": "2.3",
+      "ten": "Giải bằng Cramer, ma trận nghịch đảo, Gauss",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "dinhNghia",
+          "soHieu": "Mục II.1.1",
+          "tieuDe": "Hệ phương trình tuyến tính Cramer",
+          "noiDung": "Hệ phương trình Cramer là một hệ gồm $n$ phương trình, $n$ ẩn có dạng: $$\\begin{cases} a_{11}x_1 + a_{12}x_2 + \\dots + a_{1n}x_n = b_1 \\\\ a_{21}x_1 + a_{22}x_2 + \\dots + a_{2n}x_n = b_2 \\\\ \\dotfill \\\\ a_{n1}x_1 + a_{n2}x_2 + \\dots + a_{nn}x_n = b_n \\end{cases} \\quad (\\mathrm{II})$$ và định thức của ma trận hệ số thỏa mãn: $$D = \\begin{vmatrix} a_{11} & a_{12} & \\dots & a_{1n} \\\\ a_{21} & a_{22} & \\dots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} & a_{n2} & \\dots & a_{nn} \\end{vmatrix} \\ne 0.$$"
+        },
+        {
+          "loai": "dinhLy",
+          "soHieu": "Định lý 2.2",
+          "tieuDe": "Quy tắc Cramer (Cách 1)",
+          "noiDung": "Hệ Cramer $(\\mathrm{II})$ có một nghiệm duy nhất $(x_1, x_2, \\dots, x_n)$, với $$x_k = \\frac{D_k}{D}; \\quad k = 1, 2, \\dots, n,$$ trong đó $D_k$ là định thức thu được từ định thức $D$ bằng cách thay cột $k$ bằng cột các hạng tử tự do $B = [b_1 \\; b_2 \\; \\dots \\; b_n]^\\mathsf{T}$.<br><strong>Tóm tắt ý chứng minh:</strong> Giả sử $(x_1, \\dots, x_n)$ là nghiệm. Với mỗi $j = \\overline{1, n}$, nhân phương trình thứ $i$ với phần bù đại số $A_{ij}$ ($i = \\overline{1, n}$) rồi cộng vế theo vế; nhờ tính chất $\\sum_{i=1}^{n} a_{ik} A_{ij} = 0$ khi $k \\ne j$ và bằng $D$ khi $k = j$, ta thu được $D x_j = D_j$, suy ra $x_j = D_j / D$. Ngược lại, thay $x_j = D_j / D$ vào vế trái phương trình thứ $k$ và khai triển $D_j = \\sum_{i=1}^{n} b_i A_{ij}$ theo cột $j$, nhờ $\\sum_{j=1}^{n} a_{kj} A_{ij} = 0$ khi $i \\ne k$ và bằng $D$ khi $i = k$, ta thu được $\\frac{b_k D}{D} = b_k$."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.1.2 — Cách 2",
+          "tieuDe": "Phương pháp biến đổi (Phương pháp Gauss)",
+          "noiDung": "Phương pháp Gauss giải được hệ phương trình tuyến tính bất kỳ, đặc biệt khi số phương trình khác số ẩn hoặc $\\det A = 0$. Gồm 2 bước:<br><strong>Bước 1:</strong> Lập ma trận hệ số mở rộng $(A \\mid B)$.<br><strong>Bước 2:</strong> Dùng các phép biến đổi sơ cấp hàng đưa ma trận mở rộng về dạng bậc thang $(A' \\mid B')$, trong đó $A'$ là ma trận bậc thang. Dựa vào Định lý 2.1 (Kronecker – Capelli) để kết luận nghiệm."
+        },
+        {
+          "loai": "chuY",
+          "soHieu": "Chú ý",
+          "tieuDe": "Ba phép biến đổi sơ cấp tương đương",
+          "noiDung": "Nghiệm của hệ phương trình không thay đổi khi thực hiện ba phép biến đổi sơ cấp sau trên phương trình (tương ứng trên hàng của ma trận $(A \\mid B)$):<br>1. Đổi chỗ hai phương trình (hai hàng $h_i \\leftrightarrow h_j$).<br>2. Nhân hai vế của một phương trình (một hàng) với cùng một số thực khác $0$.<br>3. Cộng vào một phương trình (một hàng) một tổ hợp tuyến tính của các phương trình (hàng) khác.<br>Sau khi đưa về dạng tam giác trên (hoặc bậc thang), dùng phép thế ngược để tính dần các ẩn."
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.1.2 — Cách 3",
+          "tieuDe": "Phương pháp dùng ma trận nghịch đảo",
+          "noiDung": "Viết hệ phương trình $(\\mathrm{II})$ dưới dạng ma trận $AX = B$, trong đó $A$ là ma trận hệ số, $X$ là ma trận cột các ẩn và $B$ là ma trận cột các hệ số tự do. Nếu $\\det A \\ne 0$ thì $A$ khả nghịch và nghiệm duy nhất của hệ là: $$X = A^{-1}B.$$"
+        },
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.2",
+          "tieuDe": "Giải hệ phương trình tuyến tính tổng quát $AX = B$",
+          "noiDung": "Với hệ bất kỳ $AX = B$, ta biến đổi sơ cấp theo hàng đưa $(A \\mid B)$ về dạng bậc thang rồi áp dụng Định lý 2.1:<br>• Nếu $\\rho(A \\mid B) \\ne \\rho(A)$: hệ <strong>vô nghiệm</strong> (xuất hiện ít nhất một hàng mà mọi hệ số ẩn $a'_{ij} = 0$ nhưng hệ số tự do $b'_i \\ne 0$).<br>• Nếu $\\rho(A \\mid B) = \\rho(A) = r \\le n$: hệ tương đương với $r$ phương trình, $n$ ẩn. Ta giữ lại ở vế trái $r$ ẩn có ma trận hệ số tam giác với định thức khác $0$, chuyển $n - r$ ẩn còn lại sang vế phải và gán cho mỗi ẩn này một tham số thực. Sau đó dùng phép thế ngược để biểu diễn nghiệm tổng quát phụ thuộc $n - r$ tham số."
+        }
+      ],
+      "congThuc": [
+        "C2-3",
+        "C2-4",
+        "C2-5"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 2.1",
+          "de": "Giải hệ phương trình bằng quy tắc Cramer: $$\\begin{cases} x_1 + x_2 + x_3 = 1 \\\\ 2x_1 - 6x_2 - x_3 = 0 \\\\ 3x_1 + 4x_2 + 2x_3 = 0 \\end{cases}$$",
+          "loiGiai": [
+            {
+              "buoc": "Lập ma trận hệ số $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 2 & -6 & -1 \\\\ 3 & 4 & 2 \\end{pmatrix}$ và ma trận cột tự do $B = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}$. Tính $D = \\det A$ theo quy tắc Sarrus: $$D = 1(-6)(2) + 1(-1)(3) + 1(2)(4) - 1(-6)(3) - 1(2)(2) - 1(-1)(4) = -12 - 3 + 8 + 18 - 4 + 4 = 11.$$",
+              "lyDo": "Vì $D = 11 \\ne 0$ nên đây là hệ Cramer, có nghiệm duy nhất xác định bởi quy tắc Cramer.",
+              "dung": [
+                "C1-3",
+                "C2-3"
+              ]
+            },
+            {
+              "buoc": "Thay cột $1$ của $D$ bằng cột $B$ để tính $D_1$, khai triển theo cột $1$: $$D_1 = \\begin{vmatrix} 1 & 1 & 1 \\\\ 0 & -6 & -1 \\\\ 0 & 4 & 2 \\end{vmatrix} = 1 \\cdot (-1)^{1+1} \\begin{vmatrix} -6 & -1 \\\\ 4 & 2 \\end{vmatrix} = (-6)(2) - (-1)(4) = -12 + 4 = -8.$$",
+              "lyDo": "Cột $1$ có hai phần tử bằng $0$ nên khai triển Laplace theo cột $1$ cho phép tính nhanh $D_1$.",
+              "dung": [
+                "C1-5",
+                "C1-2",
+                "C2-3"
+              ]
+            },
+            {
+              "buoc": "Thay cột $2$ của $D$ bằng cột $B$ để tính $D_2$, khai triển theo cột $2$: $$D_2 = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & 0 & -1 \\\\ 3 & 0 & 2 \\end{vmatrix} = 1 \\cdot (-1)^{1+2} \\begin{vmatrix} 2 & -1 \\\\ 3 & 2 \\end{vmatrix} = -(4 - (-3)) = -7.$$",
+              "lyDo": "Áp dụng khai triển Laplace theo cột $2$ để tính định thức phụ thuộc $x_2$; dấu phần bù đại số tại vị trí $(1, 2)$ là $(-1)^{1+2} = -1$.",
+              "dung": [
+                "C1-4",
+                "C1-5",
+                "C1-2"
+              ]
+            },
+            {
+              "buoc": "Thay cột $3$ của $D$ bằng cột $B$ để tính $D_3$, khai triển theo cột $3$: $$D_3 = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & -6 & 0 \\\\ 3 & 4 & 0 \\end{vmatrix} = 1 \\cdot (-1)^{1+3} \\begin{vmatrix} 2 & -6 \\\\ 3 & 4 \\end{vmatrix} = 8 - (-18) = 26.$$",
+              "lyDo": "Khai triển Laplace theo cột $3$ để tính định thức phụ thuộc $x_3$; dấu phần bù đại số tại vị trí $(1, 3)$ là $(-1)^{1+3} = 1$.",
+              "dung": [
+                "C1-4",
+                "C1-5",
+                "C1-2"
+              ]
+            },
+            {
+              "buoc": "Tính nghiệm duy nhất: $$x_1 = \\frac{D_1}{D} = -\\frac{8}{11}, \\quad x_2 = \\frac{D_2}{D} = -\\frac{7}{11}, \\quad x_3 = \\frac{D_3}{D} = \\frac{26}{11}.$$",
+              "lyDo": "Áp dụng công thức $x_k = D_k / D$ của Định lý 2.2 (Cramer). Kiểm tra lại phương trình thứ nhất: $-\\frac{8}{11} - \\frac{7}{11} + \\frac{26}{11} = \\frac{11}{11} = 1$.",
+              "dung": [
+                "C2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 2.2",
+          "de": "Giải lại hệ phương trình ở Ví dụ 2.1 bằng phương pháp Gauss: $$\\begin{cases} x_1 + x_2 + x_3 = 1 \\\\ 2x_1 - 6x_2 - x_3 = 0 \\\\ 3x_1 + 4x_2 + 2x_3 = 0 \\end{cases}$$",
+          "loiGiai": [
+            {
+              "buoc": "Lập ma trận mở rộng và khử ẩn $x_1$ ở hàng $2$, hàng $3$ bằng $h_2 \\to h_2 - 2h_1$, $h_3 \\to h_3 - 3h_1$: $$(A \\mid B) = \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 2 & -6 & -1 & 0 \\\\ 3 & 4 & 2 & 0 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & -8 & -3 & -2 \\\\ 0 & 1 & -1 & -3 \\end{array}\\right).$$",
+              "lyDo": "Các phép cộng bội một hàng vào hàng khác là biến đổi sơ cấp không làm thay đổi tập nghiệm của hệ.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_3 \\to 8h_3 + h_2$ và đổi dấu hàng $2$ ($h_2 \\to -h_2$) để đưa về ma trận bậc thang: $$\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & -8 & -3 & -2 \\\\ 0 & 1 & -1 & -3 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 8 & 3 & 2 \\\\ 0 & 0 & -11 & -26 \\end{array}\\right).$$",
+              "lyDo": "Nhân hàng $3$ với $8$ rồi cộng hàng $2$ giúp khử phần tử cột $2$ ở hàng $3$ mà không phát sinh phân số.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Từ ma trận bậc thang, ta có $\\rho(A) = \\rho(A \\mid B) = 3$ bằng số ẩn $n = 3$, nên hệ có nghiệm duy nhất. Viết lại hệ tương đương và thế ngược: $$-11x_3 = -26 \\implies x_3 = \\frac{26}{11},$$ $$8x_2 + 3 \\cdot \\frac{26}{11} = 2 \\implies x_2 = \\frac{1}{8}\\left(2 - \\frac{78}{11}\\right) = -\\frac{7}{11},$$ $$x_1 = 1 - x_2 - x_3 = 1 + \\frac{7}{11} - \\frac{26}{11} = -\\frac{8}{11}.$$",
+              "lyDo": "Áp dụng Định lý 2.1 kết luận nghiệm duy nhất và dùng phép thế ngược tính lần lượt $x_3, x_2, x_1$. Kết quả trùng khớp với Ví dụ 2.1.",
+              "dung": [
+                "C2-1",
+                "C2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 2.3",
+          "de": "Cho hệ phương trình: $$\\begin{cases} (a + 1)x_1 + x_2 + x_3 = 1 \\\\ x_1 + (a + 1)x_2 + x_3 = 2 \\\\ x_1 + x_2 + (a + 1)x_3 = 3 \\end{cases} \\quad (\\mathrm{I})$$ Với giá trị nào của $a$ thì hệ $(\\mathrm{I})$ là hệ Cramer? Giải hệ $(\\mathrm{I})$ với $a$ tìm được.",
+          "loiGiai": [
+            {
+              "buoc": "Tính định thức ma trận hệ số $D$ bằng cách cộng cột $2$ và cột $3$ vào cột $1$ ($c_1 \\to c_1 + c_2 + c_3$), rút nhân tử chung $(a + 3)$, rồi trừ hàng $1$ cho hàng $2$ và hàng $3$: $$D = \\begin{vmatrix} a+1 & 1 & 1 \\\\ 1 & a+1 & 1 \\\\ 1 & 1 & a+1 \\end{vmatrix} = (a + 3) \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & a+1 & 1 \\\\ 1 & 1 & a+1 \\end{vmatrix} = (a + 3) \\begin{vmatrix} 1 & 1 & 1 \\\\ 0 & a & 0 \\\\ 0 & 0 & a \\end{vmatrix} = a^2(a + 3).$$",
+              "lyDo": "Biến đổi định thức về dạng ma trận tam giác trên giúp tính nhanh tích các phần tử trên đường chéo chính mà không cần khai triển dài dòng.",
+              "dung": [
+                "C1-8",
+                "C1-5"
+              ]
+            },
+            {
+              "buoc": "Điều kiện để hệ $(\\mathrm{I})$ là hệ Cramer: $$D = a^2(a + 3) \\ne 0 \\iff a \\ne 0 \\text{ và } a \\ne -3.$$",
+              "lyDo": "Theo định nghĩa, hệ vuông là hệ Cramer khi và chỉ khi định thức của ma trận hệ số khác $0$.",
+              "dung": [
+                "C2-3",
+                "N-DS-7"
+              ]
+            },
+            {
+              "buoc": "Với $a \\ne 0$ và $a \\ne -3$, tính $D_1$ bằng cách thay cột $1$ bởi $(1, 2, 3)^\\mathsf{T}$, rồi biến đổi $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 - h_1$: $$D_1 = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & a+1 & 1 \\\\ 3 & 1 & a+1 \\end{vmatrix} = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & a & 0 \\\\ 2 & 0 & a \\end{vmatrix} = a^2 - 2a - a = a(a - 3).$$",
+              "lyDo": "Khai triển theo quy tắc Sarrus trên định thức đã rút gọn: $1 \\cdot a \\cdot a + 1 \\cdot 0 \\cdot 2 + 1 \\cdot 1 \\cdot 0 - 1 \\cdot a \\cdot 2 - 1 \\cdot 1 \\cdot a - 0 = a^2 - 3a = a(a - 3)$.",
+              "dung": [
+                "C1-8",
+                "C1-3"
+              ]
+            },
+            {
+              "buoc": "Tính $D_2$ bằng cách thay cột $2$ bởi $(1, 2, 3)^\\mathsf{T}$, biến đổi $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 - h_1$, sau đó $h_3 \\to h_3 - 2h_2$: $$D_2 = \\begin{vmatrix} a+1 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 3 & a+1 \\end{vmatrix} = \\begin{vmatrix} a+1 & 1 & 1 \\\\ -a & 1 & 0 \\\\ -a & 2 & a \\end{vmatrix} = \\begin{vmatrix} a+1 & 1 & 1 \\\\ -a & 1 & 0 \\\\ a & 0 & a \\end{vmatrix}.$$ Khai triển Laplace theo hàng $2$: $$D_2 = (-1)^{2+1}(-a)\\begin{vmatrix} 1 & 1 \\\\ 0 & a \\end{vmatrix} + (-1)^{2+2} \\cdot 1 \\cdot \\begin{vmatrix} a+1 & 1 \\\\ a & a \\end{vmatrix} = a^2 + a(a+1) - a = 2a^2.$$",
+              "lyDo": "Dùng phép trừ hàng giữ nguyên giá trị định thức rồi khai triển Laplace theo hàng $2$ (có một phần tử bằng $0$) tránh nhầm dấu.",
+              "dung": [
+                "C1-8",
+                "C1-5",
+                "C1-2"
+              ]
+            },
+            {
+              "buoc": "Tính $D_3$ bằng cách thay cột $3$ bởi $(1, 2, 3)^\\mathsf{T}$, biến đổi $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 - h_1$: $$D_3 = \\begin{vmatrix} a+1 & 1 & 1 \\\\ 1 & a+1 & 2 \\\\ 1 & 1 & 3 \\end{vmatrix} = \\begin{vmatrix} a+1 & 1 & 1 \\\\ -a & a & 1 \\\\ -a & 0 & 2 \\end{vmatrix}.$$ Khai triển theo hàng $3$: $$D_3 = (-a)(-1)^{3+1}\\begin{vmatrix} 1 & 1 \\\\ a & 1 \\end{vmatrix} + 2(-1)^{3+3}\\begin{vmatrix} a+1 & 1 \\\\ -a & a \\end{vmatrix} = -a(1 - a) + 2(a^2 + a + a) = 3a^2 + 3a = 3a(a + 1).$$",
+              "lyDo": "Biến đổi hàng $3$ có số $0$ rồi khai triển Laplace theo hàng $3$ cho kết quả chính xác dạng nhân tử.",
+              "dung": [
+                "C1-8",
+                "C1-5",
+                "C1-2"
+              ]
+            },
+            {
+              "buoc": "Áp dụng công thức Cramer và rút gọn nhân tử $a$ (do $a \\ne 0$): $$x_1 = \\frac{D_1}{D} = \\frac{a(a - 3)}{a^2(a + 3)} = \\frac{a - 3}{a(a + 3)}, \\quad x_2 = \\frac{D_2}{D} = \\frac{2a^2}{a^2(a + 3)} = \\frac{2}{a + 3}, \\quad x_3 = \\frac{D_3}{D} = \\frac{3a(a + 1)}{a^2(a + 3)} = \\frac{3(a + 1)}{a(a + 3)}.$$",
+              "lyDo": "Theo Định lý 2.2, khi $a \\ne 0$ và $a \\ne -3$ ta được phép chia cho $D = a^2(a + 3)$ và giản ước $a$.",
+              "dung": [
+                "C2-3",
+                "N-DS-7"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 2.4",
+          "de": "Giải hệ phương trình bằng phương pháp ma trận nghịch đảo: $$\\begin{cases} x_1 + 3x_2 + 2x_3 = 1 \\\\ x_1 + 4x_2 + 2x_3 = -2 \\\\ x_1 + 3x_2 + 3x_3 = 5 \\end{cases} \\quad (\\mathrm{I})$$",
+          "loiGiai": [
+            {
+              "buoc": "Viết hệ dưới dạng ma trận $AX = B$: $$\\begin{pmatrix} 1 & 3 & 2 \\\\ 1 & 4 & 2 \\\\ 1 & 3 & 3 \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ -2 \\\\ 5 \\end{pmatrix}.$$",
+              "lyDo": "Chuyển sang phương trình ma trận để áp dụng công thức $X = A^{-1}B$ khi $\\det A \\ne 0$.",
+              "dung": [
+                "C2-4"
+              ]
+            },
+            {
+              "buoc": "Tính định thức $\\det A$ bằng phép biến đổi $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 - h_1$: $$\\det A = \\begin{vmatrix} 1 & 3 & 2 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{vmatrix} = 1 \\ne 0.$$",
+              "lyDo": "Ma trận tam giác trên có định thức bằng tích các phần tử đường chéo chính. Vì $\\det A = 1 \\ne 0$ nên $A$ khả nghịch.",
+              "dung": [
+                "C1-8",
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Tìm ma trận nghịch đảo $A^{-1}$ (đã tính ở Ví dụ 1.12 bằng phương pháp phụ hợp hoặc Gauss–Jordan): tính $9$ phần bù đại số $A_{11} = 6$, $A_{12} = -1$, $A_{13} = -1$, $A_{21} = -3$, $A_{22} = 1$, $A_{23} = 0$, $A_{31} = -2$, $A_{32} = 0$, $A_{33} = 1$, lấy chuyển vị rồi chia cho $\\det A = 1$: $$A^{-1} = \\begin{pmatrix} 6 & -3 & -2 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{pmatrix}.$$",
+              "lyDo": "Áp dụng công thức $A^{-1} = \\frac{1}{\\det A}(A_{ij})^\\mathsf{T}$.",
+              "dung": [
+                "C1-4",
+                "C1-6"
+              ]
+            },
+            {
+              "buoc": "Nhân $A^{-1}$ với $B$: $$\\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix} = \\begin{pmatrix} 6 & -3 & -2 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ -2 \\\\ 5 \\end{pmatrix} = \\begin{pmatrix} 6(1) + (-3)(-2) + (-2)(5) \\\\ (-1)(1) + 1(-2) + 0(5) \\\\ (-1)(1) + 0(-2) + 1(5) \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ -3 \\\\ 4 \\end{pmatrix}.$$ Vậy nghiệm duy nhất là $(x_1, x_2, x_3) = (2, -3, 4)$.",
+              "lyDo": "Áp dụng công thức nghiệm $X = A^{-1}B$ và quy tắc nhân hai ma trận.",
+              "dung": [
+                "C2-4",
+                "C1-1"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 2.5",
+          "de": "Giải hệ phương trình: $$\\begin{cases} x_1 + x_2 - x_3 = 1 \\\\ 2x_1 + x_2 + 3x_3 = 2 \\end{cases}$$",
+          "loiGiai": [
+            {
+              "buoc": "Lập ma trận mở rộng và thực hiện $h_2 \\to h_2 - 2h_1$: $$(A \\mid B) = \\left(\\begin{array}{ccc|c} 1 & 1 & -1 & 1 \\\\ 2 & 1 & 3 & 2 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 1 & -1 & 1 \\\\ 0 & -1 & 5 & 0 \\end{array}\\right).$$",
+              "lyDo": "Khử ẩn $x_1$ ở phương trình thứ hai để đưa ma trận mở rộng về dạng bậc thang.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_1 \\to h_1 + h_2$ rồi $h_2 \\to -h_2$: $$\\left(\\begin{array}{ccc|c} 1 & 1 & -1 & 1 \\\\ 0 & -1 & 5 & 0 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 0 & 4 & 1 \\\\ 0 & 1 & -5 & 0 \\end{array}\\right).$$",
+              "lyDo": "Khử hệ số của $x_2$ ở hàng $1$ và chuẩn hóa hệ số chính của $x_2$ ở hàng $2$ thành $1$ để đọc nghiệm trực tiếp.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Ta có $\\rho(A) = \\rho(A \\mid B) = 2 < 3$ (số ẩn $n = 3$), nên hệ có vô số nghiệm phụ thuộc $3 - 2 = 1$ tham số. Chuyển $x_3$ sang vế phải và đặt $x_3 = t \\in \\mathbb{R}$: $$\\begin{cases} x_1 + 4x_3 = 1 \\\\ x_2 - 5x_3 = 0 \\end{cases} \\iff \\begin{cases} x_1 = 1 - 4t \\\\ x_2 = 5t \\\\ x_3 = t \\end{cases}, \\quad t \\in \\mathbb{R}.$$",
+              "lyDo": "Áp dụng Định lý 2.1 để xác định số tham số tự do bằng $n - r = 1$ và giải hai ẩn chính $x_1, x_2$ theo tham số $t$.",
+              "dung": [
+                "C2-1",
+                "C2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 2.6",
+          "de": "Giải hệ phương trình: $$\\begin{cases} x_1 + 3x_2 + 5x_3 + 4x_4 = 1 \\\\ 4x_1 + 11x_2 - 3x_3 - x_4 = -2 \\\\ 3x_1 + 7x_2 + 7x_3 + 8x_4 = 4 \\end{cases} \\quad (\\mathrm{II})$$",
+          "loiGiai": [
+            {
+              "buoc": "Lập ma trận mở rộng và thực hiện $h_2 \\to h_2 - 4h_1$, $h_3 \\to h_3 - 3h_1$: $$(A \\mid B) = \\left(\\begin{array}{cccc|c} 1 & 3 & 5 & 4 & 1 \\\\ 4 & 11 & -3 & -1 & -2 \\\\ 3 & 7 & 7 & 8 & 4 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{cccc|c} 1 & 3 & 5 & 4 & 1 \\\\ 0 & -1 & -23 & -17 & -6 \\\\ 0 & -2 & -8 & -4 & 1 \\end{array}\\right).$$",
+              "lyDo": "Khử ẩn $x_1$ ở hàng $2$ và hàng $3$ bằng biến đổi sơ cấp hàng.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_3 \\to h_3 - 2h_2$, sau đó $h_2 \\to -h_2$: $$\\left(\\begin{array}{cccc|c} 1 & 3 & 5 & 4 & 1 \\\\ 0 & -1 & -23 & -17 & -6 \\\\ 0 & -2 & -8 & -4 & 1 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{cccc|c} 1 & 3 & 5 & 4 & 1 \\\\ 0 & 1 & 23 & 17 & 6 \\\\ 0 & 0 & 38 & 30 & 13 \\end{array}\\right).$$",
+              "lyDo": "Hoàn tất việc đưa $(A \\mid B)$ về dạng ma trận bậc thang; phép đổi dấu $h_2$ làm hệ số chính ở hàng $2$ bằng $1$.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Ma trận bậc thang có $3$ hàng khác $0$ nên $\\rho(A) = \\rho(A \\mid B) = 3 < 4$ (số ẩn $n = 4$). Hệ có vô số nghiệm phụ thuộc $4 - 3 = 1$ tham số. Đặt ẩn tự do $x_4 = t$ ($t \\in \\mathbb{R}$) và viết hệ bậc thang tương đương: $$\\begin{cases} x_1 + 3x_2 + 5x_3 = 1 - 4t \\\\ x_2 + 23x_3 = 6 - 17t \\\\ 38x_3 = 13 - 30t \\end{cases}$$",
+              "lyDo": "Theo Định lý 2.1, giữ lại $3$ ẩn chính $x_1, x_2, x_3$ có ma trận hệ số tam giác với định thức $1 \\cdot 1 \\cdot 38 = 38 \\ne 0$ ở vế trái và chuyển $x_4$ sang vế phải.",
+              "dung": [
+                "C2-1",
+                "C2-2"
+              ]
+            },
+            {
+              "buoc": "Thế ngược từ phương trình cuối lên đầu:<br>• $x_3 = \\dfrac{13 - 30t}{38}$.<br>• $x_2 = 6 - 17t - 23 \\cdot \\dfrac{13 - 30t}{38} = \\dfrac{228 - 646t - 299 + 690t}{38} = \\dfrac{-71 + 44t}{38}$.<br>• $x_1 = 1 - 4t - 3 \\cdot \\dfrac{-71 + 44t}{38} - 5 \\cdot \\dfrac{13 - 30t}{38} = \\dfrac{38 - 152t + 213 - 132t - 65 + 150t}{38} = \\dfrac{186 - 134t}{38} = \\dfrac{93 - 67t}{19}$.<br>Vậy $(x_1, x_2, x_3, x_4) = \\left(\\dfrac{93 - 67t}{19},\\; \\dfrac{-71 + 44t}{38},\\; \\dfrac{13 - 30t}{38},\\; t\\right)$, $t \\in \\mathbb{R}$.",
+              "lyDo": "Quy đồng mẫu số $38$ để tính chính xác từng ẩn; dạng $\\frac{186 - 134t}{38}$ trong GT rút gọn chia cả tử và mẫu cho $2$ thành $\\frac{93 - 67t}{19}$.",
+              "dung": [
+                "C2-2",
+                "N-DS-7"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "II-1.a",
+        "II-1.b",
+        "II-1.c",
+        "II-2.a",
+        "II-2.b",
+        "II-2.c",
+        "II-4.a",
+        "II-4.b"
+      ]
+    },
+    {
+      "ma": "2.4",
+      "ten": "Giải và biện luận",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "lyThuyet": [
+        {
+          "loai": "vanBan",
+          "soHieu": "Mục II.3",
+          "tieuDe": "Nguyên tắc giải và biện luận hệ phương trình tuyến tính chứa tham số",
+          "noiDung": "Khi ma trận hệ số mở rộng $(A \\mid B)$ chứa tham số, hạng của $A$ và hạng của $(A \\mid B)$ phụ thuộc vào giá trị của tham số, do đó cần xét đầy đủ mọi trường hợp để kết luận theo Định lý 2.1 (Kronecker – Capelli). Có hai cách tiếp cận chính:<br>1. <strong>Phương pháp Gauss (dùng cho mọi hệ):</strong> Biến đổi sơ cấp hàng đưa $(A \\mid B)$ về dạng bậc thang (ưu tiên đưa các hàng không chứa tham số ở vị trí chốt lên trên để tránh chia cho biểu thức có thể bằng $0$). So sánh $\\rho(A)$ và $\\rho(A \\mid B)$ trong từng trường hợp của tham số.<br>2. <strong>Phương pháp định thức (dùng cho hệ vuông $n$ phương trình, $n$ ẩn):</strong> Tính $D = \\det A$. Xét $D \\ne 0$ (hệ Cramer, có nghiệm duy nhất $x_k = D_k / D$). Sau đó lần lượt thay từng giá trị tham số làm $D = 0$ trực tiếp vào hệ phương trình gốc và giải bằng phương pháp Gauss (hoặc biến đổi đại số) để kết luận vô nghiệm hay vô số nghiệm."
+        }
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-5"
+      ],
+      "viDu": [
+        {
+          "soHieu": "Ví dụ 2.7",
+          "de": "Giải và biện luận hệ phương trình sau theo tham số $m$: $$\\begin{cases} x_1 + x_2 + 2x_3 - x_5 = 1 \\\\ x_1 + 2x_2 + x_4 + x_5 = 0 \\\\ x_2 - x_3 - 2x_4 + 2x_5 = -1 \\\\ x_1 + x_2 + 6x_4 - x_5 = m \\end{cases} \\quad (\\mathrm{I})$$",
+          "loiGiai": [
+            {
+              "buoc": "Lập ma trận hệ số mở rộng $(A \\mid B)$ và thực hiện $h_2 \\to h_2 - h_1$, $h_4 \\to h_4 - h_1$: $$(A \\mid B) = \\left(\\begin{array}{ccccc|c} 1 & 1 & 2 & 0 & -1 & 1 \\\\ 1 & 2 & 0 & 1 & 1 & 0 \\\\ 0 & 1 & -1 & -2 & 2 & -1 \\\\ 1 & 1 & 0 & 6 & -1 & m \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccccc|c} 1 & 1 & 2 & 0 & -1 & 1 \\\\ 0 & 1 & -2 & 1 & 2 & -1 \\\\ 0 & 1 & -1 & -2 & 2 & -1 \\\\ 0 & 0 & -2 & 6 & 0 & m - 1 \\end{array}\\right).$$",
+              "lyDo": "Khử ẩn $x_1$ ở tất cả các hàng dưới hàng $1$ bằng biến đổi sơ cấp hàng.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Thực hiện $h_3 \\to h_3 - h_2$: $$\\left(\\begin{array}{ccccc|c} 1 & 1 & 2 & 0 & -1 & 1 \\\\ 0 & 1 & -2 & 1 & 2 & -1 \\\\ 0 & 0 & 1 & -3 & 0 & 0 \\\\ 0 & 0 & -2 & 6 & 0 & m - 1 \\end{array}\\right).$$ Sau đó thực hiện $h_4 \\to h_4 + 2h_3$: $$\\left(\\begin{array}{ccccc|c} 1 & 1 & 2 & 0 & -1 & 1 \\\\ 0 & 1 & -2 & 1 & 2 & -1 \\\\ 0 & 0 & 1 & -3 & 0 & 0 \\\\ 0 & 0 & 0 & 0 & 0 & m - 1 \\end{array}\\right).$$",
+              "lyDo": "Đưa ma trận mở rộng về dạng bậc thang hoàn chỉnh để so sánh $\\rho(A)$ và $\\rho(A \\mid B)$ theo tham số $m$.",
+              "dung": [
+                "C2-5"
+              ]
+            },
+            {
+              "buoc": "Trường hợp 1: $m - 1 \\ne 0 \\iff m \\ne 1$. Khi đó ma trận hệ số có $3$ hàng khác $0$, còn ma trận mở rộng có $4$ hàng khác $0$: $\\rho(A) = 3 < 4 = \\rho(A \\mid B)$. Vậy hệ $(\\mathrm{I})$ vô nghiệm.",
+              "lyDo": "Áp dụng Định lý 2.1, trường hợp iii): khi $\\rho(A) < \\rho(A \\mid B)$ thì hệ phương trình vô nghiệm.",
+              "dung": [
+                "C2-1",
+                "C1-7"
+              ]
+            },
+            {
+              "buoc": "Trường hợp 2: $m - 1 = 0 \\iff m = 1$. Khi đó hàng $4$ toàn số $0$, nên $\\rho(A) = \\rho(A \\mid B) = 3 < 5$ (số ẩn $n = 5$). Hệ có vô số nghiệm phụ thuộc $5 - 3 = 2$ tham số. Đặt $x_4 = a$, $x_5 = b$ ($a, b \\in \\mathbb{R}$) và giải hệ bậc thang: $$\\begin{cases} x_1 + x_2 + 2x_3 = 1 + b \\\\ x_2 - 2x_3 = -1 - a - 2b \\\\ x_3 = 3a \\end{cases}$$",
+              "lyDo": "Giữ lại $3$ ẩn chính $x_1, x_2, x_3$ có ma trận hệ số tam giác trên (định thức bằng $1 \\ne 0$) và chuyển $2$ ẩn tự do $x_4, x_5$ sang vế phải.",
+              "dung": [
+                "C2-1",
+                "C2-2"
+              ]
+            },
+            {
+              "buoc": "Thế ngược từ phương trình cuối lên đầu:<br>• $x_3 = 3a$.<br>• $x_2 = -1 - a - 2b + 2(3a) = -1 + 5a - 2b$.<br>• $x_1 = 1 + b - (-1 + 5a - 2b) - 2(3a) = 2 - 11a + 3b$.<br>Vậy với $m = 1$, nghiệm tổng quát là $(x_1, x_2, x_3, x_4, x_5) = (2 - 11a + 3b,\\; -1 + 5a - 2b,\\; 3a,\\; a,\\; b)$, $a, b \\in \\mathbb{R}$.",
+              "lyDo": "Hoàn tất phép thế ngược và kết luận đầy đủ cả hai trường hợp $m \\ne 1$ và $m = 1$.",
+              "dung": [
+                "C2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "soHieu": "Ví dụ 2.8",
+          "de": "Giải và biện luận hệ phương trình theo tham số $a$: $$\\begin{cases} ax_1 + x_2 + x_3 = 1 \\\\ x_1 + ax_2 + x_3 = a \\\\ x_1 + x_2 + ax_3 = a^2 \\end{cases} \\quad (\\mathrm{I})$$",
+          "loiGiai": [
+            {
+              "buoc": "Tính định thức ma trận hệ số $D$: cộng cột $2$ và cột $3$ vào cột $1$, rút nhân tử $(a + 2)$, rồi thực hiện $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 - h_1$: $$D = \\begin{vmatrix} a & 1 & 1 \\\\ 1 & a & 1 \\\\ 1 & 1 & a \\end{vmatrix} = (a + 2) \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & a & 1 \\\\ 1 & 1 & a \\end{vmatrix} = (a + 2) \\begin{vmatrix} 1 & 1 & 1 \\\\ 0 & a - 1 & 0 \\\\ 0 & 0 & a - 1 \\end{vmatrix} = (a - 1)^2(a + 2).$$",
+              "lyDo": "Định thức đưa về dạng ma trận tam giác trên nên bằng tích các phần tử trên đường chéo chính. Nghiệm của $D = 0$ là $a = 1$ và $a = -2$.",
+              "dung": [
+                "C1-8",
+                "C1-5"
+              ]
+            },
+            {
+              "buoc": "Trường hợp 1: $a \\ne 1$ và $a \\ne -2$ (tức là $D \\ne 0$). Hệ $(\\mathrm{I})$ là hệ Cramer nên có nghiệm duy nhất. Ta tính $D_1, D_2, D_3$:<br>• $D_1 = \\begin{vmatrix} 1 & 1 & 1 \\\\ a & a & 1 \\\\ a^2 & 1 & a \\end{vmatrix}$. Trừ cột $1$ cho cột $2$ ($c_2 \\to c_2 - c_1$) và trừ cột $1$ cho cột $3$ ($c_3 \\to c_3 - c_1$): $$D_1 = \\begin{vmatrix} 1 & 0 & 0 \\\\ a & 0 & 1 - a \\\\ a^2 & 1 - a^2 & a - a^2 \\end{vmatrix} = -(1 - a)(1 - a^2) = -(a - 1)^2(a + 1).$$<br>• $D_2 = \\begin{vmatrix} a & 1 & 1 \\\\ 1 & a & 1 \\\\ 1 & a^2 & a \\end{vmatrix}$. Trừ hàng $2$ cho hàng $1$ và trừ hàng $3$ cho hàng $2$ ($h_1 \\to h_1 - h_2$, $h_3 \\to h_3 - h_2$): $$D_2 = \\begin{vmatrix} a - 1 & 1 - a & 0 \\\\ 1 & a & 1 \\\\ 0 & a^2 - a & a - 1 \\end{vmatrix} = (a - 1)^2 \\begin{vmatrix} 1 & -1 & 0 \\\\ 1 & a & 1 \\\\ 0 & a & 1 \\end{vmatrix}.$$ Thực hiện $h_2 \\to h_2 - h_3$: $$D_2 = (a - 1)^2 \\begin{vmatrix} 1 & -1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & a & 1 \\end{vmatrix} = (a - 1)^2 \\cdot 1 = (a - 1)^2.$$<br>• $D_3 = \\begin{vmatrix} a & 1 & 1 \\\\ 1 & a & a \\\\ 1 & 1 & a^2 \\end{vmatrix}$. Trừ cột $2$ cho cột $3$ ($c_3 \\to c_3 - c_2$) rồi khai triển Laplace theo cột $3$: $$D_3 = \\begin{vmatrix} a & 1 & 0 \\\\ 1 & a & 0 \\\\ 1 & 1 & a^2 - 1 \\end{vmatrix} = (a^2 - 1)(-1)^{3+3}\\begin{vmatrix} a & 1 \\\\ 1 & a \\end{vmatrix} = (a^2 - 1)^2 = (a - 1)^2(a + 1)^2.$$",
+              "lyDo": "Dùng phép biến đổi sơ cấp để tạo nhiều số $0$ và tách nhân tử $(a - 1)^2$ ở cả ba định thức $D_1, D_2, D_3$ giúp phép chia cho $D$ gọn và chính xác.",
+              "dung": [
+                "C1-8",
+                "C1-5",
+                "C1-2",
+                "N-DS-1"
+              ]
+            },
+            {
+              "buoc": "Suy ra nghiệm duy nhất khi $a \\ne 1$ và $a \\ne -2$: $$x_1 = \\frac{D_1}{D} = -\\frac{a + 1}{a + 2}, \\quad x_2 = \\frac{D_2}{D} = \\frac{1}{a + 2}, \\quad x_3 = \\frac{D_3}{D} = \\frac{(a + 1)^2}{a + 2}.$$",
+              "lyDo": "Áp dụng quy tắc Cramer $x_k = D_k / D$ và giản ước nhân tử chung $(a - 1)^2 \\ne 0$.",
+              "dung": [
+                "C2-3",
+                "N-DS-7"
+              ]
+            },
+            {
+              "buoc": "Trường hợp 2: $a = 1$. Thay $a = 1$ vào hệ $(\\mathrm{I})$, cả ba phương trình đều trở thành $x_1 + x_2 + x_3 = 1$. Do đó $\\rho(A) = \\rho(A \\mid B) = 1 < 3$, hệ có vô số nghiệm phụ thuộc $2$ tham số: $$(x_1, x_2, x_3) = (1 - x_2 - x_3,\\; x_2,\\; x_3), \\quad x_2, x_3 \\in \\mathbb{R}.$$",
+              "lyDo": "Theo Định lý 2.1, khi $\\rho(A) = \\rho(A \\mid B) = 1 < 3$ ta chọn $x_2, x_3$ làm tham số tự do và biểu diễn $x_1$ theo hai tham số đó.",
+              "dung": [
+                "C2-1",
+                "C2-2"
+              ]
+            },
+            {
+              "buoc": "Trường hợp 3: $a = -2$. Thay $a = -2$ vào hệ $(\\mathrm{I})$ ta được: $$\\begin{cases} -2x_1 + x_2 + x_3 = 1 \\\\ x_1 - 2x_2 + x_3 = -2 \\\\ x_1 + x_2 - 2x_3 = 4 \\end{cases}$$ Cộng cả ba phương trình vế theo vế thu được: $0x_1 + 0x_2 + 0x_3 = 1 - 2 + 4 = 3$ (vô lý). Vậy hệ vô nghiệm.",
+              "lyDo": "Cộng ba phương trình chính là biến đổi sơ cấp $h_3 \\to h_3 + h_1 + h_2$, dẫn đến hàng $(0, 0, 0 \\mid 3)$ nên $\\rho(A) = 2 < 3 = \\rho(A \\mid B)$.",
+              "dung": [
+                "C2-5",
+                "C2-1"
+              ]
+            }
+          ]
+        }
+      ],
+      "baiTap": [
+        "II-3.a",
+        "II-3.b"
+      ]
+    }
+  ],
+  "baiTap": [
+    {
+      "ma": "II-1.a",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình: $$\\begin{cases} x + y + z = 3 \\\\ x - y + z = 7 \\\\ 2x + 3y - z = 0 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-3",
+        "C2-5"
+      ],
+      "goiY": "Có thể tính $D, D_x, D_y, D_z$ theo quy tắc Cramer, hoặc lập ma trận mở rộng $(A \\mid B)$ rồi khử Gauss.",
+      "dapSo": "$(x, y, z) = \\left(\\dfrac{11}{3},\\; -2,\\; \\dfrac{4}{3}\\right)$.",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận mở rộng và khử ẩn $x$ ở hàng $2$, hàng $3$ bằng $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 - 2h_1$: $$(A \\mid B) = \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\\\ 1 & -1 & 1 & 7 \\\\ 2 & 3 & -1 & 0 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\\\ 0 & -2 & 0 & 4 \\\\ 0 & 1 & -3 & -6 \\end{array}\\right).$$",
+          "lyDo": "Dùng phép biến đổi sơ cấp hàng để khử ẩn $x$ dưới đường chéo chính mà không thay đổi tập nghiệm.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to 2h_3 + h_2$ để đưa về dạng bậc thang: $$\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\\\ 0 & -2 & 0 & 4 \\\\ 0 & 1 & -3 & -6 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\\\ 0 & -2 & 0 & 4 \\\\ 0 & 0 & -6 & -8 \\end{array}\\right).$$",
+          "lyDo": "Nhân hàng $3$ với $2$ rồi cộng hàng $2$ giúp khử ẩn $y$ ở hàng $3$ với các hệ số nguyên.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Vì $\\rho(A) = \\rho(A \\mid B) = 3 = n$ nên hệ có nghiệm duy nhất. Thế ngược từ dưới lên:<br>• $-6z = -8 \\implies z = \\dfrac{4}{3}$.<br>• $-2y = 4 \\implies y = -2$.<br>• $x = 3 - y - z = 3 - (-2) - \\dfrac{4}{3} = 5 - \\dfrac{4}{3} = \\dfrac{11}{3}$.",
+          "lyDo": "Áp dụng Định lý 2.1 kết luận nghiệm duy nhất và tính ngược lần lượt $z, y, x$. Kiểm tra phương trình 3: $2 \\cdot \\frac{11}{3} + 3(-2) - \\frac{4}{3} = \\frac{18}{3} - 6 = 0$.",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-1.b",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình: $$\\begin{cases} 3x + 2y + 4z = 1 \\\\ 2x - y + z = 0 \\\\ x + 2y + 3z = 1 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-3",
+        "C2-5"
+      ],
+      "goiY": "Đổi chỗ phương trình $1$ và phương trình $3$ để có hệ số của $x$ bằng $1$, sau đó dùng phép khử Gauss.",
+      "dapSo": "$(x, y, z) = \\left(-\\dfrac{1}{5},\\; 0,\\; \\dfrac{2}{5}\\right)$.",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận mở rộng và đổi chỗ hàng $1$ với hàng $3$ ($h_1 \\leftrightarrow h_3$): $$(A \\mid B) = \\left(\\begin{array}{ccc|c} 3 & 2 & 4 & 1 \\\\ 2 & -1 & 1 & 0 \\\\ 1 & 2 & 3 & 1 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\\\ 2 & -1 & 1 & 0 \\\\ 3 & 2 & 4 & 1 \\end{array}\\right).$$",
+          "lyDo": "Đưa phần tử chốt $1$ lên vị trí $(1, 1)$ để phép khử ở bước sau chỉ dùng số nguyên.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_2 \\to h_2 - 2h_1$ và $h_3 \\to h_3 - 3h_1$: $$\\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\\\ 0 & -5 & -5 & -2 \\\\ 0 & -4 & -5 & -2 \\end{array}\\right).$$",
+          "lyDo": "Khử ẩn $x$ ở hàng $2$ và hàng $3$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to 5h_3 - 4h_2$: $$\\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\\\ 0 & -5 & -5 & -2 \\\\ 0 & 0 & -5 & -2 \\end{array}\\right).$$",
+          "lyDo": "Khử ẩn $y$ ở hàng $3$ để đưa ma trận mở rộng về dạng bậc thang.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Vì $\\rho(A) = \\rho(A \\mid B) = 3 = n$ nên hệ có nghiệm duy nhất. Thế ngược từ dưới lên:<br>• $-5z = -2 \\implies z = \\dfrac{2}{5}$.<br>• $-5y - 5 \\cdot \\dfrac{2}{5} = -2 \\implies -5y - 2 = -2 \\implies y = 0$.<br>• $x = 1 - 2(0) - 3 \\cdot \\dfrac{2}{5} = 1 - \\dfrac{6}{5} = -\\dfrac{1}{5}$.",
+          "lyDo": "Áp dụng Định lý 2.1 và phép thế ngược. Thử lại phương trình 2: $2(-\\frac{1}{5}) - 0 + \\frac{2}{5} = 0$.",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-1.c",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình: $$\\begin{cases} x + 2y - z = 1 \\\\ 3x - y + 2z = 0 \\\\ 3x - 6y + z = 3 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-3",
+        "C2-5"
+      ],
+      "goiY": "Dùng phép khử Gauss: $h_2 \\to h_2 - 3h_1$, $h_3 \\to h_3 - 3h_1$, sau đó khử ẩn $y$ ở hàng $3$.",
+      "dapSo": "$(x, y, z) = \\left(\\dfrac{5}{8},\\; -\\dfrac{3}{8},\\; -\\dfrac{9}{8}\\right)$.",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận mở rộng và thực hiện $h_2 \\to h_2 - 3h_1$, $h_3 \\to h_3 - 3h_1$: $$(A \\mid B) = \\left(\\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\\\ 3 & -1 & 2 & 0 \\\\ 3 & -6 & 1 & 3 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\\\ 0 & -7 & 5 & -3 \\\\ 0 & -12 & 4 & 0 \\end{array}\\right).$$",
+          "lyDo": "Khử ẩn $x$ ở hàng $2$ và hàng $3$ bằng biến đổi sơ cấp hàng.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to 7h_3 - 12h_2$: $$\\left(\\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\\\ 0 & -7 & 5 & -3 \\\\ 0 & 0 & -32 & 36 \\end{array}\\right).$$",
+          "lyDo": "Tính từng phần tử mới của hàng $3$: $7(-12) - 12(-7) = 0$; $7(4) - 12(5) = 28 - 60 = -32$; $7(0) - 12(-3) = 36$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Vì $\\rho(A) = \\rho(A \\mid B) = 3 = n$ nên hệ có nghiệm duy nhất. Thế ngược từ dưới lên:<br>• $-32z = 36 \\implies z = -\\dfrac{36}{32} = -\\dfrac{9}{8}$.<br>• $-7y + 5\\left(-\\dfrac{9}{8}\\right) = -3 \\implies -7y = -3 + \\dfrac{45}{8} = \\dfrac{21}{8} \\implies y = -\\dfrac{3}{8}$.<br>• $x = 1 - 2\\left(-\\dfrac{3}{8}\\right) + \\left(-\\dfrac{9}{8}\\right) = 1 + \\dfrac{6}{8} - \\dfrac{9}{8} = \\dfrac{5}{8}$.",
+          "lyDo": "Áp dụng Định lý 2.1 và phép thế ngược. Thử lại phương trình 3: $3(\\frac{5}{8}) - 6(-\\frac{3}{8}) + (-\\frac{9}{8}) = \\frac{15 + 18 - 9}{8} = \\frac{24}{8} = 3$.",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-2.a",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình sau bằng phương pháp Gauss: $$\\begin{cases} 2x + y - 3z = 1 \\\\ 3x - 2y + 4z = 2 \\\\ x + 3y - 2z = -2 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-5"
+      ],
+      "goiY": "Đổi chỗ hàng $1$ và hàng $3$ để có phần tử chốt bằng $1$, rồi đưa $(A \\mid B)$ về dạng bậc thang.",
+      "dapSo": "$(x, y, z) = \\left(\\dfrac{6}{13},\\; -\\dfrac{14}{13},\\; -\\dfrac{5}{13}\\right)$.",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận mở rộng và đổi chỗ hàng $1$ với hàng $3$ ($h_1 \\leftrightarrow h_3$): $$(A \\mid B) = \\left(\\begin{array}{ccc|c} 2 & 1 & -3 & 1 \\\\ 3 & -2 & 4 & 2 \\\\ 1 & 3 & -2 & -2 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 3 & -2 & -2 \\\\ 3 & -2 & 4 & 2 \\\\ 2 & 1 & -3 & 1 \\end{array}\\right).$$ Đổi chỗ tiếp hàng $2$ và hàng $3$ ($h_2 \\leftrightarrow h_3$) rồi thực hiện $h_2 \\to h_2 - 2h_1$, $h_3 \\to h_3 - 3h_1$: $$\\left(\\begin{array}{ccc|c} 1 & 3 & -2 & -2 \\\\ 0 & -5 & 1 & 5 \\\\ 0 & -11 & 10 & 8 \\end{array}\\right).$$",
+          "lyDo": "Dùng các phép đổi chỗ hàng và khử theo cột $1$ để có hệ số nguyên gọn.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to 5h_3 - 11h_2$: $$\\left(\\begin{array}{ccc|c} 1 & 3 & -2 & -2 \\\\ 0 & -5 & 1 & 5 \\\\ 0 & 0 & 39 & -15 \\end{array}\\right).$$",
+          "lyDo": "Tính từng phần tử mới của hàng $3$: $5(-11) - 11(-5) = 0$; $5(10) - 11(1) = 39$; $5(8) - 11(5) = 40 - 55 = -15$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Ta có $\\rho(A) = \\rho(A \\mid B) = 3 = n$ nên hệ có nghiệm duy nhất. Thế ngược từ dưới lên:<br>• $39z = -15 \\implies z = -\\dfrac{15}{39} = -\\dfrac{5}{13}$.<br>• $-5y + \\left(-\\dfrac{5}{13}\\right) = 5 \\implies -5y = \\dfrac{70}{13} \\implies y = -\\dfrac{14}{13}$.<br>• $x = -2 - 3\\left(-\\dfrac{14}{13}\\right) + 2\\left(-\\dfrac{5}{13}\\right) = \\dfrac{-26 + 42 - 10}{13} = \\dfrac{6}{13}$.",
+          "lyDo": "Áp dụng Định lý 2.1 và phép thế ngược. Thử lại phương trình 1: $2(\\frac{6}{13}) + (-\\frac{14}{13}) - 3(-\\frac{5}{13}) = \\frac{12 - 14 + 15}{13} = 1$.",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-2.b",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình sau bằng phương pháp Gauss: $$\\begin{cases} x + 3y + 2t = -1 \\\\ x + 2y + 4z + t = 0 \\\\ -2x + 3z - 2t = 2 \\\\ 2x + 5y + 4z + 3t = 1 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-5"
+      ],
+      "goiY": "Viết ma trận mở rộng theo thứ tự ẩn $(x, y, z, t)$ (chú ý các hệ số bằng $0$ ở cột $z$ và $y$) rồi khử Gauss để so sánh $\\rho(A)$ và $\\rho(A \\mid B)$.",
+      "dapSo": "Hệ vô nghiệm.",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận mở rộng theo thứ tự cột $(x, y, z, t)$ và thực hiện $h_2 \\to h_2 - h_1$, $h_3 \\to h_3 + 2h_1$, $h_4 \\to h_4 - 2h_1$: $$(A \\mid B) = \\left(\\begin{array}{cccc|c} 1 & 3 & 0 & 2 & -1 \\\\ 1 & 2 & 4 & 1 & 0 \\\\ -2 & 0 & 3 & -2 & 2 \\\\ 2 & 5 & 4 & 3 & 1 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{cccc|c} 1 & 3 & 0 & 2 & -1 \\\\ 0 & -1 & 4 & -1 & 1 \\\\ 0 & 6 & 3 & 2 & 0 \\\\ 0 & -1 & 4 & -1 & 3 \\end{array}\\right).$$",
+          "lyDo": "Khử ẩn $x$ ở hàng $2$, hàng $3$ và hàng $4$ bằng biến đổi sơ cấp hàng.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to h_3 + 6h_2$ và $h_4 \\to h_4 - h_2$: $$\\left(\\begin{array}{cccc|c} 1 & 3 & 0 & 2 & -1 \\\\ 0 & -1 & 4 & -1 & 1 \\\\ 0 & 0 & 27 & -4 & 6 \\\\ 0 & 0 & 0 & 0 & 2 \\end{array}\\right).$$",
+          "lyDo": "Đưa ma trận mở rộng về dạng bậc thang. Quan sát hàng $4$ xuất hiện dạng mâu thuẫn $0x + 0y + 0z + 0t = 2$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Đếm số hàng khác $0$: $\\rho(A) = 3$, trong khi $\\rho(A \\mid B) = 4$. Vì $\\rho(A) < \\rho(A \\mid B)$ nên hệ phương trình vô nghiệm.",
+          "lyDo": "Áp dụng Định lý 2.1 (Kronecker – Capelli), trường hợp iii): khi $\\rho(A) < \\rho(A \\mid B)$ thì hệ không có nghiệm.",
+          "dung": [
+            "C2-1",
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-2.c",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình sau bằng phương pháp Gauss: $$\\begin{cases} 3x + 2y - z + t = -3 \\\\ x - 3y + 4z - 2t = 1 \\\\ 2x + y - 2z + 3t = 2 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-2",
+        "C2-5"
+      ],
+      "goiY": "Đổi chỗ phương trình $1$ và $2$ rồi khử Gauss. Hệ có $3$ phương trình và $4$ ẩn nên nếu có nghiệm sẽ phụ thuộc $1$ tham số (đặt $t \\in \\mathbb{R}$).",
+      "dapSo": "$x = \\dfrac{7 - 11t}{19},\\; y = \\dfrac{21t - 60}{19},\\; z = \\dfrac{28t - 42}{19},\\; t \\in \\mathbb{R}$ tùy ý.",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận mở rộng theo thứ tự cột $(x, y, z, t)$ và đổi chỗ hàng $1$ với hàng $2$ ($h_1 \\leftrightarrow h_2$): $$(A \\mid B) = \\left(\\begin{array}{cccc|c} 3 & 2 & -1 & 1 & -3 \\\\ 1 & -3 & 4 & -2 & 1 \\\\ 2 & 1 & -2 & 3 & 2 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{cccc|c} 1 & -3 & 4 & -2 & 1 \\\\ 3 & 2 & -1 & 1 & -3 \\\\ 2 & 1 & -2 & 3 & 2 \\end{array}\\right).$$",
+          "lyDo": "Đưa phần tử chốt $1$ lên hàng $1$ cột $1$ để phép khử không xuất hiện phân số.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_2 \\to h_2 - 3h_1$ và $h_3 \\to h_3 - 2h_1$: $$\\left(\\begin{array}{cccc|c} 1 & -3 & 4 & -2 & 1 \\\\ 0 & 11 & -13 & 7 & -6 \\\\ 0 & 7 & -10 & 7 & 0 \\end{array}\\right).$$",
+          "lyDo": "Khử ẩn $x$ ở hàng $2$ và hàng $3$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_3 \\to 11h_3 - 7h_2$: $$\\left(\\begin{array}{cccc|c} 1 & -3 & 4 & -2 & 1 \\\\ 0 & 11 & -13 & 7 & -6 \\\\ 0 & 0 & -19 & 28 & 42 \\end{array}\\right).$$",
+          "lyDo": "Tính từng phần tử mới của hàng $3$: $11(7) - 7(11) = 0$; $11(-10) - 7(-13) = -110 + 91 = -19$; $11(7) - 7(7) = 28$; $11(0) - 7(-6) = 42$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Ta có $\\rho(A) = \\rho(A \\mid B) = 3 < 4$ (số ẩn $n = 4$), nên hệ có vô số nghiệm phụ thuộc $4 - 3 = 1$ tham số. Giữ $x, y, z$ là ẩn chính và để $t \\in \\mathbb{R}$ là tham số tự do:<br>• Từ hàng $3$: $-19z + 28t = 42 \\implies z = \\dfrac{28t - 42}{19}$.<br>• Từ hàng $2$: $11y = -6 - 7t + 13 \\cdot \\dfrac{28t - 42}{19} = \\dfrac{-114 - 133t + 364t - 546}{19} = \\dfrac{231t - 660}{19} \\implies y = \\dfrac{21t - 60}{19}$.<br>• Từ hàng $1$: $x = 1 + 2t + 3 \\cdot \\dfrac{21t - 60}{19} - 4 \\cdot \\dfrac{28t - 42}{19} = \\dfrac{19 + 38t + 63t - 180 - 112t + 168}{19} = \\dfrac{7 - 11t}{19}$.",
+          "lyDo": "Áp dụng Định lý 2.1 và phép thế ngược. Thử lại với $t = 0$: $(\\frac{7}{19}, -\\frac{60}{19}, -\\frac{42}{19}, 0)$ thỏa phương trình 1: $\\frac{21 - 120 + 42}{19} = \\frac{-57}{19} = -3$.",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-3.a",
+      "baiHoc": "2.4",
+      "de": "Giải và biện luận hệ phương trình sau theo tham số $a, b, c$: $$\\begin{cases} x + ay + a^2z = a^3 \\\\ x + by + b^2z = b^3 \\\\ x + cy + c^2z = c^3 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-5"
+      ],
+      "goiY": "Tính định thức Vandermonde $D = (b - a)(c - a)(c - b)$. Khi $D \\ne 0$, áp dụng quy tắc Cramer hoặc định lý Vi-ét cho đa thức $P(u) = u^3 - zu^2 - yu - x$ có ba nghiệm $a, b, c$. Khi $D = 0$, xét tách bạch đủ 4 trường hợp: $a = b \\ne c$; $b = c \\ne a$; $c = a \\ne b$; $a = b = c$.",
+      "dapSo": "• $a, b, c$ đôi một khác nhau: nghiệm duy nhất $(x, y, z) = (abc,\\; -(ab + bc + ca),\\; a + b + c)$.<br>• $a = b \\ne c$: vô số nghiệm $(act - ac(a + c),\\; a^2 + ac + c^2 - (a + c)t,\\; t)$, $t \\in \\mathbb{R}$.<br>• $b = c \\ne a$: vô số nghiệm $(abt - ab(a + b),\\; a^2 + ab + b^2 - (a + b)t,\\; t)$, $t \\in \\mathbb{R}$.<br>• $c = a \\ne b$: vô số nghiệm $(abt - ab(a + b),\\; a^2 + ab + b^2 - (a + b)t,\\; t)$, $t \\in \\mathbb{R}$.<br>• $a = b = c$: vô số nghiệm $(a^3 - as - a^2t,\\; s,\\; t)$, $s, t \\in \\mathbb{R}$.",
+      "loiGiai": [
+        {
+          "buoc": "Tính định thức ma trận hệ số $D$ (định thức Vandermonde cấp $3$): thực hiện $h_2 \\to h_2 - h_1$ và $h_3 \\to h_3 - h_1$: $$D = \\begin{vmatrix} 1 & a & a^2 \\\\ 1 & b & b^2 \\\\ 1 & c & c^2 \\end{vmatrix} = \\begin{vmatrix} 1 & a & a^2 \\\\ 0 & b - a & b^2 - a^2 \\\\ 0 & c - a & c^2 - a^2 \\end{vmatrix} = (b - a)(c - a)\\begin{vmatrix} 1 & b + a \\\\ 1 & c + a \\end{vmatrix} = (b - a)(c - a)(c - b).$$",
+          "lyDo": "Dùng hằng đẳng thức hiệu hai bình phương $b^2 - a^2 = (b - a)(b + a)$ và $c^2 - a^2 = (c - a)(c + a)$, rút nhân tử chung ở hàng $2$ và hàng $3$, sau đó khai triển Laplace theo cột $1$.",
+          "dung": [
+            "C1-8",
+            "C1-5",
+            "C1-2",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 1:</strong> $a, b, c$ đôi một khác nhau ($a \\ne b$, $b \\ne c$, $c \\ne a$). Khi đó $D \\ne 0$, hệ là hệ Cramer nên có nghiệm duy nhất. Viết lại hệ dưới dạng $P(a) = P(b) = P(c) = 0$ với đa thức bậc ba $P(u) = u^3 - zu^2 - yu - x$ (hệ số bậc cao nhất bằng $1$). Vì $a, b, c$ là ba nghiệm thực phân biệt của đa thức bậc ba nên: $$u^3 - zu^2 - yu - x = (u - a)(u - b)(u - c) = u^3 - (a + b + c)u^2 + (ab + bc + ca)u - abc.$$ Đồng nhất hệ số thu được nghiệm duy nhất: $$x = abc, \\quad y = -(ab + bc + ca), \\quad z = a + b + c.$$",
+          "lyDo": "Đa thức bậc $3$ có tối đa $3$ nghiệm; đồng nhất hệ số (hay định lý Vi-ét bậc $3$) cho nghiệm nhanh và chính xác trùng khớp với $D_1/D, D_2/D, D_3/D$. Kiểm tra với $a, b, c$: $abc + a(-ab - bc - ca) + a^2(a + b + c) = a^3$.",
+          "dung": [
+            "C2-3",
+            "N-DS-4"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 2:</strong> $a = b \\ne c$. Khi đó phương trình thứ hai trùng với phương trình thứ nhất, nên hệ còn hai phương trình: $$\\begin{cases} x + ay + a^2z = a^3 \\\\ x + cy + c^2z = c^3 \\end{cases}$$ Trừ phương trình $1$ khỏi phương trình $2$: $$(c - a)y + (c^2 - a^2)z = c^3 - a^3.$$ Chia cả hai vế cho $c - a \\ne 0$ (dùng $c^3 - a^3 = (c - a)(c^2 + ac + a^2)$): $$y + (a + c)z = a^2 + ac + c^2 \\implies y = a^2 + ac + c^2 - (a + c)z.$$ Đặt $z = t \\in \\mathbb{R}$, thay $y$ và $z$ vào phương trình $1$: $$x = a^3 - a\\left(a^2 + ac + c^2 - (a + c)t\\right) - a^2t = -a^2c - ac^2 + act = act - ac(a + c).$$ Vậy hệ có vô số nghiệm phụ thuộc $1$ tham số: $(x, y, z) = \\bigl(act - ac(a + c),\\; a^2 + ac + c^2 - (a + c)t,\\; t\\bigr)$, $t \\in \\mathbb{R}$.",
+          "lyDo": "Hạng ma trận $\\rho(A) = \\rho(A \\mid B) = 2 < 3$ nên có $3 - 2 = 1$ tham số tự do; phân tích hiệu hai lập phương và hiệu hai bình phương giúp chia hết cho $c - a \\ne 0$.",
+          "dung": [
+            "C2-1",
+            "C2-2",
+            "C2-5",
+            "N-DS-1",
+            "N-DS-2"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 3:</strong> $b = c \\ne a$. Khi đó phương trình thứ ba trùng với phương trình thứ hai, nên hệ còn hai phương trình: $$\\begin{cases} x + ay + a^2z = a^3 \\\\ x + by + b^2z = b^3 \\end{cases}$$ Trừ phương trình $1$ khỏi phương trình $2$: $$(b - a)y + (b^2 - a^2)z = b^3 - a^3.$$ Vì $b \\ne a$, chia cả hai vế cho $b - a$: $$y + (a + b)z = a^2 + ab + b^2 \\implies y = a^2 + ab + b^2 - (a + b)z.$$ Đặt $z = t \\in \\mathbb{R}$, thay vào phương trình $1$: $$x = a^3 - a\\left(a^2 + ab + b^2 - (a + b)t\\right) - a^2t = -a^2b - ab^2 + abt = abt - ab(a + b).$$ Vậy hệ có vô số nghiệm phụ thuộc $1$ tham số: $(x, y, z) = \\bigl(abt - ab(a + b),\\; a^2 + ab + b^2 - (a + b)t,\\; t\\bigr)$, $t \\in \\mathbb{R}$.",
+          "lyDo": "Giải tường minh trường hợp $b = c \\ne a$: ta có $\\rho(A) = \\rho(A \\mid B) = 2 < 3$, chia cho $b - a \\ne 0$ rồi đặt $z = t$ để tìm $y, x$.",
+          "dung": [
+            "C2-1",
+            "C2-2",
+            "C2-5",
+            "N-DS-1",
+            "N-DS-2"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 4:</strong> $c = a \\ne b$. Khi đó phương trình thứ ba trùng với phương trình thứ nhất, nên hệ còn hai phương trình: $$\\begin{cases} x + ay + a^2z = a^3 \\\\ x + by + b^2z = b^3 \\end{cases}$$ Trừ phương trình $1$ khỏi phương trình $2$: $$(b - a)y + (b^2 - a^2)z = b^3 - a^3.$$ Vì $b \\ne a$, chia cả hai vế cho $b - a$: $$y + (a + b)z = a^2 + ab + b^2 \\implies y = a^2 + ab + b^2 - (a + b)z.$$ Đặt $z = t \\in \\mathbb{R}$, thay vào phương trình $1$: $$x = a^3 - a\\left(a^2 + ab + b^2 - (a + b)t\\right) - a^2t = -a^2b - ab^2 + abt = abt - ab(a + b).$$ Vậy hệ có vô số nghiệm phụ thuộc $1$ tham số: $(x, y, z) = \\bigl(abt - ab(a + b),\\; a^2 + ab + b^2 - (a + b)t,\\; t\\bigr)$, $t \\in \\mathbb{R}$.",
+          "lyDo": "Giải tường minh trường hợp $c = a \\ne b$: ta có $\\rho(A) = \\rho(A \\mid B) = 2 < 3$, phương trình giữ lại giống hai phương trình $1$ và $2$ nên biểu thức nghiệm tổng quát phụ thuộc $a, b, t$.",
+          "dung": [
+            "C2-1",
+            "C2-2",
+            "C2-5",
+            "N-DS-1",
+            "N-DS-2"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 5:</strong> $a = b = c$. Khi đó cả ba phương trình đều trùng nhau thành một phương trình duy nhất: $$x + ay + a^2z = a^3.$$ Do đó $\\rho(A) = \\rho(A \\mid B) = 1 < 3$, hệ có vô số nghiệm phụ thuộc $3 - 1 = 2$ tham số. Đặt $y = s$, $z = t$ ($s, t \\in \\mathbb{R}$), suy ra $x = a^3 - as - a^2t$. Vậy nghiệm tổng quát là $(x, y, z) = (a^3 - as - a^2t,\\; s,\\; t)$, $s, t \\in \\mathbb{R}$.",
+          "lyDo": "Khi cả ba tham số bằng nhau, ma trận hệ số và ma trận mở rộng đều có hạng $1$ vì cả ba hàng bằng nhau.",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-3.b",
+      "baiHoc": "2.4",
+      "de": "Giải và biện luận hệ phương trình sau theo tham số $a, b, c, d$: $$\\begin{cases} x + y + z = 1 \\\\ ax + by + cz = d \\\\ a^2x + b^2y + c^2z = d^2 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-5"
+      ],
+      "goiY": "Định thức $D = (b - a)(c - a)(c - b)$. Khi $D \\ne 0$, áp dụng quy tắc Cramer (mỗi $D_1, D_2, D_3$ cũng là một định thức Vandermonde). Khi $D = 0$, xét tường minh 4 trường hợp $a = b \\ne c$; $b = c \\ne a$; $c = a \\ne b$; $a = b = c$, trong mỗi trường hợp phân nhánh theo giá trị của $d$.",
+      "dapSo": "• $a, b, c$ đôi một khác nhau (với mọi $d \\in \\mathbb{R}$): nghiệm duy nhất $x = \\dfrac{(d - b)(d - c)}{(a - b)(a - c)},\\; y = \\dfrac{(d - a)(d - c)}{(b - a)(b - c)},\\; z = \\dfrac{(d - a)(d - b)}{(c - a)(c - b)}$.<br>• $a = b \\ne c$: nếu $d \\ne a$ và $d \\ne c$ thì vô nghiệm; nếu $d = a$ thì $(1 - t,\\; t,\\; 0)$; nếu $d = c$ thì $(-t,\\; t,\\; 1)$ ($t \\in \\mathbb{R}$).<br>• $b = c \\ne a$: nếu $d \\ne a$ và $d \\ne b$ thì vô nghiệm; nếu $d = a$ thì $(1,\\; -t,\\; t)$; nếu $d = b$ thì $(0,\\; 1 - t,\\; t)$ ($t \\in \\mathbb{R}$).<br>• $c = a \\ne b$: nếu $d \\ne a$ và $d \\ne b$ thì vô nghiệm; nếu $d = a$ thì $(1 - t,\\; 0,\\; t)$; nếu $d = b$ thì $(-t,\\; 1,\\; t)$ ($t \\in \\mathbb{R}$).<br>• $a = b = c$: nếu $d \\ne a$ thì vô nghiệm; nếu $d = a$ thì $(1 - s - t,\\; s,\\; t)$ ($s, t \\in \\mathbb{R}$).",
+      "loiGiai": [
+        {
+          "buoc": "Tính định thức ma trận hệ số $D$ (là chuyển vị của định thức Vandermonde cấp $3$ nên có cùng giá trị): thực hiện $c_2 \\to c_2 - c_1$, $c_3 \\to c_3 - c_1$: $$D = \\begin{vmatrix} 1 & 1 & 1 \\\\ a & b & c \\\\ a^2 & b^2 & c^2 \\end{vmatrix} = \\begin{vmatrix} 1 & 0 & 0 \\\\ a & b - a & c - a \\\\ a^2 & b^2 - a^2 & c^2 - a^2 \\end{vmatrix} = (b - a)(c - a)(c - b).$$",
+          "lyDo": "Dùng phép trừ cột giữ nguyên định thức, rút nhân tử chung và hằng đẳng thức hiệu hai bình phương.",
+          "dung": [
+            "C1-8",
+            "C1-5",
+            "C1-2",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 1:</strong> $a, b, c$ đôi một khác nhau (với mọi $d \\in \\mathbb{R}$). Khi đó $D \\ne 0$, hệ là hệ Cramer. Các định thức $D_1, D_2, D_3$ cũng đều có dạng Vandermonde:<br>• $D_1 = \\begin{vmatrix} 1 & 1 & 1 \\\\ d & b & c \\\\ d^2 & b^2 & c^2 \\end{vmatrix} = (b - d)(c - d)(c - b) = (d - b)(d - c)(c - b)$.<br>• $D_2 = \\begin{vmatrix} 1 & 1 & 1 \\\\ a & d & c \\\\ a^2 & d^2 & c^2 \\end{vmatrix} = (d - a)(c - a)(c - d)$.<br>• $D_3 = \\begin{vmatrix} 1 & 1 & 1 \\\\ a & b & d \\\\ a^2 & b^2 & d^2 \\end{vmatrix} = (b - a)(d - a)(d - b)$.<br>Áp dụng công thức Cramer và giản ước nhân tử khác $0$: $$x = \\frac{D_1}{D} = \\frac{(d - b)(d - c)}{(a - b)(a - c)}, \\quad y = \\frac{D_2}{D} = \\frac{(d - a)(d - c)}{(b - a)(b - c)}, \\quad z = \\frac{D_3}{D} = \\frac{(d - a)(d - b)}{(c - a)(c - b)}.$$",
+          "lyDo": "Áp dụng công thức Cramer $x_k = D_k / D$ và rút gọn các nhân tử khác $0$: vì $(b - a)(c - a) = (a - b)(a - c)$ nên được $x$; vì $\\frac{c - d}{c - b} = \\frac{-(d - c)}{-(b - c)} = \\frac{d - c}{b - c}$ nên được $y$; và rút gọn trực tiếp $(b - a)$ để được $z$.",
+          "dung": [
+            "C2-3",
+            "C1-8",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 2:</strong> $a = b \\ne c$. Hệ trở thành: $$\\begin{cases} (x + y) + z = 1 \\\\ a(x + y) + cz = d \\\\ a^2(x + y) + c^2z = d^2 \\end{cases}$$ Đặt $u = x + y$, ta khử $u$ bằng $h_2 \\to h_2 - ah_1$ và $h_3 \\to h_3 - a^2h_1$: $$\\begin{cases} u + z = 1 \\\\ (c - a)z = d - a \\\\ (c^2 - a^2)z = d^2 - a^2 \\end{cases}$$ Vì $c \\ne a$, từ phương trình $2$ ta có $z = \\dfrac{d - a}{c - a}$, suy ra $u = 1 - z = \\dfrac{c - d}{c - a}$. Thay vào phương trình $3$: $$(c + a)(d - a) = d^2 - a^2 = (d - a)(d + a) \\iff (d - a)(c - d) = 0 \\iff d = a \\text{ hoặc } d = c.$$<br>• Nếu $d \\ne a$ và $d \\ne c$: phương trình $3$ mâu thuẫn, nên <strong>hệ vô nghiệm</strong>.<br>• Nếu $d = a$: suy ra $z = 0$ và $x + y = 1$. Đặt $y = t \\in \\mathbb{R}$, nghiệm là $(x, y, z) = (1 - t,\\; t,\\; 0)$.<br>• Nếu $d = c$: suy ra $z = 1$ và $x + y = 0$. Đặt $y = t \\in \\mathbb{R}$, nghiệm là $(x, y, z) = (-t,\\; t,\\; 1)$.",
+          "lyDo": "Khi $a = b \\ne c$, ta dùng biến đổi sơ cấp hàng xét tính tương thích của phương trình $3$ theo $d$ rồi áp dụng Định lý 2.1 cho từng nhánh $d$.",
+          "dung": [
+            "C2-1",
+            "C2-2",
+            "C2-5",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 3:</strong> $b = c \\ne a$. Hệ trở thành: $$\\begin{cases} x + (y + z) = 1 \\\\ ax + b(y + z) = d \\\\ a^2x + b^2(y + z) = d^2 \\end{cases}$$ Thực hiện $h_2 \\to h_2 - bh_1$ và $h_3 \\to h_3 - b^2h_1$: $$\\begin{cases} x + (y + z) = 1 \\\\ (a - b)x = d - b \\\\ (a^2 - b^2)x = d^2 - b^2 \\end{cases}$$ Vì $a \\ne b$, từ phương trình $2$ ta có $x = \\dfrac{d - b}{a - b}$, suy ra $y + z = 1 - x = \\dfrac{a - d}{a - b}$. Thay $x$ vào phương trình $3$: $$(a + b)(d - b) = d^2 - b^2 = (d - b)(d + b) \\iff (d - b)(a - d) = 0 \\iff d = b \\text{ hoặc } d = a.$$<br>• Nếu $d \\ne a$ và $d \\ne b$: phương trình $3$ mâu thuẫn, nên <strong>hệ vô nghiệm</strong>.<br>• Nếu $d = a$: suy ra $x = 1$ và $y + z = 0$. Đặt $z = t \\in \\mathbb{R}$, nghiệm là $(x, y, z) = (1,\\; -t,\\; t)$.<br>• Nếu $d = b$: suy ra $x = 0$ và $y + z = 1$. Đặt $z = t \\in \\mathbb{R}$, nghiệm là $(x, y, z) = (0,\\; 1 - t,\\; t)$.",
+          "lyDo": "Giải tường minh trường hợp $b = c \\ne a$: khử tổng $(y + z)$ bằng bội của hàng $1$, chia cho $a - b \\ne 0$ rồi xét điều kiện phương trình $3$ theo $d$.",
+          "dung": [
+            "C2-1",
+            "C2-2",
+            "C2-5",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 4:</strong> $c = a \\ne b$. Hệ trở thành: $$\\begin{cases} (x + z) + y = 1 \\\\ a(x + z) + by = d \\\\ a^2(x + z) + b^2y = d^2 \\end{cases}$$ Thực hiện $h_2 \\to h_2 - ah_1$ và $h_3 \\to h_3 - a^2h_1$: $$\\begin{cases} (x + z) + y = 1 \\\\ (b - a)y = d - a \\\\ (b^2 - a^2)y = d^2 - a^2 \\end{cases}$$ Vì $b \\ne a$, từ phương trình $2$ ta có $y = \\dfrac{d - a}{b - a}$, suy ra $x + z = 1 - y = \\dfrac{b - d}{b - a}$. Thay $y$ vào phương trình $3$: $$(b + a)(d - a) = d^2 - a^2 = (d - a)(d + a) \\iff (d - a)(b - d) = 0 \\iff d = a \\text{ hoặc } d = b.$$<br>• Nếu $d \\ne a$ và $d \\ne b$: phương trình $3$ mâu thuẫn, nên <strong>hệ vô nghiệm</strong>.<br>• Nếu $d = a$: suy ra $y = 0$ và $x + z = 1$. Đặt $z = t \\in \\mathbb{R}$, nghiệm là $(x, y, z) = (1 - t,\\; 0,\\; t)$.<br>• Nếu $d = b$: suy ra $y = 1$ và $x + z = 0$. Đặt $z = t \\in \\mathbb{R}$, nghiệm là $(x, y, z) = (-t,\\; 1,\\; t)$.",
+          "lyDo": "Giải tường minh trường hợp $c = a \\ne b$: khử tổng $(x + z)$ bằng bội của hàng $1$, chia cho $b - a \\ne 0$ rồi xét điều kiện phương trình $3$ theo $d$.",
+          "dung": [
+            "C2-1",
+            "C2-2",
+            "C2-5",
+            "N-DS-1"
+          ]
+        },
+        {
+          "buoc": "<strong>Trường hợp 5:</strong> $a = b = c$. Hệ trở thành: $$\\begin{cases} x + y + z = 1 \\\\ a(x + y + z) = d \\\\ a^2(x + y + z) = d^2 \\end{cases}$$ Thay phương trình $1$ vào phương trình $2$ và $3$ thu được $d = a$ và $d^2 = a^2$:<br>• Nếu $d \\ne a$: phương trình $2$ mâu thuẫn ($a = d$ sai), nên <strong>hệ vô nghiệm</strong>.<br>• Nếu $d = a$: cả phương trình $2$ và $3$ đều thỏa mãn ($a = a$, $a^2 = a^2$), hệ chỉ còn một phương trình $x + y + z = 1$. Khi đó $\\rho(A) = \\rho(A \\mid B) = 1 < 3$, đặt $y = s$, $z = t$ ($s, t \\in \\mathbb{R}$), nghiệm tổng quát là $(x, y, z) = (1 - s - t,\\; s,\\; t)$.",
+          "lyDo": "Áp dụng Định lý 2.1: khi $d \\ne a$ thì $\\rho(A) = 1 < 2 = \\rho(A \\mid B)$ (vô nghiệm); khi $d = a$ thì $\\rho(A) = \\rho(A \\mid B) = 1 < 3$ (vô số nghiệm phụ thuộc $2$ tham số).",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-4.a",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình $5$ ẩn sau bằng phương pháp Gauss: $$\\begin{cases} x_1 + x_2 = 1 \\\\ x_1 + x_2 + x_3 = 4 \\\\ x_2 + x_3 + x_4 = -3 \\\\ x_3 + x_4 + x_5 = 2 \\\\ x_4 + x_5 = -1 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-2",
+        "C2-5"
+      ],
+      "goiY": "Lấy phương trình $2$ trừ phương trình $1$ để tìm ngay $x_3 = 3$; sau đó khử $x_3$ ở phương trình $3$ và $4$ để nhận ra hai phương trình cuối trùng nhau.",
+      "dapSo": "$(x_1, x_2, x_3, x_4, x_5) = (6 - t,\\; t - 5,\\; 3,\\; -t - 1,\\; t)$, $t \\in \\mathbb{R}$.",
+      "loiGiai": [
+        {
+          "buoc": "Lập ma trận mở rộng $(A \\mid B)$ và thực hiện $h_2 \\to h_2 - h_1$: $$(A \\mid B) = \\left(\\begin{array}{ccccc|c} 1 & 1 & 0 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 0 & 0 & 4 \\\\ 0 & 1 & 1 & 1 & 0 & -3 \\\\ 0 & 0 & 1 & 1 & 1 & 2 \\\\ 0 & 0 & 0 & 1 & 1 & -1 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccccc|c} 1 & 1 & 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 & 0 & 3 \\\\ 0 & 1 & 1 & 1 & 0 & -3 \\\\ 0 & 0 & 1 & 1 & 1 & 2 \\\\ 0 & 0 & 0 & 1 & 1 & -1 \\end{array}\\right).$$",
+          "lyDo": "Hàng $2$ mới cho ngay giá trị của ẩn $x_3 = 3$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Khử $x_3$ ở hàng $3$ và hàng $4$ bằng $h_3 \\to h_3 - h_2$, $h_4 \\to h_4 - h_2$: $$\\left(\\begin{array}{ccccc|c} 1 & 1 & 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 & 0 & 3 \\\\ 0 & 1 & 0 & 1 & 0 & -6 \\\\ 0 & 0 & 0 & 1 & 1 & -1 \\\\ 0 & 0 & 0 & 1 & 1 & -1 \\end{array}\\right).$$",
+          "lyDo": "Sau khi khử $x_3$, hàng $4$ và hàng $5$ hoàn toàn giống nhau.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Thực hiện $h_4 \\to h_4 - h_5$, rồi đổi chỗ các hàng ($h_2 \\leftrightarrow h_3$, sau đó đưa hàng $0$ xuống cuối $h_4 \\leftrightarrow h_5$) để thu được ma trận bậc thang chuẩn: $$\\left(\\begin{array}{ccccc|c} 1 & 1 & 0 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 1 & 0 & -6 \\\\ 0 & 0 & 1 & 0 & 0 & 3 \\\\ 0 & 0 & 0 & 1 & 1 & -1 \\\\ 0 & 0 & 0 & 0 & 0 & 0 \\end{array}\\right).$$",
+          "lyDo": "Các phép trừ hàng và đổi chỗ hàng không làm thay đổi tập nghiệm và giúp đọc rõ hạng của $A$ và $(A \\mid B)$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Đếm số hàng khác $0$: $\\rho(A) = \\rho(A \\mid B) = 4 < 5$ (số ẩn $n = 5$), nên hệ có vô số nghiệm phụ thuộc $5 - 4 = 1$ tham số. Đặt ẩn tự do $x_5 = t$ ($t \\in \\mathbb{R}$), thế ngược từ hàng $4$ lên hàng $1$:<br>• Hàng $4$: $x_4 + t = -1 \\implies x_4 = -t - 1$.<br>• Hàng $3$: $x_3 = 3$.<br>• Hàng $2$: $x_2 + x_4 = -6 \\implies x_2 = -6 - (-t - 1) = t - 5$.<br>• Hàng $1$: $x_1 + x_2 = 1 \\implies x_1 = 1 - (t - 5) = 6 - t$.<br>Vậy nghiệm tổng quát là $(x_1, x_2, x_3, x_4, x_5) = (6 - t,\\; t - 5,\\; 3,\\; -t - 1,\\; t)$, $t \\in \\mathbb{R}$.",
+          "lyDo": "Áp dụng Định lý 2.1 và phép thế ngược. Thử lại với $t = 0$: $(6, -5, 3, -1, 0)$ thỏa cả $5$ phương trình: $6-5=1$; $6-5+3=4$; $-5+3-1=-3$; $3-1+0=2$; $-1+0=-1$.",
+          "dung": [
+            "C2-1",
+            "C2-2"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    },
+    {
+      "ma": "II-4.b",
+      "baiHoc": "2.3",
+      "de": "Giải hệ phương trình $6$ ẩn sau bằng phương pháp Gauss: $$\\begin{cases} x_1 - 5x_3 + 2x_6 = 6 \\\\ 2x_2 + x_4 + 3x_5 = 6 \\\\ 2x_1 - 7x_3 + 3x_6 = 4 \\\\ 3x_2 + 2x_4 + 4x_5 = 7 \\\\ 2x_1 - x_3 + x_6 = -12 \\\\ 4x_2 + 3x_4 + 5x_5 = 9 \\end{cases}$$",
+      "nen": [
+        "N-DS",
+        "C1"
+      ],
+      "congThuc": [
+        "C2-1",
+        "C2-5"
+      ],
+      "goiY": "Hệ tách thành hai nhóm phương trình rời nhau: các phương trình lẻ ($1, 3, 5$) chỉ chứa $x_1, x_3, x_6$; các phương trình chẵn ($2, 4, 6$) chỉ chứa $x_2, x_4, x_5$. Biến đổi Gauss riêng từng nhóm để kiểm tra tính có nghiệm.",
+      "dapSo": "Hệ vô nghiệm.",
+      "loiGiai": [
+        {
+          "buoc": "Nhóm các phương trình lẻ (ẩn $x_1, x_3, x_6$): thực hiện $h_3 \\to h_3 - 2h_1$, $h_5 \\to h_5 - 2h_1$: $$\\left(\\begin{array}{ccc|c} 1 & -5 & 2 & 6 \\\\ 2 & -7 & 3 & 4 \\\\ 2 & -1 & 1 & -12 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & -5 & 2 & 6 \\\\ 0 & 3 & -1 & -8 \\\\ 0 & 9 & -3 & -24 \\end{array}\\right).$$ Tiếp theo thực hiện $h_5 \\to h_5 - 3h_3$: $$\\left(\\begin{array}{ccc|c} 1 & -5 & 2 & 6 \\\\ 0 & 3 & -1 & -8 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right).$$",
+          "lyDo": "Riêng nhóm $3$ phương trình lẻ có hạng $2$ và tương thích (hàng cuối bằng $0$).",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Nhóm các phương trình chẵn (ẩn $x_2, x_4, x_5$): thực hiện $h_4 \\to 2h_4 - 3h_2$ và $h_6 \\to h_6 - 2h_2$: $$\\left(\\begin{array}{ccc|c} 2 & 1 & 3 & 6 \\\\ 3 & 2 & 4 & 7 \\\\ 4 & 3 & 5 & 9 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 2 & 1 & 3 & 6 \\\\ 0 & 1 & -1 & -4 \\\\ 0 & 1 & -1 & -3 \\end{array}\\right).$$ Tiếp theo thực hiện $h_6 \\to h_6 - h_4$: $$\\left(\\begin{array}{ccc|c} 2 & 1 & 3 & 6 \\\\ 0 & 1 & -1 & -4 \\\\ 0 & 0 & 0 & 1 \\end{array}\\right).$$",
+          "lyDo": "Kiểm tra tính từng phần tử của $h_4 \\to 2h_4 - 3h_2$: $2(3)-3(2)=0$; $2(2)-3(1)=1$; $2(4)-3(3)=-1$; $2(7)-3(6)=-4$. Phần tử của $h_6 \\to h_6 - 2h_2$: $4-4=0$; $3-2=1$; $5-6=-1$; $9-12=-3$. Cuối cùng $h_6 - h_4$ cho $(0, 0, 0 \\mid 1)$.",
+          "dung": [
+            "C2-5"
+          ]
+        },
+        {
+          "buoc": "Gộp cả $6$ hàng đã biến đổi sơ cấp, ta thu được $\\rho(A) = 2 + 2 = 4$, trong khi $\\rho(A \\mid B) = 2 + 3 = 5$ (do hàng $6$ tương ứng phương trình mâu thuẫn $0x_1 + 0x_2 + 0x_3 + 0x_4 + 0x_5 + 0x_6 = 1$). Vì $\\rho(A) < \\rho(A \\mid B)$ nên hệ đã cho vô nghiệm.",
+          "lyDo": "Áp dụng Định lý 2.1 (Kronecker – Capelli): chỉ cần một phương trình con mâu thuẫn (hệ số mọi ẩn bằng $0$, vế phải khác $0$) thì toàn bộ hệ phương trình vô nghiệm.",
+          "dung": [
+            "C2-1",
+            "C1-7"
+          ]
+        }
+      ],
+      "nguon": "giáo trình"
+    }
+  ]
+}
